@@ -42,8 +42,8 @@ INTERNALS_PATTERN = (
     r"(?i)Exception|\bat [a-z]+\.[\w.$]+\(|clojure\.|java\.|\.clj\b|/home/|C:\\|stack ?trace"
 )
 
-#: The filed bug for the Server header naming Jetty and its version.
-SERVER_VERSION_BUG = "every response names the server and its version; filed as a bug"
+#: The server software the backend runs on, which no response should name.
+SERVER_SOFTWARE = "jetty"
 #: The filed bug for the missing Content-Security-Policy and framing protection.
 MISSING_CSP_BUG = "no Content-Security-Policy or framing ban on any response; filed as a bug"
 
@@ -67,16 +67,20 @@ class TestSecurityHeaders(BaseApiTest):
             }
         )
 
-    @pytest.mark.xfail(strict=True, reason=SERVER_VERSION_BUG)
-    @pytest.mark.parametrize("kind", ["ui-page", "ui-script", "session-probe"])
+    @pytest.mark.parametrize("kind", list(RESPONSES))
     def test_no_response_names_the_server_software(self, anonymous_api: AlmaSpeiApi, kind: str):
         # 1. Get one response of this kind
-        # 2. Verification: no Server version and no X-Powered-By header
+        # 2. Verification: neither the server software nor its version, and no
+        #    X-Powered-By header
         response = fetch(anonymous_api, kind)
+        server = response.headers.get("server", "")
         with soft_assertions():
-            assert_that(response.headers.get("server", "")).described_as(
+            assert_that(server).described_as(
                 "the Server header should not disclose a version"
             ).does_not_match(r".*\d")
+            assert_that(server.lower()).described_as(
+                "the Server header should not name the server software"
+            ).does_not_contain(SERVER_SOFTWARE)
             assert_that(response.headers.get("x-powered-by")).described_as(
                 "no X-Powered-By header should be sent"
             ).is_none()
