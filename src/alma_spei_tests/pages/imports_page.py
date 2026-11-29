@@ -1,18 +1,22 @@
-"""Page object for the bank upload screen (task 36, guided import review).
+"""Page object for the import upload screen (tasks 36 and 68).
 
 Mirrors src/ui/alma_spei/ui/imports/views.cljs. The screen is reached from the
 sidebar ("Nowy import") or the Start screen ("Importuj przelewy") and shows the
-import steps and the upload form: the file, the CSV separator and the source
-settings confirmed once per file (currency, optionally the type of new donors).
-A successful upload hands those settings to the automatic matching and opens the
-import summary on the review screen; a rejected or failed analysis stays here
-with its alert (and, for a failed batch, its summary and a confirmed retry).
+import steps and the upload form: the document type (a bank statement by
+default, the master database or the 1.5% tax list), the file, the CSV separator
+and, for a bank statement only, the source settings confirmed once per file
+(currency, optionally the type of new donors). A bank upload hands those
+settings to the automatic matching and opens the import summary on the review
+screen. A master or tax upload ends at its paged validation report on this
+screen. A rejected or failed analysis stays here with its alert (and, for a
+failed batch, its summary and a confirmed retry that keeps the document type).
 """
 
 import re
 
 from playwright.sync_api import Locator
 
+from alma_spei_tests.constants import ImportSource
 from alma_spei_tests.pages.base_page import BasePage
 from alma_spei_tests.pages.login_page import LoginPage
 
@@ -24,11 +28,40 @@ class ImportMessages:
     """Exact Polish strings of the upload screen."""
 
     NAV = "Nowy import"
-    HEADING = "Import przelewów"
+    HEADING = "Import danych"
     SYNTHETIC_NOTE = "Wersja testowa. Używaj wyłącznie danych syntetycznych."
-    #: The import steps, in order; the current one is marked ``aria-current="step"``.
+    #: The import steps of a bank statement, in order; the current one is marked
+    #: ``aria-current="step"``.
     STEPS = ("Plik", "Sprawdzenie danych", "Dopasowanie", "Podsumowanie", "Zatwierdzenie")
+    #: The steps of a master or tax upload, which ends at the validation report.
+    SOURCE_STEPS = ("Plik", "Sprawdzenie danych")
+    SOURCE_LABEL = "Typ dokumentu"
+    #: The document types offered, by source.
+    SOURCES: dict[str, str] = {
+        ImportSource.BANK: "Wyciąg bankowy",
+        ImportSource.MASTER: "Baza główna",
+        ImportSource.TAX: "Wykaz 1,5%",
+    }
+    #: The column instructions shown for each document type.
+    FORMAT_HELP: dict[str, str] = {
+        ImportSource.BANK: (
+            "Cztery kolumny bez nagłówka: data, nadawca i adres, opis, kwota. Daty RRRR-MM-DD"
+            " lub DD.MM.RRRR. Kwoty bez separatorów tysięcy."
+        ),
+        ImportSource.MASTER: (
+            "Nagłówek w wierszu 1. Kolumny A–F zawierają pełną nazwę, ulicę, kod pocztowy,"
+            " miejscowość, województwo i płeć. G–K zawierają lata 2021–2025, a L–X pozostałe"
+            " obserwacje. Kolumna Y zawiera sumę. Prześlij kopię z samymi wartościami."
+        ),
+        ImportSource.TAX: (
+            "Nagłówek w wierszu 3, dane od wiersza 4. Kolumny A–I zawierają kolejno numer, imię,"
+            " nazwisko i adres podatnika, imię, nazwisko i adres małżonka, cel szczegółowy oraz"
+            " przekazaną kwotę. Dane osobowe mogą pozostać puste."
+        ),
+    }
     UPLOAD_BUTTON = "Prześlij i dopasuj automatycznie"
+    #: The submit button of a master or tax upload.
+    CHECK_BUTTON = "Prześlij i sprawdź plik"
     RETRY_BUTTON = "Ponów analizę tego samego pliku"
     RETRY_CONFIRMATION = "Potwierdzam ponowną analizę tego samego pliku."
 
@@ -47,9 +80,41 @@ class ImportMessages:
     )
     OPEN_HISTORY = "Otwórz historię importów"
     INVALID_FILE = (
-        "Nie można odczytać pliku. Sprawdź układ czterech kolumn, daty i kwoty. "
+        "Nie można odczytać pliku. Sprawdź układ kolumn podany dla wybranego typu dokumentu. "
         "Formuły nie są obsługiwane."
     )
+    #: The server's 413 (a file or cell over its limits).
+    TOO_LARGE = "Przekroczono limit pliku lub jego zawartości. Wybierz mniejszy plik."
+    #: The browser's own check of an empty file or one over 5 MiB.
+    FILE_SIZE = "Plik musi być niepusty i mieć rozmiar do 5 MiB."
+
+    # validation report
+    REPORT = "Raport wierszy importu"
+    #: The collapsed section that holds the report table.
+    REPORT_DETAILS = "Szczegóły odczytu pliku"
+    ROW_COLUMN = "Arkusz / wiersz"
+    CHECK_COLUMN = "Weryfikacja formatu"
+    #: The data columns of the report, by source (between the row and the check).
+    REPORT_COLUMNS: dict[str, tuple[str, ...]] = {
+        ImportSource.BANK: ("Data", "Nadawca i adres", "Opis", "Kwota", "Waluta"),
+        ImportSource.MASTER: (
+            "Pełna nazwa",
+            "Ulica",
+            "Kod pocztowy",
+            "Miejscowość",
+            "Województwo",
+            "Płeć",
+            "Obserwacje źródłowe",
+        ),
+        ImportSource.TAX: ("Podatnik", "Małżonek", "Cel szczegółowy", "Kwota przekazana"),
+    }
+    VALID_FORMAT = "Poprawny format"
+    ANONYMOUS = "Wpis anonimowy"
+    #: An observation without a year is labelled with its column number.
+    OBSERVATION_COLUMN = "Kolumna {column}"
+    NEXT_ROWS = "Następne wiersze"
+    #: The bank-only next step, which a master or tax report never offers.
+    MATCH_NEXT_STEP = "Następny krok: dopasuj darczyńców"
 
 
 class ImportsPage(BasePage):
@@ -82,6 +147,21 @@ class ImportsPage(BasePage):
         return self.page.get_by_text(ImportMessages.SYNTHETIC_NOTE, exact=True)
 
     @property
+    def source_select(self) -> Locator:
+        """The document type: bank statement, master database or 1.5% tax list."""
+        return self.page.get_by_role("combobox", name=ImportMessages.SOURCE_LABEL)
+
+    @property
+    def chosen_source(self) -> Locator:
+        """The label of the selected document type."""
+        return self.source_select.locator("option:checked")
+
+    @property
+    def format_help(self) -> Locator:
+        """The column instructions of the chosen document type."""
+        return self.page.locator("details.format-help > p").first
+
+    @property
     def file_input(self) -> Locator:
         return self.page.locator("#import-file")
 
@@ -102,6 +182,11 @@ class ImportsPage(BasePage):
     @property
     def upload_button(self) -> Locator:
         return self.page.get_by_role("button", name=ImportMessages.UPLOAD_BUTTON)
+
+    @property
+    def check_button(self) -> Locator:
+        """Submit of a master or tax upload."""
+        return self.page.get_by_role("button", name=ImportMessages.CHECK_BUTTON)
 
     @property
     def retry_button(self) -> Locator:
@@ -131,6 +216,57 @@ class ImportsPage(BasePage):
 
     def choose_separator(self, separator: str):
         self.separator_select.select_option(separator)
+
+    def choose_source(self, source: str):
+        self.source_select.select_option(label=ImportMessages.SOURCES[source])
+
+    # --- validation report ---------------------------------------------------------
+    @property
+    def report(self) -> Locator:
+        return self.page.get_by_role("region", name=ImportMessages.REPORT)
+
+    @property
+    def report_details(self) -> Locator:
+        """The collapsed "Szczegóły odczytu pliku" section around the report table."""
+        return self.page.locator("details").filter(
+            has=self.page.locator("summary", has_text=ImportMessages.REPORT_DETAILS)
+        )
+
+    def open_report(self):
+        """Expand the section with the report table (it starts collapsed)."""
+        if not self.report_details.evaluate("details => details.open"):
+            self.report_details.locator("summary").click()
+
+    @property
+    def report_headers(self) -> Locator:
+        return self.report.locator("thead th")
+
+    @property
+    def report_rows(self) -> Locator:
+        """The data rows of the current page (not the empty-page placeholder)."""
+        return self.report.locator("tbody tr").filter(has=self.page.locator("th[scope='row']"))
+
+    def report_row(self, worksheet: int, row: int) -> Locator:
+        """The report row of a physical sheet row, e.g. ``1 / 4``."""
+        return self.report_rows.filter(
+            has=self.page.locator("th[scope='row']", has_text=_exactly(f"{worksheet} / {row}"))
+        )
+
+    def report_cell(self, row: Locator, column: str, source: str) -> Locator:
+        """The cell of a data column (as named in ``REPORT_COLUMNS``) in a report row."""
+        return row.locator("td").nth(ImportMessages.REPORT_COLUMNS[source].index(column))
+
+    def report_check(self, row: Locator) -> Locator:
+        """The format check cell: "Poprawny format" or the list of Polish errors."""
+        return row.locator("td").last
+
+    @property
+    def next_rows_button(self) -> Locator:
+        return self.page.get_by_role("button", name=ImportMessages.NEXT_ROWS)
+
+    @property
+    def match_next_step(self) -> Locator:
+        return self.page.get_by_role("heading", name=ImportMessages.MATCH_NEXT_STEP)
 
     # --- summary of a failed batch ----------------------------------------------
     def summary_value(self, label: str) -> Locator:

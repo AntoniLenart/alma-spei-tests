@@ -172,7 +172,7 @@ def wait_until_saved(card: DonorCardPage) -> DonorCardPage:
 
 
 # --- bank upload (task 36) ----------------------------------------------------
-@step("Open the bank upload screen")
+@step("Open the import upload screen")
 def open_imports(page: Page) -> ImportsPage:
     imports = ImportsPage(page).open_from_nav()
     expect(imports.heading).to_be_visible()
@@ -200,6 +200,31 @@ def submit_upload(imports: ImportsPage, currency: str = REVIEW_CURRENCY) -> Impo
 @step("Wait for the analysis status '{state_label}'")
 def wait_for_import_state(imports: ImportsPage, state_label: str) -> ImportsPage:
     expect(imports.summary_value(ImportMessages.STATUS)).to_have_text(state_label)
+    return imports
+
+
+@step("Choose the document type '{source}'")
+def choose_import_source(imports: ImportsPage, source: str) -> ImportsPage:
+    imports.choose_source(source)
+    return imports
+
+
+@step("Send the file for a format check and wait for its report")
+def submit_source_check(imports: ImportsPage) -> ImportsPage:
+    """Submit a master or tax file; the screen ends at its validation report."""
+    imports.check_button.click()
+    expect(imports.report_details).to_be_visible()
+    imports.open_report()
+    expect(imports.report).to_be_visible()
+    return imports
+
+
+@step("Confirm and retry the format check of '{filename}'")
+def retry_source_check(imports: ImportsPage, filename: str, content: bytes) -> ImportsPage:
+    """Retry a failed master or tax analysis with the same file (no currency to confirm)."""
+    imports.choose_file(filename, content)
+    tick(imports.retry_confirmation)
+    imports.retry_button.click()
     return imports
 
 
