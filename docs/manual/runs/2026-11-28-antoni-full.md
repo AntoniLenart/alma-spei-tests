@@ -9,6 +9,7 @@
 | Browser(s) | Chrome 158, Firefox 157 (Playwright build), Edge 158 |
 | Screen sizes | desktop 1366 × 900; 390 px; 683 px wide as the 200 % zoom equivalent |
 | Method | Every step was carried out in a real browser through Playwright, one step at a time, and each screen was judged from screenshots, the page text and the accessibility tree. No screen reader was used. |
+| Screenshots | [`reports/manual/2026-11-28/`](../../../reports/manual/2026-11-28/README.md) |
 
 Four disposable stacks were used: Chrome (all scenarios, sessions and checks),
 Firefox and Edge (the browser-focus scenarios), and one more fresh database for
