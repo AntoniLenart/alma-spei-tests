@@ -5,9 +5,9 @@ except the constraint probes (writes that are always rolled back, see
 ``DbClient.constraint_violated_by``) and two fixture-only writes the app role is
 granted and the API does not expose:
 
-* ``archive_donor``      - there is no archive endpoint yet; used to build an
-                           archived donor for the status filter and to keep the
-                           default (active) list clean after a test;
+* ``archive_donor``      - builds an archived donor for the status filter and keeps
+                           the default (active) list clean after a test, without
+                           the audit entry of the archive endpoint (task 70);
 * ``clear_auth_throttle`` - resets login throttle buckets after a test that
                            deliberately exhausts them;
 * ``age_sessions``        - moves a user's sessions back in time, to check idle
@@ -346,6 +346,52 @@ class DbQueries:
         )
         return {row[0] for row in rows}
 
+    def donor_merge_violation(
+        self, actor_id: str, *, same_donor: bool = False, merged_twice: bool = False
+    ) -> str | None:
+        """The constraint a donor merge record violates (task 69).
+
+        Two new donors, each with a "merge" audit event, are recorded as merged with
+        one payment moved. ``same_donor`` merges a donor into itself; ``merged_twice``
+        records the same source as merged again, into a third donor.
+        """
+        source, target, third = _new_id(), _new_id(), _new_id()
+        statements: list[Statement] = [
+            _donor_insert(source, actor_id, {}),
+            _donor_insert(target, actor_id, {}),
+            _donor_insert(third, actor_id, {}),
+        ]
+        events = {donor: _new_id() for donor in (source, target, third)}
+        for donor, event in events.items():
+            statements.append(
+                (
+                    "INSERT INTO donor_audit_events (id, actor_id, donor_id, action)"
+                    " VALUES (%s, %s, %s, 'merge')",
+                    (event, actor_id, donor),
+                )
+            )
+        into = source if same_donor else target
+        statements.append(_merge_insert(source, into, events[source], events[target]))
+        donation = _new_id()
+        statements += [
+            _donation_insert(source, actor_id, {"id": donation}),
+            (
+                "INSERT INTO donor_merge_payments (source_donor_id, donation_id) VALUES (%s, %s)",
+                (source, donation),
+            ),
+        ]
+        if merged_twice:
+            second_event = _new_id()
+            statements += [
+                (
+                    "INSERT INTO donor_audit_events (id, actor_id, donor_id, action)"
+                    " VALUES (%s, %s, %s, 'merge')",
+                    (second_event, actor_id, source),
+                ),
+                _merge_insert(source, third, second_event, events[third]),
+            ]
+        return self.client.constraint_violated_by(statements)
+
     def archive_donor(self, donor_id: str):
         self.client.execute("UPDATE donors SET is_active = false WHERE id = %s", (donor_id,))
 
@@ -519,11 +565,20 @@ def _donor_insert(donor_id: str, actor_id: str, changes: Mapping[str, object]) -
 
 
 def _donation_insert(donor_id: str, actor_id: str, changes: Mapping[str, object]) -> Statement:
-    row = {**PROBE_DONATION, **changes}
+    """A donation insert; ``changes`` alter a valid row and may fix its ``id``."""
+    row = {"id": _new_id(), **PROBE_DONATION, **changes}
     return (
         "INSERT INTO donations (id, donor_id, amount, currency, received_on, created_by)"
         " VALUES (%s, %s, %s::numeric, %s, %s::date, %s)",
-        (_new_id(), donor_id, row["amount"], row["currency"], row["received_on"], actor_id),
+        (row["id"], donor_id, row["amount"], row["currency"], row["received_on"], actor_id),
+    )
+
+
+def _merge_insert(source: str, target: str, source_event: str, target_event: str) -> Statement:
+    return (
+        "INSERT INTO donor_merges (source_donor_id, target_donor_id, source_event_id,"
+        " target_event_id) VALUES (%s, %s, %s, %s)",
+        (source, target, source_event, target_event),
     )
 
 
