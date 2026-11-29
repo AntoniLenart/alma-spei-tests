@@ -26,6 +26,8 @@ env/
 # Test reports and artifacts (keep the directory, ignore its contents)
 /reports/*
 !/reports/.gitkeep
+# Manual test screenshots are kept in the repository (synthetic data only)
+!/reports/manual/
 
 # Environment / local configuration
 .env

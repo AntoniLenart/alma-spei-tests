@@ -49,7 +49,10 @@ fresh database whenever a scenario says "fresh demo database".
 - A **Fail** gets either a bug card on the board (`[Bug][...]`, with the steps,
   the expected and actual result and a severity) or, for wording or usability
   points, a UX note card for dev. The record links the card.
-- Screenshots may only show synthetic data.
+- Screenshots go to `reports/manual/<date>/<browser>/`, named after the case or
+  session (`D04-card.png`, `EXP2-reuse.png`), with an index in the date folder.
+  They may only show synthetic data, and never a password: black out one-time
+  passwords before committing.
 
 ## Automation candidates
 
