@@ -500,6 +500,8 @@ class RowErrorCode(StrEnum):
     INVALID_DATE = "invalid-date"
     MISSING_SENDER = "missing-sender"
     INVALID_AMOUNT = "invalid-amount"
+    #: A CSV amount like ``1.000`` whose dot could be a thousands separator.
+    AMBIGUOUS_AMOUNT = "ambiguous-amount"
 
 
 #: Polish message per staged-row validation code (contracts/imports.cljc ``row-messages``).
@@ -507,11 +509,15 @@ ROW_ERROR_MESSAGES: dict[str, str] = {
     RowErrorCode.INVALID_DATE: "Nieprawidłowa data transakcji.",
     RowErrorCode.MISSING_SENDER: "Brakuje danych nadawcy.",
     RowErrorCode.INVALID_AMOUNT: "Nieprawidłowa kwota transakcji.",
+    RowErrorCode.AMBIGUOUS_AMOUNT: (
+        "Niejednoznaczna kwota. Użyj przecinka dziesiętnego lub zapisz liczbę całkowitą"
+        " bez separatora tysięcy."
+    ),
 }
 
-#: Parser/mapping versions recorded on staged bank batches.
-BANK_PARSE_VERSION = "bank-parser-v1"
-BANK_MAPPING_VERSION = "bank-four-columns-v1"
+#: Parser/mapping versions recorded on staged bank batches (v2: ambiguous CSV amounts).
+BANK_PARSE_VERSION = "bank-parser-v2"
+BANK_MAPPING_VERSION = "bank-four-columns-v2"
 
 #: Upload limits (imports/limits.clj): file 5 MiB, whole request 6 MiB.
 IMPORT_FILE_LIMIT_BYTES = 5 * 1024 * 1024
