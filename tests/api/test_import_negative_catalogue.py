@@ -173,12 +173,6 @@ def serial_row(serial: int, *, date_style: bool = True) -> Callable[[str], str]:
     )
 
 
-#: A file whose last line ends with a lone CR gets a phantom invalid row (filed bug).
-TRAILING_CR_BUG = (
-    "a trailing CR is read back as U+FFFF and staged as an extra invalid row"
-    " (clojure.data.csv unreads the end of file); filed as a bug"
-)
-
 CATALOGUE = [
     # --- encoding ----------------------------------------------------------------
     Case("utf8-with-bom", lines(ok(1), ok(2), bom=True), staged((1, VALID), (2, VALID))),
@@ -247,13 +241,11 @@ CATALOGUE = [
         "cr-line-endings",
         lines(ok(1), ok(2), newline="\r"),
         staged((1, VALID), (2, VALID)),
-        known_bug=TRAILING_CR_BUG,
     ),
     Case(
         "mixed-line-endings",
         lambda t: f"{valid_line(t, 1)}\r\n{valid_line(t, 2)}\n{valid_line(t, 3)}\r".encode(),
         staged((1, VALID), (2, VALID), (3, VALID)),
-        known_bug=TRAILING_CR_BUG,
     ),
     Case(
         "crlf-without-final-newline",

@@ -35,8 +35,6 @@ CELL_LIMIT = 4096
 POLISH = "Zażółć Gęślą"
 #: A merged range in a sheet (unsupported).
 MERGED_CELLS = "<mergeCells count='1'><mergeCell ref='B2:C2'/></mergeCells>"
-#: The filed bug: a file ending with a lone CR gets a phantom invalid row.
-TRAILING_CR_BUG = "a trailing CR is read back as U+FFFF and staged as an extra row; filed as a bug"
 
 
 def master_file(
@@ -177,7 +175,6 @@ class TestSourceNegativeCases(BaseApiTest):
             response, HTTPStatus.BAD_REQUEST, ImportErrorPayload.UNSUPPORTED_FORMAT
         )
 
-    @pytest.mark.xfail(strict=True, reason=TRAILING_CR_BUG)
     @pytest.mark.parametrize("source", [ImportSource.MASTER, ImportSource.TAX])
     def test_a_file_ending_with_a_lone_cr_has_only_its_rows(
         self, api: AlmaSpeiApi, tag: str, source: str
