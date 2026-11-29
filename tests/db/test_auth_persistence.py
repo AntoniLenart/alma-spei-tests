@@ -18,9 +18,13 @@ ARGON2ID_PREFIX = "argon2id"
 
 @allure.feature("Account persistence")
 class TestCredentialStorage(BaseDbTest):
+    #: The session ``api`` fixture rotates the administrator's temporary password on
+    #: first sign-in; without it (``pytest tests/db`` alone) the change would still be due.
+    @pytest.mark.usefixtures("api")
     def test_password_is_stored_only_as_an_argon2id_hash(self, db: DbQueries, settings: Settings):
-        # 1. Read the QA administrator's stored credential
-        # 2. Verification: an argon2id hash that does not contain the password; no change pending
+        # 1. Sign the administrator in once, rotating its temporary password (fixture)
+        # 2. Read the QA administrator's stored credential
+        # 3. Verification: an argon2id hash that does not contain the password; no change pending
         user = db_steps.read_user(db, settings.admin_username)
         with soft_assertions():
             assert_that(user["password_hash"]).described_as(
