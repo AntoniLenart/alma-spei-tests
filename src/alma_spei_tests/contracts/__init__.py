@@ -22,6 +22,7 @@ from alma_spei_tests.contracts.donors import (
     DONOR_RESPONSE,
     DONORS_RESPONSE,
     HISTORY_RESPONSE,
+    MERGE_RESPONSE,
 )
 from alma_spei_tests.contracts.execution import (
     APPLIED_ITEMS_RESPONSE,
@@ -67,6 +68,7 @@ __all__ = [
     "HEALTH_RESPONSE",
     "HISTORY_RESPONSE",
     "ITEMS_RESPONSE",
+    "MERGE_RESPONSE",
     "PAYMENTS_RESPONSE",
     "PREVIEW_RESPONSE",
     "PROPOSALS_RESPONSE",

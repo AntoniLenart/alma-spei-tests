@@ -71,6 +71,8 @@ ROUTES = (
     Route("GET", "/api/donors/{id}"),
     Route("PUT", "/api/donors/{id}"),
     Route("GET", "/api/donors/{id}/history"),
+    Route("POST", "/api/donors/{id}/merge"),
+    Route("POST", "/api/donors/{id}/archive"),
     Route("GET", "/api/imports/capabilities"),
     Route("GET", "/api/imports"),
     Route("POST", "/api/imports/commit"),

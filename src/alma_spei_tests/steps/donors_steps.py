@@ -49,6 +49,42 @@ def get_history(api: AlmaSpeiApi, donor_id: str, **page: int) -> httpx.Response:
     return api.donors.history(donor_id, **page)
 
 
+@step("Merge donor {source_id} into another profile")
+def request_merge(
+    api: AlmaSpeiApi, source_id: str, payload: Mapping[str, object]
+) -> httpx.Response:
+    return api.donors.merge(source_id, payload)
+
+
+@step("Archive donor {donor_id}")
+def request_archive(api: AlmaSpeiApi, donor_id: str, version: int) -> httpx.Response:
+    return api.donors.archive(donor_id, {"version": version})
+
+
+def merge_payload(
+    source: Mapping[str, Any], target: Mapping[str, Any], choices: Mapping[str, str]
+) -> dict[str, object]:
+    """A merge request of ``source`` into ``target`` at their current versions."""
+    return {
+        "target-id": target["id"],
+        "source-version": source["version"],
+        "target-version": target["version"],
+        "field-choices": dict(choices),
+    }
+
+
+@step("Merge donor {source[id]} into {target[id]}")
+def merge_donors(
+    api: AlmaSpeiApi,
+    source: Mapping[str, Any],
+    target: Mapping[str, Any],
+    choices: Mapping[str, str],
+) -> dict[str, Any]:
+    """Setup step: the merge must answer 200; returns the merge response."""
+    response = api.donors.merge(source["id"], merge_payload(source, target, choices))
+    return expect_status(response, HTTPStatus.OK, "Merge donors").json()
+
+
 @step("List donors {query}")
 def list_donors(api: AlmaSpeiApi, **query: str | int) -> httpx.Response:
     return api.donors.list(**query)

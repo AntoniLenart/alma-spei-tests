@@ -51,3 +51,11 @@ class DonorsClient(BaseClient):
 
     def history(self, donor_id: str, **page: int) -> httpx.Response:
         return self._session.get(f"{self.donor_path(donor_id)}/history", params=page)
+
+    def merge(self, source_id: str, payload: Mapping[str, object]) -> httpx.Response:
+        """Merge ``source_id`` into ``payload["target-id"]`` (task 70); archives the source."""
+        return self._session.post(f"{self.donor_path(source_id)}/merge", json=payload)
+
+    def archive(self, donor_id: str, payload: Mapping[str, object]) -> httpx.Response:
+        """Archive the profile; ``payload`` carries its current ``version`` (task 70)."""
+        return self._session.post(f"{self.donor_path(donor_id)}/archive", json=payload)
