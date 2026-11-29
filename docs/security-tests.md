@@ -39,7 +39,7 @@ low alerts are reviewed and filed.
 
 | Finding | Severity | Check |
 | --- | --- | --- |
-| No Content-Security-Policy and no framing ban (clickjacking) | Medium | `test_the_ui_page_restricts_scripts_and_cannot_be_framed` (xfail) |
+| No Content-Security-Policy and no framing ban (clickjacking) | Medium, **fixed** | `test_the_ui_page_restricts_scripts_and_cannot_be_framed`, and the policy and `X-Frame-Options: DENY` on every kind of response |
 | The `Server` header names Jetty and its version | Low | `test_no_response_names_the_server_software` (xfail) |
 | Commit, undo, backup receipt and password change validate the body before the session (field names leak to anonymous clients) | Low | the four routes in `test_security_access.py` (xfail) |
 
