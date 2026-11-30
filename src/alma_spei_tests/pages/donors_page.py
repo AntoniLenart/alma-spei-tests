@@ -2,8 +2,13 @@
 
 Mirrors src/ui/alma_spei/ui/donors/views.cljs (list) and detail_views.cljs
 (card). Both render inside the auth panel once the "Darczyńcy" screen is
-selected; the card replaces the list when a donor is opened.
+selected; the card replaces the list when a donor is opened. An active card
+offers the merge and archive dialogs (task 71): a modal that searches another
+active profile, compares the differing fields and confirms the merge, or
+explains and confirms the archive.
 """
+
+import re
 
 from playwright.sync_api import Locator
 
@@ -33,9 +38,31 @@ class DonorMessages:
     CANCEL_EDIT = "Anuluj edycję"
     SAVED = "Zapisano zmiany."
     NO_PAYMENTS = "Brak wpłat dla tego darczyńcy."
+    PAYMENTS_TABLE = "Wpłaty — tylko do odczytu"
     HISTORY_HEADING = "Historia zmian profilu"
     #: audit action -> history heading (labels.cljs ``actions``)
     ACTION_LABELS = {"create": "Utworzenie profilu", "update": "Edycja profilu"}
+
+    # merge and archive (task 71)
+    ARCHIVE = "Archiwizuj profil"
+    MERGE = "Połącz z innym profilem"
+    MERGE_SEARCH = "Nazwa aktywnego profilu"
+    MERGE_SUMMARY = "Podsumowanie połączenia"
+    KEPT_PROFILE = "Zostanie zachowany profil: "
+    ARCHIVED_PROFILE = "Zostanie zarchiwizowany profil: "
+    PAYMENTS_MOVE = "Cała historia wpłat zostanie przeniesiona do zachowanego profilu."
+    SOURCE_PAYMENTS = "Wpłaty widoczne na karcie źródłowej: {count}."
+    ARCHIVE_EXPLANATION = (
+        "Profil zniknie z domyślnej listy aktywnych darczyńców. Wpłaty i historia zmian"
+        " pozostaną przy tym profilu."
+    )
+    CANCEL = "Anuluj"
+    CONFIRM_MERGE = "Potwierdź połączenie"
+    CONFIRM_ARCHIVE = "Potwierdź archiwizację"
+    MERGED = "Profile zostały połączone."
+    ARCHIVED_NOTICE = "Profil został zarchiwizowany."
+    STALE_PROFILE = "Dane profilu się zmieniły. Wczytaj aktualną kartę i porównaj profile ponownie."
+    RELOAD_CARD = "Wczytaj aktualną kartę"
 
     @staticmethod
     def results_summary(first: int, last: int, total: int) -> str:
@@ -149,6 +176,67 @@ class DonorCardPage(BasePage):
             .filter(has=self.page.locator("dt", has_text=label))
             .locator("dd")
         )
+
+    # --- merge and archive (task 71) ---------------------------------------------
+    @property
+    def archive_button(self) -> Locator:
+        return self.page.get_by_role("button", name=DonorMessages.ARCHIVE, exact=True)
+
+    @property
+    def merge_button(self) -> Locator:
+        return self.page.get_by_role("button", name=DonorMessages.MERGE, exact=True)
+
+    @property
+    def dialog(self) -> Locator:
+        return self.page.get_by_role("dialog")
+
+    @property
+    def merge_search(self) -> Locator:
+        return self.dialog.get_by_label(DonorMessages.MERGE_SEARCH)
+
+    def merge_candidate(self, name: str) -> Locator:
+        """A search result: "name, city, street"."""
+        return self.dialog.get_by_role("button", name=re.compile(rf"^{re.escape(name)}(,|$)"))
+
+    @property
+    def merge_summary(self) -> Locator:
+        return self.dialog.get_by_role("region", name=DonorMessages.MERGE_SUMMARY)
+
+    def merge_choice(self, field: str) -> Locator:
+        """The source-or-target choice of one differing field (kebab-case name)."""
+        return self.dialog.locator(f"#merge-choice-{field}")
+
+    @property
+    def merge_choices(self) -> Locator:
+        return self.dialog.locator("select[id^='merge-choice-']")
+
+    @property
+    def cancel_button(self) -> Locator:
+        return self.dialog.get_by_role("button", name=DonorMessages.CANCEL, exact=True)
+
+    @property
+    def confirm_merge_button(self) -> Locator:
+        return self.dialog.get_by_role("button", name=DonorMessages.CONFIRM_MERGE)
+
+    @property
+    def confirm_archive_button(self) -> Locator:
+        return self.dialog.get_by_role("button", name=DonorMessages.CONFIRM_ARCHIVE)
+
+    @property
+    def dialog_alert(self) -> Locator:
+        return self.dialog.get_by_role("alert")
+
+    @property
+    def reload_card_button(self) -> Locator:
+        return self.dialog.get_by_role("button", name=DonorMessages.RELOAD_CARD)
+
+    def notice(self, text: str) -> Locator:
+        return self.page.get_by_role("status").filter(has_text=text)
+
+    @property
+    def payment_rows(self) -> Locator:
+        """The payment rows of the card's history table."""
+        return self.page.get_by_role("table", name=DonorMessages.PAYMENTS_TABLE).locator("tbody tr")
 
     def start_editing(self):
         self.edit_button.click()

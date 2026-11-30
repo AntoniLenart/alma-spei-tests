@@ -157,6 +157,32 @@ def open_donor_card(donors: DonorListPage, name: str) -> DonorCardPage:
     return card
 
 
+@step("Open the merge dialog and choose '{target_name}' as the profile to keep")
+def choose_merge_target(card: DonorCardPage, search: str, target_name: str) -> DonorCardPage:
+    card.merge_button.click()
+    card.merge_search.fill(search)
+    card.dialog.get_by_role("button", name=DonorMessages.SEARCH_BUTTON).click()
+    card.merge_candidate(target_name).click()
+    expect(card.merge_summary).to_be_visible()
+    return card
+
+
+@step("Choose '{choice}' for every differing field")
+def choose_every_merge_field(card: DonorCardPage, choice: str) -> DonorCardPage:
+    for select in card.merge_choices.all():
+        select.select_option(choice)
+    return card
+
+
+@step("Archive the open donor card through its dialog")
+def archive_via_dialog(card: DonorCardPage) -> DonorCardPage:
+    card.archive_button.click()
+    expect(card.dialog).to_contain_text(DonorMessages.ARCHIVE_EXPLANATION)
+    card.confirm_archive_button.click()
+    expect(card.notice(DonorMessages.ARCHIVED_NOTICE)).to_be_visible()
+    return card
+
+
 @step("Edit the donor's {field} to '{value}' and save")
 def edit_and_save(card: DonorCardPage, field: str, value: str) -> DonorCardPage:
     card.start_editing()
