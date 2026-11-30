@@ -105,6 +105,10 @@ class ErrorCode(StrEnum):
     INVALID_PASSWORD = "invalid-password"
     PASSWORD_REUSED = "password-reused"
     STALE_DONOR = "stale-donor"
+    # donor merge and archive (tasks 69-70)
+    ARCHIVED_DONOR = "archived-donor"
+    SAME_DONOR = "same-donor"
+    MERGE_FIELD_CHOICES = "merge-field-choices"
     MALFORMED_BODY = "malformed-body"
     BODY_TOO_LARGE = "body-too-large"
     # imports (the rejection codes double as batch failure codes)
@@ -179,6 +183,20 @@ class ApiErrorPayload:
     STALE_DONOR = {
         "code": ErrorCode.STALE_DONOR,
         "message": "Dane darczyńcy zostały zmienione. Odśwież formularz i sprawdź zmiany.",
+    }
+    #: A merge or archive naming an outdated version of a profile.
+    STALE_MERGED_DONOR = {
+        "code": ErrorCode.STALE_DONOR,
+        "message": "Dane darczyńcy zostały zmienione. Wczytaj aktualny profil.",
+    }
+    ARCHIVED_DONOR = {
+        "code": ErrorCode.ARCHIVED_DONOR,
+        "message": "Wybrany profil jest zarchiwizowany.",
+    }
+    SAME_DONOR = {"code": ErrorCode.SAME_DONOR, "message": "Wybierz dwa różne profile."}
+    MERGE_FIELD_CHOICES = {
+        "code": ErrorCode.MERGE_FIELD_CHOICES,
+        "message": "Wybierz wartość dla każdego pola, które różni się między profilami.",
     }
     MALFORMED_BODY = {
         "code": ErrorCode.MALFORMED_BODY,
@@ -552,6 +570,18 @@ class AuditAction(StrEnum):
     CREATE = "create"
     UPDATE = "update"
     ARCHIVE = "archive"
+    MERGE = "merge"
+
+
+class MergeChoice(StrEnum):
+    """Which profile's value a merged field keeps (``field-choices`` values)."""
+
+    SOURCE = "source"
+    TARGET = "target"
+
+
+#: The profile fields a merge compares, in their API (kebab-case) names.
+MERGE_FIELDS = ("entity-type", "name", "first-name", "street", "postal-code", "city", "province")
 
 
 class SecurityEvent(StrEnum):

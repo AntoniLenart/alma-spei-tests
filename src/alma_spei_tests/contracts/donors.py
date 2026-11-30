@@ -84,3 +84,5 @@ AUDIT_EVENT = ClosedMap(
     }
 )
 HISTORY_RESPONSE = ClosedMap({"events": Vector(AUDIT_EVENT), "total": TOTAL})
+#: The merge route answers both profiles and how many payments moved (task 70).
+MERGE_RESPONSE = ClosedMap({"source": DONOR, "target": DONOR, "moved-donations": TOTAL})
