@@ -32,7 +32,7 @@ class ImportMessages:
     SYNTHETIC_NOTE = "Wersja testowa. Używaj wyłącznie danych syntetycznych."
     #: The import steps of a bank statement, in order; the current one is marked
     #: ``aria-current="step"``.
-    STEPS = ("Plik", "Sprawdzenie danych", "Dopasowanie", "Podsumowanie", "Zatwierdzenie")
+    STEPS = ("Plik", "Sprawdzenie danych", "Weryfikacja", "Podsumowanie", "Zatwierdzenie")
     #: The steps of a master or tax upload, which ends at the validation report.
     SOURCE_STEPS = ("Plik", "Sprawdzenie danych")
     SOURCE_LABEL = "Typ dokumentu"
@@ -63,7 +63,10 @@ class ImportMessages:
     #: The submit button of a master or tax upload.
     CHECK_BUTTON = "Prześlij i sprawdź plik"
     RETRY_BUTTON = "Ponów analizę tego samego pliku"
-    RETRY_CONFIRMATION = "Potwierdzam ponowną analizę tego samego pliku."
+    RETRY_CONFIRMATION = "Potwierdzam ponowną analizę pliku o identycznej zawartości."
+    #: After a failed analysis a corrected file is sent as a new import (task 82).
+    NEW_IMPORT_BUTTON = "Prześlij jako nowy import"
+    RECOVERY_HINT = "Poprawiony plik możesz przesłać jako nowy import, także pod tą samą nazwą."
 
     # summary <dt> labels (shown for a failed batch)
     ATTEMPT = "Próba"
@@ -79,9 +82,11 @@ class ImportMessages:
         "Kolejny import nie został utworzony."
     )
     OPEN_HISTORY = "Otwórz historię importów"
-    INVALID_FILE = (
-        "Nie można odczytać pliku. Sprawdź układ kolumn podany dla wybranego typu dokumentu. "
-        "Formuły nie są obsługiwane."
+    INVALID_FILE = "Nie można odczytać pliku. Sprawdź układ kolumn, daty i kwoty."
+    #: A bank CSV row with more columns than expected (task 85).
+    COLUMN_COUNT = (
+        "Wiersz {row} pliku CSV ma {actual} kolumn. Oczekiwana liczba kolumn to {expected}."
+        " Sprawdź separator."
     )
     #: The server's 413 (a file or cell over its limits).
     TOO_LARGE = "Przekroczono limit pliku lub jego zawartości. Wybierz mniejszy plik."
@@ -92,7 +97,9 @@ class ImportMessages:
     REPORT = "Raport wierszy importu"
     #: The collapsed section that holds the report table.
     REPORT_DETAILS = "Szczegóły odczytu pliku"
-    ROW_COLUMN = "Arkusz / wiersz"
+    #: The row column of the report: the row number of a CSV, "sheet / row" of an XLSX.
+    ROW_COLUMN = "Wiersz"
+    XLSX_ROW_COLUMN = "Arkusz / wiersz"
     CHECK_COLUMN = "Weryfikacja formatu"
     #: The data columns of the report, by source (between the row and the check).
     REPORT_COLUMNS: dict[str, tuple[str, ...]] = {
@@ -189,6 +196,14 @@ class ImportsPage(BasePage):
         return self.page.get_by_role("button", name=ImportMessages.CHECK_BUTTON)
 
     @property
+    def new_import_button(self) -> Locator:
+        return self.page.get_by_role("button", name=ImportMessages.NEW_IMPORT_BUTTON)
+
+    @property
+    def recovery_hint(self) -> Locator:
+        return self.page.get_by_text(ImportMessages.RECOVERY_HINT, exact=True)
+
+    @property
     def retry_button(self) -> Locator:
         return self.page.get_by_role("button", name=ImportMessages.RETRY_BUTTON)
 
@@ -246,10 +261,11 @@ class ImportsPage(BasePage):
         """The data rows of the current page (not the empty-page placeholder)."""
         return self.report.locator("tbody tr").filter(has=self.page.locator("th[scope='row']"))
 
-    def report_row(self, worksheet: int, row: int) -> Locator:
-        """The report row of a physical sheet row, e.g. ``1 / 4``."""
+    def report_row(self, row: int, worksheet: int | None = None) -> Locator:
+        """The report row of a physical row: ``4`` in a CSV, ``1 / 4`` in an XLSX sheet."""
+        label = str(row) if worksheet is None else f"{worksheet} / {row}"
         return self.report_rows.filter(
-            has=self.page.locator("th[scope='row']", has_text=_exactly(f"{worksheet} / {row}"))
+            has=self.page.locator("th[scope='row']", has_text=_exactly(label))
         )
 
     def report_cell(self, row: Locator, column: str, source: str) -> Locator:

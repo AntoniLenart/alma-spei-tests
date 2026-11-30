@@ -33,29 +33,10 @@ from alma_spei_tests.routes import (
 from alma_spei_tests.steps import auth_steps
 from alma_spei_tests.testbase import BaseApiTest
 
-#: Routes that validate the request body before checking the session (filed bug): an
-#: anonymous or temporary-password client gets 400/422 with field names instead.
-VALIDATED_BEFORE_AUTH = {
-    "POST /api/auth/password",
-    "POST /api/imports/commit",
-    "POST /api/imports/undo-last",
-    "POST /api/imports/{id}/previews/{preview}/backup",
-}
-VALIDATED_BEFORE_AUTH_BUG = "the body is validated before the session is checked; filed as a bug"
-
 
 def route_params(routes: tuple[Route, ...]) -> list:
-    """The routes as parameters; one with the filed bug is a strict expected failure."""
-    return [
-        pytest.param(
-            route,
-            id=route.id,
-            marks=[pytest.mark.xfail(strict=True, reason=VALIDATED_BEFORE_AUTH_BUG)]
-            if route.id in VALIDATED_BEFORE_AUTH
-            else [],
-        )
-        for route in routes
-    ]
+    """The routes as test parameters, named by method and path."""
+    return [pytest.param(route, id=route.id) for route in routes]
 
 
 @allure.feature("Security: access")

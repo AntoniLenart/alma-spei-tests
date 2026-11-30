@@ -105,6 +105,8 @@ class ErrorCode(StrEnum):
     INVALID_PASSWORD = "invalid-password"
     PASSWORD_REUSED = "password-reused"
     STALE_DONOR = "stale-donor"
+    #: A same-file duplicate whose kept row no longer matches (task 83).
+    STALE_ROW_DUPLICATE = "stale-row-duplicate"
     # donor merge and archive (tasks 69-70)
     ARCHIVED_DONOR = "archived-donor"
     SAME_DONOR = "same-donor"
@@ -213,6 +215,11 @@ class ImportErrorPayload:
 
     _BAD_FILE = "Nieprawidłowy format pliku importu."
     INVALID_STRUCTURE = {"code": ErrorCode.INVALID_STRUCTURE, "message": _BAD_FILE}
+    #: A bank CSV row with more than four columns (task 85); the body adds ``columns``.
+    CSV_COLUMN_COUNT = {
+        "code": ErrorCode.INVALID_STRUCTURE,
+        "message": "Wiersz CSV ma nieprawidłową liczbę kolumn.",
+    }
     PARSE_FAILED = {"code": ErrorCode.PARSE_FAILED, "message": _BAD_FILE}
     UNSUPPORTED_FORMAT = {"code": ErrorCode.UNSUPPORTED_FORMAT, "message": _BAD_FILE}
     RESOURCE_LIMIT = {
@@ -334,6 +341,8 @@ class ExceptionReason(StrEnum):
     UNSUPPORTED_AMOUNT = "unsupported-amount"
     STALE_CATALOG = "stale-catalog"
     MANUAL_REVIEW = "manual-review"
+    #: The sender matches only archived profiles (they are shown, not assigned).
+    ARCHIVED_IDENTITY_MATCH = "archived-identity-match"
 
 
 class MatchReason:
@@ -342,6 +351,8 @@ class MatchReason:
 
     EXACT = "Zgodna pełna nazwa i pełny adres."
     NAME_AND_ADDRESS = "Podobna pełna nazwa i pełny adres."
+    #: A similar name in the sender's postal code and city, at another street (task 87).
+    NAME_AND_LOCALITY = "Podobna pełna nazwa, zgodny kod pocztowy i miejscowość."
     NAME = "Podobna pełna nazwa; adres różni się lub jest niepełny."
     ADDRESS = "Podobny pełny adres; nazwa się różni."
     LAST_NAME = "Zgodny ostatni człon nazwy; sprawdź imię i adres."
@@ -393,6 +404,8 @@ class Disposition(StrEnum):
     UNRESOLVED = "unresolved"
     NEW = "new"
     EXISTING = "existing"
+    #: A repeat of another row of the same upload, which stays the only payment (task 83).
+    SAME_FILE = "same-file"
 
 
 class BlockerCode(StrEnum):

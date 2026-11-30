@@ -15,7 +15,12 @@ from assertpy import assert_that, soft_assertions
 from playwright.sync_api import Locator, Page, expect
 
 from alma_spei_tests.clients import AlmaSpeiApi
-from alma_spei_tests.constants import ROW_ERROR_MESSAGES, DecisionKind, RowErrorCode
+from alma_spei_tests.constants import (
+    REVIEW_CURRENCY,
+    ROW_ERROR_MESSAGES,
+    DecisionKind,
+    RowErrorCode,
+)
 from alma_spei_tests.data import BankRow, BankStatement
 from alma_spei_tests.pages import DonorMessages, ReviewMessages, ReviewPage
 from alma_spei_tests.steps import imports_steps, review_steps, ui_steps
@@ -110,8 +115,9 @@ class TestExceptionUi(BaseE2ETest):
     ):
         # 1. Deep-link to a staged batch, run the matching and explain row 2
         # 2. Search the catalogue by this test's tag and compare with the tagged donor
-        # 3. Verification: the source card shows row 2's raw values and an unknown currency;
-        #    the donor card shows the donor's type, name, city and active status
+        # 3. Verification: the source card shows row 2's values with the amount as read and
+        #    the file's currency; the donor card shows the donor's type, name, city and
+        #    active status
         batch = staged_upload["batch"]
         source = bank_statement.rows[1]
         review = ui_steps.open_review_batch(signed_in_page, batch["id"], batch["original-filename"])
@@ -128,7 +134,7 @@ class TestExceptionUi(BaseE2ETest):
                     ReviewMessages.SOURCE_SENDER: source.sender,
                     ReviewMessages.SOURCE_DESCRIPTION: source.description,
                     ReviewMessages.SOURCE_AMOUNT: source.amount,
-                    ReviewMessages.CURRENCY: ReviewMessages.UNKNOWN_CURRENCY,
+                    ReviewMessages.CURRENCY: REVIEW_CURRENCY,
                 }
             )
             assert_that(card_values(review, review.donor_card, DONOR_LABELS)).described_as(
@@ -147,13 +153,14 @@ class TestExceptionUi(BaseE2ETest):
     ):
         # 1. Stage a statement whose second line is invalid (fixture)
         # 2. Deep-link to it, run the matching and explain the invalid row
-        # 3. Verification: the alert that choosing a donor fixes nothing, and the source card's
-        #    notice with the Polish reasons
+        # 3. Verification: the alert that choosing a donor fixes nothing, no donor choice at
+        #    all (task 87), and the source card's notice with the Polish reasons
         batch = api_staged_invalid["batch"]
         review = ui_steps.open_review_batch(signed_in_page, batch["id"], batch["original-filename"])
         ui_steps.run_matching(review)
         ui_steps.explain_exception(review, 2, ReviewMessages.REASONS["invalid-row"])
         expect(review.invalid_row_alert).to_have_text(ReviewMessages.INVALID_ROW_ALERT)
+        expect(review.donor_choice).to_have_count(0)
         expect(review.source_card).to_contain_text(ReviewMessages.INVALID_ROW_NOTICE)
         expect(review.source_card.locator("li")).to_have_text(
             [

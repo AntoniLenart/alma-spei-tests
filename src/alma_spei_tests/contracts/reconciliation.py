@@ -8,7 +8,7 @@ of two views (``queue``): the exceptions, or the automatic exact matches with
 their donors.
 """
 
-from alma_spei_tests.contracts.decisions import CURRENCY
+from alma_spei_tests.contracts.decisions import CURRENCY, PROPOSAL
 from alma_spei_tests.contracts.donors import DONOR
 from alma_spei_tests.contracts.imports import BATCH, POSITIVE, ROW_COUNT, STAGED_ROW
 from alma_spei_tests.contracts.schema import (
@@ -44,7 +44,9 @@ EXCEPTION_ROW = ClosedMap(
         "reason": STRING,
         "new-profile-candidate": BOOLEAN,
         "candidates": Vector(SUGGESTED_DONOR),
-    }
+    },
+    #: New donors already prepared in this import that resemble the sender (task 87).
+    optional={"prepared-profiles": Vector(PROPOSAL)},
 )
 #: A row the matching linked to a donor automatically (task 62).
 EXACT_MATCH = ClosedMap({"row": STAGED_ROW, "donor": DONOR})
@@ -62,5 +64,7 @@ RECONCILIATION_RESPONSE = ClosedMap(
         "limit": POSITIVE,
         "offset": ROW_COUNT,
         "ready": BOOLEAN,
-    }
+    },
+    #: The exception asked for by ``worksheet``/``row`` (task 86), when it is one.
+    optional={"selected-exception": Maybe(EXCEPTION_ROW)},
 )

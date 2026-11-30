@@ -97,7 +97,8 @@ class TestSuggestionRanking(BaseApiTest):
     ):
         # 1. Create one more namesake than the suggestion limit, each at its own address
         # 2. Stage a row from that name at yet another address and reconcile it
-        # 3. Verification: five namesakes are suggested
+        # 3. Verification: five namesakes are suggested (all in the sender's postal code and
+        #    city, at other streets)
         name = f"Jadwiga Liczna {tag}"
         profile = new_donor_profile(tag=tag)
         for number in range(MAX_SUGGESTIONS + 1):
@@ -107,7 +108,29 @@ class TestSuggestionRanking(BaseApiTest):
         row = first_exception(review_steps.reconcile(api, batch_id, INDIVIDUALS).json())
         assert_that([reason for _, reason in suggested(row)]).described_as(
             "no more than five namesakes should be suggested"
-        ).is_equal_to([MatchReason.NAME] * MAX_SUGGESTIONS)
+        ).is_equal_to([MatchReason.NAME_AND_LOCALITY] * MAX_SUGGESTIONS)
+
+    def test_a_namesake_in_the_senders_town_is_suggested_before_one_elsewhere(
+        self, api: AlmaSpeiApi, donor_factory: DonorFactory, tag: str
+    ):
+        # 1. Create two namesakes of a sender: one in the sender's postal code and city at
+        #    another street, one in another town
+        # 2. Stage a row from that sender and reconcile it
+        # 3. Verification: the namesake in the same town comes first, with its own reason
+        sender = new_donor_profile(tag=tag)
+        street, _, _ = elsewhere_address(f"{tag}-ulica")
+        same_town = donor_factory(sender.with_changes(street=street))
+        other_town = donor_factory(elsewhere(sender, f"{tag}-daleko", name=sender.name))
+        batch_id = imports_steps.stage_senders(api, tag, [sender_line(sender)])
+        row = first_exception(review_steps.reconcile(api, batch_id, INDIVIDUALS).json())
+        assert_that(suggested(row)).described_as(
+            "a namesake in the sender's postal code and city should rank first and say so"
+        ).is_equal_to(
+            [
+                (same_town["id"], MatchReason.NAME_AND_LOCALITY),
+                (other_town["id"], MatchReason.NAME),
+            ]
+        )
 
 
 @allure.feature("Donor suggestions")

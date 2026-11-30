@@ -69,7 +69,10 @@ class ReviewMessages:
     SOURCE_DATE = "Data w pliku"
     SOURCE_SENDER = "Nadawca i adres (oryginalny tekst)"
     SOURCE_DESCRIPTION = "Opis"
-    SOURCE_AMOUNT = "Kwota w pliku"
+    #: The amount as read, with a decimal comma (task 85).
+    SOURCE_AMOUNT = "Kwota"
+    #: The amount as written, shown only when it could not be read.
+    SOURCE_AMOUNT_AS_WRITTEN = "Kwota w pliku"
     CURRENCY = "Waluta"
 
     # donor card <dt> labels (labels.cljs ``fields`` plus Typ/Status)
@@ -144,8 +147,9 @@ class ReviewMessages:
         return f"Dopasowane w 100% ({total})"
 
     @staticmethod
-    def source_location(row: int, worksheet: int = 1) -> str:
-        return f"Arkusz {worksheet}, wiersz {row}"
+    def source_location(row: int, worksheet: int | None = None) -> str:
+        """Where a row comes from: "Wiersz 2" in a CSV, "Arkusz 1, wiersz 2" in an XLSX."""
+        return f"Wiersz {row}" if worksheet is None else f"Arkusz {worksheet}, wiersz {row}"
 
     @staticmethod
     def compare_label(name: str, city: str) -> str:
@@ -299,7 +303,11 @@ class ReviewPage(BasePage):
 
     @property
     def invalid_row_alert(self) -> Locator:
-        return self.page.locator("div.guided-review-editor p[role='alert']")
+        return (
+            self.page.get_by_role("main")
+            .get_by_role("alert")
+            .filter(has_text=ReviewMessages.INVALID_ROW_ALERT)
+        )
 
     @property
     def donor_choice(self) -> Locator:

@@ -27,6 +27,10 @@ from alma_spei_tests.data.factories import TAG_PREFIX, seeded_faker
 _XLSX_EPOCH = dt.date(1899, 12, 30)
 
 
+#: How the screens show a date (task 85).
+SHOWN_DATE_FORMAT = "%d.%m.%Y"
+
+
 @dataclass(frozen=True)
 class BankRow:
     """One statement line exactly as written to the file (raw source text)."""
@@ -40,6 +44,13 @@ class BankRow:
     def date_text(self) -> str:
         """The date cell as written to the file (ISO for ``date`` values)."""
         return self.date.isoformat() if isinstance(self.date, dt.date) else self.date
+
+    @property
+    def date_shown(self) -> str:
+        """The date as the review screens show it: DD.MM.RRRR (task 85)."""
+        return (
+            self.date.strftime(SHOWN_DATE_FORMAT) if isinstance(self.date, dt.date) else self.date
+        )
 
     def cells(self) -> list[str]:
         return [self.date_text, self.sender, self.description, self.amount]

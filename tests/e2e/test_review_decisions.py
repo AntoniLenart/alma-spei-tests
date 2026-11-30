@@ -140,8 +140,8 @@ class TestExceptionDecisionsUi(BaseE2ETest):
         tag: str,
     ):
         # 1. Open a staged batch, run the matching, explain row 1 and assign the tagged donor
-        # 2. Verify nothing is filled in for the payment and the save is disabled, with the
-        #    currency, evidence, treatment and overlap check listed as missing
+        # 2. Verify the currency is filled in from the file (task 87) and the save is
+        #    disabled, with the evidence, treatment and overlap check listed as missing
         # 3. Answer everything but the overlap check
         # 4. Verify the save is still disabled, with only the overlap check missing
         # 5. Confirm the overlap check and save
@@ -154,11 +154,10 @@ class TestExceptionDecisionsUi(BaseE2ETest):
         ui_steps.compare_with_donor(review, tag, donor["name"], donor["city"])
         ui_steps.assign_compared_donor(review)
         save = review.editor_button(ReviewMessages.SAVE_EXPLANATION)
-        expect(review.currency_input).to_have_value("")
+        expect(review.currency_input).to_have_value(REVIEW_CURRENCY)
         expect(save).to_be_disabled()
         expect(review.missing_checks).to_have_text(
             [
-                ReviewMessages.MISSING_CURRENCY,
                 ReviewMessages.MISSING_EVIDENCE,
                 ReviewMessages.MISSING_DISPOSITION,
                 ReviewMessages.MISSING_OVERLAP,
