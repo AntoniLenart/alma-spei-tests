@@ -1,0 +1,7 @@
+Low: Insufficient Site Isolation Against Spectre Vulnerability (6)
+Low: Permissions Policy Header Not Set (2)
+Low: Timestamp Disclosure - Unix (258)
+Low: ZAP is Out of Date (1)
+Informational: Information Disclosure - Suspicious Comments (1)
+Informational: Modern Web Application (1)
+Informational: Non-Storable Content (6)

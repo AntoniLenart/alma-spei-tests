@@ -1,0 +1,11 @@
+18:04:16 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:16 INFO  step: STEP: Upload 'QA-cc576776.csv' and expect it to be staged
+18:04:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:16 INFO  step: STEP: Create donor 'Iwo Mandrysz QA-cc576776'
+18:04:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:16 INFO  step: STEP: Deep-link to the summary of import 52658838-ff1f-4b6b-80c3-fb69d525de0a
+18:04:17 INFO  step: STEP: Wait for the import summary of 'QA-cc576776.csv'
+18:04:17 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:17 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Ada Młyńczyk')
+18:04:17 INFO  step: STEP: Look up active donors in the catalogue
+18:04:17 INFO  step: STEP: Search for 'QA-cc576776' and compare with 'Iwo Mandrysz QA-cc576776'

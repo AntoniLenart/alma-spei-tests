@@ -1,0 +1,4 @@
+18:02:30 INFO  step: STEP: Create donor 'Eliza Maszkiewicz QA-e5a94293-cel'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Merge donor not-a-uuid into another profile
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/not-a-uuid/merge "HTTP/1.1 404 Not Found"

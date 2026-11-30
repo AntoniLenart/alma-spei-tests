@@ -1,0 +1,11 @@
+18:02:26 INFO  step: STEP: Stage one row per sender for QA-9e318ec2
+18:02:26 INFO  step: STEP: Upload 'QA-9e318ec2.csv' and expect it to be staged
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Reconcile import b73814e5-fcc5-4544-8257-599833fd50fc under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:26 INFO  step: STEP: Read the review versions of row 1 of import b73814e5-fcc5-4544-8257-599833fd50fc
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b73814e5-fcc5-4544-8257-599833fd50fc/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b73814e5-fcc5-4544-8257-599833fd50fc/reconciliation "HTTP/1.1 200 OK"
+18:02:26 INFO  step: STEP: Read the decision of row 1 of import b73814e5-fcc5-4544-8257-599833fd50fc
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b73814e5-fcc5-4544-8257-599833fd50fc/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:26 INFO  step: STEP: List the donor proposals of import b73814e5-fcc5-4544-8257-599833fd50fc {}
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b73814e5-fcc5-4544-8257-599833fd50fc/donor-proposals "HTTP/1.1 200 OK"

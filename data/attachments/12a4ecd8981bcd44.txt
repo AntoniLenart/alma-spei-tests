@@ -1,0 +1,8 @@
+18:02:54 INFO  step: STEP: Upload 'QA-e25aab28.csv' and expect it to be staged
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Propose donor 'Patryk Jaśkowiec QA-e25aab28' for import 2320657d-a5d8-4130-a898-9233707eed43
+18:02:54 INFO  step: STEP: Read the review versions of row 1 of import 2320657d-a5d8-4130-a898-9233707eed43
+18:02:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2320657d-a5d8-4130-a898-9233707eed43/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/2320657d-a5d8-4130-a898-9233707eed43/donor-proposals "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: List donors tagged QA-e25aab28
+18:02:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-e25aab28&status=all "HTTP/1.1 200 OK"

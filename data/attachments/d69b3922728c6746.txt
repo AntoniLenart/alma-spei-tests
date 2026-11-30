@@ -1,0 +1,30 @@
+18:02:35 INFO  step: STEP: Upload 'QA-4953db16.csv' and expect it to be staged
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:35 INFO  step: STEP: Create donor 'Eliza Dycha QA-4953db16'
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:35 INFO  step: STEP: Decide every row of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Decide row 1 of import e7903284-fc77-40f9-94bc-b579883aaca7 ('existing-donor')
+18:02:35 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Read the review versions of row 1 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:35 INFO  step: STEP: Decide row 2 of import e7903284-fc77-40f9-94bc-b579883aaca7 ('existing-donor')
+18:02:35 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Read the review versions of row 2 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:35 INFO  step: STEP: Commit import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Prepare, back up and approve import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Create a ready preview of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Prepare a preview of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  step: STEP: Read the review versions of row 1 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:35 INFO  step: STEP: Request a preview of import e7903284-fc77-40f9-94bc-b579883aaca7 at batch version 4
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/preview "HTTP/1.1 201 Created"
+18:02:35 INFO  step: STEP: Confirm a backup of the ready preview
+18:02:35 INFO  step: STEP: Request a backup receipt for preview 8beed025-303a-44dc-b0d4-533a3491c0a2 of import e7903284-fc77-40f9-94bc-b579883aaca7
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e7903284-fc77-40f9-94bc-b579883aaca7/previews/8beed025-303a-44dc-b0d4-533a3491c0a2/backup "HTTP/1.1 200 OK"
+18:02:35 INFO  step: STEP: Submit an import commit
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+18:02:35 INFO  step: STEP: Submit an import commit
+18:02:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 409 Conflict"

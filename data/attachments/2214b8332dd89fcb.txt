@@ -1,0 +1,6 @@
+18:02:39 INFO  step: STEP: Count rows in the canonical donor tables
+18:02:39 INFO  step: STEP: Upload 'QA-4192f0d6-nasty-field+truncated.csv' as a bank import
+18:02:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:39 INFO  step: STEP: Read staged rows of import ffc75e87-80e7-403a-88b4-68508544e58a {'limit': 100, 'offset': 0}
+18:02:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ffc75e87-80e7-403a-88b4-68508544e58a/rows?limit=100&offset=0 "HTTP/1.1 200 OK"
+18:02:39 INFO  step: STEP: Count rows in the canonical donor tables

@@ -1,0 +1,9 @@
+18:04:48 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:48 INFO  step: STEP: Upload '<img src=x onerror=window.__almaXss=1>QA-cda96b90.csv' as a bank import
+18:04:48 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:48 INFO  step: STEP: Open the import review queue
+18:04:49 INFO  step: STEP: Deep-link to the summary of import e5deaba1-3793-4069-97fd-f68d09040758
+18:04:49 INFO  step: STEP: Wait for the import summary of '<img src=x onerror=window.__almaXss=1>QA-cda96b90.csv'
+18:04:49 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:49 INFO  step: STEP: Explain the exception of row 1 (the card showing '<svg onload=window.__almaXss=1> QA-cda96b90')
+18:04:49 INFO  step: STEP: Open the import history from the navigation

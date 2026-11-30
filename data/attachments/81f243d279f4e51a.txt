@@ -1,0 +1,15 @@
+18:02:58 INFO  step: STEP: Create donor 'Piotr Teterycz QA-deb2933f'
+18:02:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:58 INFO  step: STEP: Upload 'QA-deb2933f.csv' and expect it to be staged
+18:02:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:58 INFO  step: STEP: Decide row 1 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78 ('existing-donor')
+18:02:58 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78
+18:02:58 INFO  step: STEP: Read the review versions of row 1 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78
+18:02:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/09f12c0f-cdb1-4990-a1a9-a87c36f34d78/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:58 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/09f12c0f-cdb1-4990-a1a9-a87c36f34d78/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:58 INFO  step: STEP: Read the review versions of row 1 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78
+18:02:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/09f12c0f-cdb1-4990-a1a9-a87c36f34d78/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:59 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78
+18:02:59 INFO  step: STEP: Read the review versions of row 2 of import 09f12c0f-cdb1-4990-a1a9-a87c36f34d78
+18:02:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/09f12c0f-cdb1-4990-a1a9-a87c36f34d78/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:59 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/09f12c0f-cdb1-4990-a1a9-a87c36f34d78/rows/1/2/decision "HTTP/1.1 409 Conflict"

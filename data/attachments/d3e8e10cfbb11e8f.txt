@@ -1,0 +1,4 @@
+18:03:08 INFO  step: STEP: Create donor 'Urszula Taranek QA-1a4599ca'
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:08 INFO  step: STEP: Read the change history of donor 218ebda3-3f4d-4adb-a940-f245c16f4588
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/218ebda3-3f4d-4adb-a940-f245c16f4588/history "HTTP/1.1 200 OK"

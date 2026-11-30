@@ -1,0 +1,6 @@
+18:03:07 INFO  step: STEP: Upload 'QA-76b264ff.csv' and expect it to be staged
+18:03:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:03:07 INFO  step: STEP: Create donor 'Ksawery Szkaradek QA-76b264ff'
+18:03:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:07 INFO  step: STEP: Look up existing payments for import 835cd76f-2061-43a1-b5ce-305bfbdaa351 with [('donor-id', '6a733ea7-8391-496b-9403-c75091415e4d')]
+18:03:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/835cd76f-2061-43a1-b5ce-305bfbdaa351/payments?donor-id=6a733ea7-8391-496b-9403-c75091415e4d "HTTP/1.1 200 OK"

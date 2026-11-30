@@ -1,0 +1,13 @@
+18:02:26 INFO  step: STEP: Create donor 'Oskar Węgrzyk QA-e4eb3942'
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Create donor 'Oskar Węgrzyk QA-e4eb3942'
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Stage one row per sender for QA-e4eb3942
+18:02:26 INFO  step: STEP: Upload 'QA-e4eb3942.csv' and expect it to be staged
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Reconcile import 11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:26 INFO  step: STEP: Read the review versions of row 1 of import 11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf/reconciliation "HTTP/1.1 200 OK"
+18:02:26 INFO  step: STEP: Read the decision of row 1 of import 11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/11333f17-5c97-4b78-a3c6-b4f2fd3a7dbf/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+18:02:39 INFO  step: STEP: Count rows in the canonical donor tables
+18:02:39 INFO  step: STEP: Upload 'QA-4192f0d6-embedded-newline+drop-column.csv' as a bank import
+18:02:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:39 INFO  step: STEP: Read staged rows of import 64da519a-00e4-45c7-889a-1ff3d1231453 {'limit': 100, 'offset': 0}
+18:02:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/64da519a-00e4-45c7-889a-1ff3d1231453/rows?limit=100&offset=0 "HTTP/1.1 200 OK"
+18:02:39 INFO  step: STEP: Count rows in the canonical donor tables

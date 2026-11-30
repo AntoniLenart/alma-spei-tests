@@ -1,0 +1,11 @@
+18:02:26 INFO  step: STEP: Create donor 'Tymoteusz Małocha QA-489aeeaa'
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Stage one row per sender for QA-489aeeaa
+18:02:26 INFO  step: STEP: Upload 'QA-489aeeaa.csv' and expect it to be staged
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:26 INFO  step: STEP: Reconcile import a4281050-0530-4b70-8c3b-150aa21310b3 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:26 INFO  step: STEP: Read the review versions of row 1 of import a4281050-0530-4b70-8c3b-150aa21310b3
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4281050-0530-4b70-8c3b-150aa21310b3/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a4281050-0530-4b70-8c3b-150aa21310b3/reconciliation "HTTP/1.1 200 OK"
+18:02:26 INFO  step: STEP: Read the decision of row 1 of import a4281050-0530-4b70-8c3b-150aa21310b3
+18:02:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4281050-0530-4b70-8c3b-150aa21310b3/rows/1/1/decision "HTTP/1.1 200 OK"

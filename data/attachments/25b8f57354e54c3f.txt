@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Tymoteusz Kostek QA-2ab6a538'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 8bb29ece-b4b5-4971-889d-bcd952a0692f
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/8bb29ece-b4b5-4971-889d-bcd952a0692f "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 8bb29ece-b4b5-4971-889d-bcd952a0692f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/8bb29ece-b4b5-4971-889d-bcd952a0692f/history "HTTP/1.1 200 OK"

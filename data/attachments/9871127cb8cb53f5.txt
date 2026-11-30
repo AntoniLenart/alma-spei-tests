@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Open the import upload screen
+INFO     step:_decorator.py:52 STEP: Choose the document type 'tax'
+INFO     step:_decorator.py:52 STEP: Choose 'QA-ae366c80.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Wait for the analysis status 'Analiza zakończona błędem'
+INFO     step:_decorator.py:52 STEP: Confirm and retry the format check of 'QA-ae366c80.csv'

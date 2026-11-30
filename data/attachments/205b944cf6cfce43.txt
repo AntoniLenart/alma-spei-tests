@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-1eedeb68.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import 2e19c7f0-3582-4566-a332-eeb7da07e06e
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-1eedeb68.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 2 (the card showing 'Ryszard Bejm')
+INFO     step:_decorator.py:52 STEP: Read the decision of row 2 of import 2e19c7f0-3582-4566-a332-eeb7da07e06e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/2e19c7f0-3582-4566-a332-eeb7da07e06e/rows/1/2/decision "HTTP/1.1 200 OK"

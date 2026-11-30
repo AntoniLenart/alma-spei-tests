@@ -1,0 +1,6 @@
+18:02:46 INFO  step: STEP: Upload 'QA-a2c31749.csv' and expect it to be staged
+18:02:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:46 INFO  step: STEP: Create donor 'Nicole Bisaga QA-a2c31749'
+18:02:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:46 INFO  step: STEP: Compare staged row 1/1 of import 214ed7df-303d-48d7-8d10-d08ba13f7d67 with donor None
+18:02:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/214ed7df-303d-48d7-8d10-d08ba13f7d67/rows/1/1/comparison "HTTP/1.1 400 Bad Request"

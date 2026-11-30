@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Robert'); DROP TABLE donors; -- QA-4384ac7b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 8cd8a30f-9cf1-44c7-b15b-4020273be080
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/8cd8a30f-9cf1-44c7-b15b-4020273be080 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-4384ac7b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-4384ac7b "HTTP/1.1 200 OK"

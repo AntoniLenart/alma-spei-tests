@@ -1,0 +1,7 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Open the import upload screen
+INFO     step:_decorator.py:52 STEP: Choose 'QA-8be889cd.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Confirm the file's currency PLN and submit it
+INFO     step:_decorator.py:52 STEP: Wait for the analysis status 'Analiza zakończona błędem'
+INFO     step:_decorator.py:52 STEP: Choose 'QA-8be889cd-poprawiony.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-8be889cd-poprawiony.csv'

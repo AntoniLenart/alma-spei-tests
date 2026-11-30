@@ -1,0 +1,18 @@
+18:04:41 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:41 INFO  step: STEP: Upload 'QA-c04258f1.csv' and expect it to be staged
+18:04:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:41 INFO  step: STEP: Create donor 'Oskar Gajcy QA-c04258f1'
+18:04:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:41 INFO  step: STEP: Decide every row of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:41 INFO  step: STEP: Decide row 1 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75 ('existing-donor')
+18:04:41 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:41 INFO  step: STEP: Read the review versions of row 1 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:41 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5d3c6200-70fe-426d-9fb6-9446359cbb75/rows/1/1/decision "HTTP/1.1 200 OK"
+18:04:41 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/5d3c6200-70fe-426d-9fb6-9446359cbb75/rows/1/1/decision "HTTP/1.1 200 OK"
+18:04:41 INFO  step: STEP: Decide row 2 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75 ('existing-donor')
+18:04:41 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:41 INFO  step: STEP: Read the review versions of row 2 of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:41 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5d3c6200-70fe-426d-9fb6-9446359cbb75/rows/1/2/decision "HTTP/1.1 200 OK"
+18:04:41 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/5d3c6200-70fe-426d-9fb6-9446359cbb75/rows/1/2/decision "HTTP/1.1 200 OK"
+18:04:41 INFO  step: STEP: Deep-link to the summary of import 5d3c6200-70fe-426d-9fb6-9446359cbb75
+18:04:42 INFO  step: STEP: Wait for the import summary of 'QA-c04258f1.csv'

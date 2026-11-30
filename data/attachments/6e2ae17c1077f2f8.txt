@@ -1,0 +1,5 @@
+18:02:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:47 INFO  step: STEP: Upload 'QA-d703ea22.csv' and expect it to be staged
+18:02:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:47 INFO  step: STEP: Read staged rows of import 59b81c0e-08fa-4139-83c8-ac8e651e0da3 {}
+18:02:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/59b81c0e-08fa-4139-83c8-ac8e651e0da3/rows "HTTP/1.1 401 Unauthorized"

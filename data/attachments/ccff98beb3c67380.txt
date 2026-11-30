@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Agnieszka Białk QA-43b6d5fd'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-43b6d5fd.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Compare staged row 1/1 of import 13057973-b502-404c-9d05-ddc1b1a8488b with donor d200ee43-7082-43fa-ae72-ee4e9ea96699
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/13057973-b502-404c-9d05-ddc1b1a8488b/rows/1/1/comparison?donor-id=d200ee43-7082-43fa-ae72-ee4e9ea96699 "HTTP/1.1 200 OK"

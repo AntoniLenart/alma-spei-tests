@@ -1,0 +1,4 @@
+18:02:39 INFO  step: STEP: Upload 'QA-11e56fab.csv' and expect it to be staged
+18:02:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:39 INFO  step: STEP: Read the import history {'limit': 1}
+18:02:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports?limit=1 "HTTP/1.1 200 OK"

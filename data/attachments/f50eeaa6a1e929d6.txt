@@ -1,0 +1,11 @@
+18:02:25 INFO  step: STEP: Create donor 'Fryderyk Cybul QA-4bc6ef87'
+18:02:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:25 INFO  step: STEP: Stage one row per sender for QA-4bc6ef87
+18:02:25 INFO  step: STEP: Upload 'QA-4bc6ef87.csv' and expect it to be staged
+18:02:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:25 INFO  step: STEP: Reconcile import 6193ecd7-ca07-4824-b94a-dc8d3938fd36 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:25 INFO  step: STEP: Read the review versions of row 1 of import 6193ecd7-ca07-4824-b94a-dc8d3938fd36
+18:02:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6193ecd7-ca07-4824-b94a-dc8d3938fd36/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6193ecd7-ca07-4824-b94a-dc8d3938fd36/reconciliation "HTTP/1.1 200 OK"
+18:02:25 INFO  step: STEP: Read the review history of import 6193ecd7-ca07-4824-b94a-dc8d3938fd36 {}
+18:02:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6193ecd7-ca07-4824-b94a-dc8d3938fd36/review-events "HTTP/1.1 200 OK"

@@ -1,0 +1,14 @@
+18:02:55 INFO  step: STEP: Upload 'QA-3fac2a80.csv' and expect it to be staged
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Create donor proposal 'Fundacja Pierwsza QA-3fac2a80' for import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  step: STEP: Propose donor 'Fundacja Pierwsza QA-3fac2a80' for import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  step: STEP: Read the review versions of row 1 of import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/764e6a26-5bed-4059-b6c9-49c0f3ce1fec/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/764e6a26-5bed-4059-b6c9-49c0f3ce1fec/donor-proposals "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Create donor proposal 'Fundacja Druga QA-3fac2a80' for import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  step: STEP: Propose donor 'Fundacja Druga QA-3fac2a80' for import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  step: STEP: Read the review versions of row 1 of import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/764e6a26-5bed-4059-b6c9-49c0f3ce1fec/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/764e6a26-5bed-4059-b6c9-49c0f3ce1fec/donor-proposals "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: List the donor proposals of import 764e6a26-5bed-4059-b6c9-49c0f3ce1fec {}
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/764e6a26-5bed-4059-b6c9-49c0f3ce1fec/donor-proposals "HTTP/1.1 200 OK"

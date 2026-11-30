@@ -1,0 +1,2 @@
+18:03:24 INFO  step: STEP: Read user qa.admin with its local credential
+18:03:24 INFO  step: STEP: Probe a donor row with {'created_by': '3a5b05b3-2020-4997-8980-eb20e8d95e3b'} (rolled back)

@@ -1,0 +1,8 @@
+18:02:31 INFO  step: STEP: Create donor 'Cyprian Dumała QA-efd2e353'
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:31 INFO  step: STEP: Update donor 6d1fe835-5f5d-45d7-8f53-92d8ea5840cf
+18:02:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/6d1fe835-5f5d-45d7-8f53-92d8ea5840cf "HTTP/1.1 200 OK"
+18:02:31 INFO  step: STEP: Update donor 6d1fe835-5f5d-45d7-8f53-92d8ea5840cf
+18:02:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/6d1fe835-5f5d-45d7-8f53-92d8ea5840cf "HTTP/1.1 409 Conflict"
+18:02:31 INFO  step: STEP: Open donor card 6d1fe835-5f5d-45d7-8f53-92d8ea5840cf
+18:02:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/6d1fe835-5f5d-45d7-8f53-92d8ea5840cf "HTTP/1.1 200 OK"

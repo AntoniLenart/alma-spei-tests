@@ -1,0 +1,18 @@
+18:02:32 INFO  step: STEP: Create donor 'Fabian Rozum QA-beec40e3'
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Create donor 'Fryderyk Ruchała QA-beec40e3'
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Stage one row per sender for QA-beec40e3
+18:02:32 INFO  step: STEP: Upload 'QA-beec40e3.csv' and expect it to be staged
+18:02:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:33 INFO  step: STEP: Decide row 1 of import 88b9ad47-2164-451f-b746-b1cfa65f4183 ('existing-donor')
+18:02:33 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 88b9ad47-2164-451f-b746-b1cfa65f4183
+18:02:33 INFO  step: STEP: Read the review versions of row 1 of import 88b9ad47-2164-451f-b746-b1cfa65f4183
+18:02:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/88b9ad47-2164-451f-b746-b1cfa65f4183/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:33 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/88b9ad47-2164-451f-b746-b1cfa65f4183/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:33 INFO  step: STEP: Reconcile import 88b9ad47-2164-451f-b746-b1cfa65f4183 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:33 INFO  step: STEP: Read the review versions of row 1 of import 88b9ad47-2164-451f-b746-b1cfa65f4183
+18:02:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/88b9ad47-2164-451f-b746-b1cfa65f4183/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/88b9ad47-2164-451f-b746-b1cfa65f4183/reconciliation "HTTP/1.1 200 OK"
+18:02:33 INFO  step: STEP: Read the decision of row 1 of import 88b9ad47-2164-451f-b746-b1cfa65f4183
+18:02:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/88b9ad47-2164-451f-b746-b1cfa65f4183/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,16 @@
+18:04:44 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:44 INFO  step: STEP: Create donor 'Jan Drost QA-760f7590'
+18:04:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:44 INFO  step: STEP: Stage one row per sender for QA-760f7590
+18:04:44 INFO  step: STEP: Upload 'QA-760f7590.csv' and expect it to be staged
+18:04:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:44 INFO  step: STEP: Deep-link to the summary of import c008d76f-4ad4-4393-809c-7499f38f73d6
+18:04:44 INFO  step: STEP: Wait for the import summary of 'QA-760f7590.csv'
+18:04:44 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:44 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Jan Drost QA-760f7590, ul. Odległa 3, 00-950 Innowo')
+18:04:44 INFO  step: STEP: Choose the suggested donor 'Jan Drost QA-760f7590'
+18:04:44 INFO  step: STEP: Settle the payment as new and return to the summary
+18:04:44 INFO  step: STEP: Answer the payment question (PLN, new)
+18:04:45 INFO  step: STEP: Wait for the import summary of 'QA-760f7590.csv'
+18:04:45 INFO  step: STEP: Read the decision of row 1 of import c008d76f-4ad4-4393-809c-7499f38f73d6
+18:04:45 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c008d76f-4ad4-4393-809c-7499f38f73d6/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,7 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Andrzej Kubasiewicz QA-a3f43a62'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 59e15c82-458e-4a55-af7f-706c122f8f76
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/59e15c82-458e-4a55-af7f-706c122f8f76 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read donor row 59e15c82-458e-4a55-af7f-706c122f8f76
+INFO     step:_decorator.py:52 STEP: Read audit actions of donor 59e15c82-458e-4a55-af7f-706c122f8f76
+INFO     step:_decorator.py:52 STEP: Read fields changed by 'update' events of donor 59e15c82-458e-4a55-af7f-706c122f8f76

@@ -1,0 +1,14 @@
+18:03:59 INFO  step: STEP: Hand the API session's cookies to the browser
+18:03:59 INFO  step: STEP: Create donor 'Gabriel Jasnoch QA-fb5b1234'
+18:03:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:59 INFO  step: STEP: Create donor 'Rafał Frukacz QA-fb5b1234-cel'
+18:03:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:59 INFO  step: STEP: Open the donor list
+18:03:59 INFO  step: STEP: Search donors for 'QA-fb5b1234'
+18:03:59 INFO  step: STEP: Open the card of donor 'Gabriel Jasnoch QA-fb5b1234'
+18:03:59 INFO  step: STEP: Open the merge dialog and choose 'Rafał Frukacz QA-fb5b1234-cel' as the profile to keep
+18:04:00 INFO  step: STEP: Choose 'target' for every differing field
+18:04:00 INFO  step: STEP: Update donor d2b5562d-a5fb-4da7-9b0d-68286eb00ea6
+18:04:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/d2b5562d-a5fb-4da7-9b0d-68286eb00ea6 "HTTP/1.1 200 OK"
+18:04:00 INFO  step: STEP: Open donor card d2b5562d-a5fb-4da7-9b0d-68286eb00ea6
+18:04:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/d2b5562d-a5fb-4da7-9b0d-68286eb00ea6 "HTTP/1.1 200 OK"

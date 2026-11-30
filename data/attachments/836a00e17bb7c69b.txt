@@ -1,0 +1,30 @@
+18:03:24 INFO  step: STEP: Upload 'QA-bd398258.csv' and expect it to be staged
+18:03:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:03:24 INFO  step: STEP: Create donor 'Marianna Biesaga QA-bd398258'
+18:03:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:24 INFO  step: STEP: Decide every row of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Decide row 1 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec ('existing-donor')
+18:03:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Read the review versions of row 1 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:24 INFO  step: STEP: Decide row 2 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec ('existing-donor')
+18:03:24 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Read the review versions of row 2 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/rows/1/2/decision "HTTP/1.1 200 OK"
+18:03:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/rows/1/2/decision "HTTP/1.1 200 OK"
+18:03:24 INFO  step: STEP: Read the canonical catalogue revision
+18:03:24 INFO  step: STEP: Commit import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Prepare, back up and approve import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Create a ready preview of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Prepare a preview of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  step: STEP: Read the review versions of row 1 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:24 INFO  step: STEP: Request a preview of import cc1c5b28-6ff6-4b85-9551-ff18b034beec at batch version 4
+18:03:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/preview "HTTP/1.1 201 Created"
+18:03:25 INFO  step: STEP: Confirm a backup of the ready preview
+18:03:25 INFO  step: STEP: Request a backup receipt for preview 1d56ce3a-54bf-4dc5-8dac-63b15718a151 of import cc1c5b28-6ff6-4b85-9551-ff18b034beec
+18:03:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cc1c5b28-6ff6-4b85-9551-ff18b034beec/previews/1d56ce3a-54bf-4dc5-8dac-63b15718a151/backup "HTTP/1.1 200 OK"
+18:03:25 INFO  step: STEP: Submit an import commit
+18:03:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+18:03:25 INFO  step: STEP: Read the canonical catalogue revision

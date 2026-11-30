@@ -1,0 +1,1 @@
+18:03:26 INFO  step: STEP: Read the app role's (<Privilege.UPDATE: 'UPDATE'>,) privileges on import_batch_events

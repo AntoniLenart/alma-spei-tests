@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Adam Damian QA-39ea74fc'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 100b46f3-f3e5-4e65-9b20-3139914b6f2c
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/100b46f3-f3e5-4e65-9b20-3139914b6f2c/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Archive donor 100b46f3-f3e5-4e65-9b20-3139914b6f2c
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/100b46f3-f3e5-4e65-9b20-3139914b6f2c/archive "HTTP/1.1 409 Conflict"

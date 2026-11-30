@@ -1,0 +1,30 @@
+18:02:51 INFO  step: STEP: Upload 'QA-86894336.csv' and expect it to be staged
+18:02:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:51 INFO  step: STEP: Create donor 'Andrzej Dziób QA-86894336'
+18:02:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:51 INFO  step: STEP: Decide every row of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:51 INFO  step: STEP: Decide row 1 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9 ('existing-donor')
+18:02:51 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:51 INFO  step: STEP: Read the review versions of row 1 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:51 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:51 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:51 INFO  step: STEP: Decide row 2 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9 ('existing-donor')
+18:02:51 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:51 INFO  step: STEP: Read the review versions of row 2 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:52 INFO  step: STEP: Commit import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  step: STEP: Prepare, back up and approve import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  step: STEP: Create a ready preview of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  step: STEP: Prepare a preview of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  step: STEP: Read the review versions of row 1 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:52 INFO  step: STEP: Request a preview of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9 at batch version 4
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/preview "HTTP/1.1 201 Created"
+18:02:52 INFO  step: STEP: Confirm a backup of the ready preview
+18:02:52 INFO  step: STEP: Request a backup receipt for preview 40f7e585-b0c2-4303-8a46-29fa1a8cfcf6 of import 4ddf7344-80a1-40ba-9baa-69e8161c23c9
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/4ddf7344-80a1-40ba-9baa-69e8161c23c9/previews/40f7e585-b0c2-4303-8a46-29fa1a8cfcf6/backup "HTTP/1.1 200 OK"
+18:02:52 INFO  step: STEP: Submit an import commit
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+18:02:52 INFO  step: STEP: Retry failed import 4ddf7344-80a1-40ba-9baa-69e8161c23c9 (version 6) with 'QA-86894336.csv'
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

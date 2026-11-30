@@ -1,0 +1,7 @@
+18:03:24 INFO  step: STEP: Create donor 'Andrzej Kubasiewicz QA-a3f43a62'
+18:03:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:24 INFO  step: STEP: Update donor 59e15c82-458e-4a55-af7f-706c122f8f76
+18:03:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/59e15c82-458e-4a55-af7f-706c122f8f76 "HTTP/1.1 200 OK"
+18:03:24 INFO  step: STEP: Read donor row 59e15c82-458e-4a55-af7f-706c122f8f76
+18:03:24 INFO  step: STEP: Read audit actions of donor 59e15c82-458e-4a55-af7f-706c122f8f76
+18:03:24 INFO  step: STEP: Read fields changed by 'update' events of donor 59e15c82-458e-4a55-af7f-706c122f8f76

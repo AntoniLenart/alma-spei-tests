@@ -1,0 +1,17 @@
+18:04:34 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:34 INFO  step: STEP: Upload 'QA-95e2180a.csv' and expect it to be staged
+18:04:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:34 INFO  step: STEP: Create donor 'Aniela Bondyra QA-95e2180a'
+18:04:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:34 INFO  step: STEP: Deep-link to the summary of import 60caf62e-9ee7-4acc-a3b1-072b80c44f55
+18:04:34 INFO  step: STEP: Wait for the import summary of 'QA-95e2180a.csv'
+18:04:34 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:35 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Cyprian Feliksiak')
+18:04:35 INFO  step: STEP: Look up active donors in the catalogue
+18:04:35 INFO  step: STEP: Search for 'QA-95e2180a' and compare with 'Aniela Bondyra QA-95e2180a'
+18:04:35 INFO  step: STEP: Assign the transfer to the compared donor
+18:04:35 INFO  step: STEP: Settle the payment as new and return to the summary
+18:04:35 INFO  step: STEP: Answer the payment question (PLN, new)
+18:04:35 INFO  step: STEP: Wait for the import summary of 'QA-95e2180a.csv'
+18:04:35 INFO  step: STEP: Read the decision of row 1 of import 60caf62e-9ee7-4acc-a3b1-072b80c44f55
+18:04:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/60caf62e-9ee7-4acc-a3b1-072b80c44f55/rows/1/1/decision "HTTP/1.1 200 OK"

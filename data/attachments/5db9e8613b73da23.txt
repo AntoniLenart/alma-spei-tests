@@ -1,0 +1,10 @@
+18:02:30 INFO  step: STEP: Create donor 'Stanisław Majtczak QA-038305f1'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Create donor 'Mateusz Dybaś QA-038305f1-cel'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Merge donor 710c93f0-79ff-4d2a-9349-962a42775f75 into another profile
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/710c93f0-79ff-4d2a-9349-962a42775f75/merge "HTTP/1.1 409 Conflict"
+18:02:30 INFO  step: STEP: Open donor card 710c93f0-79ff-4d2a-9349-962a42775f75
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/710c93f0-79ff-4d2a-9349-962a42775f75 "HTTP/1.1 200 OK"
+18:02:30 INFO  step: STEP: Open donor card 05edd429-c9ae-4369-80c6-885fdf6da85d
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/05edd429-c9ae-4369-80c6-885fdf6da85d "HTTP/1.1 200 OK"

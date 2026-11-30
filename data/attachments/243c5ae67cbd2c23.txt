@@ -1,0 +1,7 @@
+18:04:25 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:25 INFO  step: STEP: Open the import upload screen
+18:04:25 INFO  step: STEP: Choose 'QA-8be889cd.csv' in the upload form
+18:04:25 INFO  step: STEP: Confirm the file's currency PLN and submit it
+18:04:25 INFO  step: STEP: Wait for the analysis status 'Analiza zakończona błędem'
+18:04:25 INFO  step: STEP: Choose 'QA-8be889cd-poprawiony.csv' in the upload form
+18:04:25 INFO  step: STEP: Wait for the import summary of 'QA-8be889cd-poprawiony.csv'

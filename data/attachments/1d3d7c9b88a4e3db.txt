@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Jerzy Fabiańczyk QA-860297bf'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-860297bf
+INFO     step:_decorator.py:52 STEP: Upload 'QA-860297bf.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 502c2e3f-dd23-443c-b5ae-0c98d46341a4 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 502c2e3f-dd23-443c-b5ae-0c98d46341a4
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/502c2e3f-dd23-443c-b5ae-0c98d46341a4/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/502c2e3f-dd23-443c-b5ae-0c98d46341a4/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import 502c2e3f-dd23-443c-b5ae-0c98d46341a4
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/502c2e3f-dd23-443c-b5ae-0c98d46341a4/rows/1/1/decision "HTTP/1.1 200 OK"

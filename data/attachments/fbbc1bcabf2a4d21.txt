@@ -1,0 +1,6 @@
+18:02:46 INFO  step: STEP: Upload 'QA-b971d1b0.csv' and expect it to be staged
+18:02:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:47 INFO  step: STEP: Create donor 'Alan Białach QA-b971d1b0'
+18:02:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:47 INFO  step: STEP: Compare staged row 1/1 of import 0b7bd2f9-baf0-4a6c-96a2-72554f20a3af with donor None
+18:02:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0b7bd2f9-baf0-4a6c-96a2-72554f20a3af/rows/1/1/comparison?donor-id=bad "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,14 @@
+18:02:53 INFO  step: STEP: Upload 'QA-080cf39d.csv' and expect it to be staged
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Create donor 'Gustaw Szłapa QA-080cf39d'
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Decide row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286 ('existing-donor')
+18:02:53 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/310fdb24-6ace-4042-9bb9-cf9702099286/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/310fdb24-6ace-4042-9bb9-cf9702099286/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  step: STEP: Decide row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286 ('existing-donor')
+18:02:53 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import 310fdb24-6ace-4042-9bb9-cf9702099286
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/310fdb24-6ace-4042-9bb9-cf9702099286/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/310fdb24-6ace-4042-9bb9-cf9702099286/rows/1/1/decision "HTTP/1.1 200 OK"

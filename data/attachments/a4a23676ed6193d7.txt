@@ -1,0 +1,4 @@
+18:03:08 INFO  step: STEP: Create donor 'Sylwia Leszczak QA-6f7d6689'
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:08 INFO  step: STEP: Archive donor 711f9368-050d-48a3-baa6-29c96cc957a2
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/711f9368-050d-48a3-baa6-29c96cc957a2/archive "HTTP/1.1 200 OK"

@@ -1,0 +1,4 @@
+18:02:43 INFO  step: STEP: Count rows in the canonical donor tables
+18:02:43 INFO  step: STEP: Upload 'QA-c1ade12f.csv' as a bank import
+18:02:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+18:02:43 INFO  step: STEP: Count rows in the canonical donor tables

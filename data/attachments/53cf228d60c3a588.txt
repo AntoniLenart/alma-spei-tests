@@ -1,0 +1,10 @@
+18:02:30 INFO  step: STEP: Create donor 'Sandra Przewoźniak QA-2708d29f'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Create donor 'Julian Margol QA-2708d29f-cel'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Archive donor 1773d4f8-1393-4a24-9161-8eea28178b89
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/1773d4f8-1393-4a24-9161-8eea28178b89/archive "HTTP/1.1 200 OK"
+18:02:30 INFO  step: STEP: Merge donor 32edbf7d-08b9-4e5b-ac39-2d96f0b478d0 into another profile
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/32edbf7d-08b9-4e5b-ac39-2d96f0b478d0/merge "HTTP/1.1 409 Conflict"
+18:02:30 INFO  step: STEP: Open donor card 32edbf7d-08b9-4e5b-ac39-2d96f0b478d0
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/32edbf7d-08b9-4e5b-ac39-2d96f0b478d0 "HTTP/1.1 200 OK"

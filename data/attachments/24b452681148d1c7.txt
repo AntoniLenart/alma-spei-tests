@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-e0004f24.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Lidia Sobków QA-e0004f24'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/f11b0421-4bde-4a1f-a944-9b7f3c819cad/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/f11b0421-4bde-4a1f-a944-9b7f3c819cad/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad ('unresolved')
+INFO     step:_decorator.py:52 STEP: Save a 'unresolved' decision for row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import f11b0421-4bde-4a1f-a944-9b7f3c819cad
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/f11b0421-4bde-4a1f-a944-9b7f3c819cad/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/f11b0421-4bde-4a1f-a944-9b7f3c819cad/rows/1/1/decision "HTTP/1.1 200 OK"

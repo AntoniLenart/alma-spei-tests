@@ -1,0 +1,2 @@
+18:03:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:03:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1c52cc65-61db-4e88-8673-37cdb70d4dde/payments "HTTP/1.1 401 Unauthorized"

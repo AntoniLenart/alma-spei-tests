@@ -1,0 +1,6 @@
+18:02:55 INFO  step: STEP: Upload 'QA-fa2de4ab.csv' and expect it to be staged
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Create donor 'Dariusz Bogaczyk QA-fa2de4ab'
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Look up existing payments for import 4304c437-f9ba-4ceb-b99d-da8dcfcdbde6 with [('donor-id', '6c25745a-8f29-49c0-9119-fed67b3ba5c1')]
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4304c437-f9ba-4ceb-b99d-da8dcfcdbde6/payments?donor-id=6c25745a-8f29-49c0-9119-fed67b3ba5c1 "HTTP/1.1 200 OK"

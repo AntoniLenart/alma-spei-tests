@@ -1,0 +1,1 @@
+18:03:22 INFO  step: STEP: Check which of the tables ('users', 'local_credentials', 'sessions', 'security_audit_events') exist

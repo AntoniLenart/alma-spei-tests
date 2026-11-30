@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Juliusz Słobodzian QA-afc1ee11'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-afc1ee11
+INFO     step:_decorator.py:52 STEP: Upload 'QA-afc1ee11.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 83316ec5-3ff7-45c6-930a-d3bde77d60f0 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 83316ec5-3ff7-45c6-930a-d3bde77d60f0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/83316ec5-3ff7-45c6-930a-d3bde77d60f0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/83316ec5-3ff7-45c6-930a-d3bde77d60f0/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import 83316ec5-3ff7-45c6-930a-d3bde77d60f0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/83316ec5-3ff7-45c6-930a-d3bde77d60f0/rows/1/1/decision "HTTP/1.1 200 OK"

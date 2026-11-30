@@ -1,0 +1,25 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-4fa96e9d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Przemysław Dziczek QA-4fa96e9d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read preview 05c58a08-37a3-4224-b58d-aac0ca35975f of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/previews/05c58a08-37a3-4224-b58d-aac0ca35975f "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the planned effects of preview 05c58a08-37a3-4224-b58d-aac0ca35975f {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/previews/05c58a08-37a3-4224-b58d-aac0ca35975f/items "HTTP/1.1 200 OK"

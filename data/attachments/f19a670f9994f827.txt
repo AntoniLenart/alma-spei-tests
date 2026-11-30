@@ -1,0 +1,12 @@
+18:03:26 INFO  step: STEP: Create donor 'Jerzy Bodek QA-298769b7'
+18:03:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:26 INFO  step: STEP: Upload 'QA-298769b7.csv' and expect it to be staged
+18:03:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:03:26 INFO  step: STEP: Count rows in the canonical donor tables
+18:03:26 INFO  step: STEP: Read donor row 379b6c02-44f4-4d42-beb0-9d68505602fa
+18:03:26 INFO  step: STEP: Reconcile import 1d04b4d4-873e-4f7f-ab95-c0f5a20e377f under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:03:26 INFO  step: STEP: Read the review versions of row 1 of import 1d04b4d4-873e-4f7f-ab95-c0f5a20e377f
+18:03:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1d04b4d4-873e-4f7f-ab95-c0f5a20e377f/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/1d04b4d4-873e-4f7f-ab95-c0f5a20e377f/reconciliation "HTTP/1.1 200 OK"
+18:03:26 INFO  step: STEP: Count rows in the canonical donor tables
+18:03:26 INFO  step: STEP: Read donor row 379b6c02-44f4-4d42-beb0-9d68505602fa

@@ -1,0 +1,3 @@
+18:04:21 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:21 INFO  step: STEP: Open the import upload screen
+18:04:21 INFO  step: STEP: Choose 'QA-052b4dd9.txt' in the upload form

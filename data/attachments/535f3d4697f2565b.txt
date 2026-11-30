@@ -1,0 +1,6 @@
+18:03:03 INFO  step: STEP: Create donor 'Robert'); DROP TABLE donors; -- QA-4384ac7b'
+18:03:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:03 INFO  step: STEP: Open donor card 8cd8a30f-9cf1-44c7-b15b-4020273be080
+18:03:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/8cd8a30f-9cf1-44c7-b15b-4020273be080 "HTTP/1.1 200 OK"
+18:03:03 INFO  step: STEP: List donors tagged QA-4384ac7b
+18:03:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-4384ac7b "HTTP/1.1 200 OK"

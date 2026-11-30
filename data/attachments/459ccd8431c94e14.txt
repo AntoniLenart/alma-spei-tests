@@ -1,0 +1,4 @@
+18:05:00 INFO  step: STEP: Hand the API session's cookies to the browser
+18:05:00 INFO  step: STEP: Open the import upload screen
+18:05:01 INFO  step: STEP: Choose the document type 'tax'
+18:05:01 INFO  step: STEP: Choose 'QA-e2f74b3e.csv' in the upload form

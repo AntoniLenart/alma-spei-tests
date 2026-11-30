@@ -1,0 +1,8 @@
+18:02:54 INFO  step: STEP: Upload 'QA-509ea18f.csv' and expect it to be staged
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Create donor 'Cezary Golda QA-509ea18f'
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Read the review versions of row 1 of import 8ce1a7a3-6e61-4302-a269-7f5ab6e0bcd1
+18:02:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8ce1a7a3-6e61-4302-a269-7f5ab6e0bcd1/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:54 INFO  step: STEP: Submit a decision payload for row 1 of import 8ce1a7a3-6e61-4302-a269-7f5ab6e0bcd1
+18:02:54 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/8ce1a7a3-6e61-4302-a269-7f5ab6e0bcd1/rows/1/1/decision "HTTP/1.1 403 Forbidden"

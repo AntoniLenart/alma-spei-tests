@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6009690f.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Albert Osojca QA-6009690f'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/20dc96b5-d33b-4b79-a712-5bf0c2cc4be6/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/20dc96b5-d33b-4b79-a712-5bf0c2cc4be6/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/20dc96b5-d33b-4b79-a712-5bf0c2cc4be6/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 20dc96b5-d33b-4b79-a712-5bf0c2cc4be6 at batch version 3
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/20dc96b5-d33b-4b79-a712-5bf0c2cc4be6/preview "HTTP/1.1 409 Conflict"

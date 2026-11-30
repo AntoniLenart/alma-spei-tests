@@ -1,0 +1,11 @@
+18:02:32 INFO  step: STEP: Create donor 'Damian Han QA-d9a5928d'
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Create donor 'Damian Han QA-d9a5928d'
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Stage one row per sender for QA-d9a5928d
+18:02:32 INFO  step: STEP: Upload 'QA-d9a5928d.csv' and expect it to be staged
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Reconcile import 557709e9-fc16-4170-aa5a-8ac068f219e8 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:32 INFO  step: STEP: Read the review versions of row 1 of import 557709e9-fc16-4170-aa5a-8ac068f219e8
+18:02:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/557709e9-fc16-4170-aa5a-8ac068f219e8/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/557709e9-fc16-4170-aa5a-8ac068f219e8/reconciliation "HTTP/1.1 200 OK"

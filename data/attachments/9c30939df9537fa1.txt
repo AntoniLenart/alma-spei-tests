@@ -1,0 +1,30 @@
+18:02:57 INFO  step: STEP: Upload 'QA-9fffe320.csv' and expect it to be staged
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Create donor 'Maks Miętka QA-9fffe320'
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Decide every row of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Decide row 1 of import 81edc886-4b7c-43ce-a879-6d235607ba8c ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Decide row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Read the review versions of row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Create a ready preview of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Prepare a preview of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Request a preview of import 81edc886-4b7c-43ce-a879-6d235607ba8c at batch version 4
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/preview "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Read preview 3b4a04a7-97d9-4f41-9596-a3e1aae5e8e5 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/previews/3b4a04a7-97d9-4f41-9596-a3e1aae5e8e5 "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Decide row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  step: STEP: Read the review versions of row 2 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Read preview 3b4a04a7-97d9-4f41-9596-a3e1aae5e8e5 of import 81edc886-4b7c-43ce-a879-6d235607ba8c
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/81edc886-4b7c-43ce-a879-6d235607ba8c/previews/3b4a04a7-97d9-4f41-9596-a3e1aae5e8e5 "HTTP/1.1 200 OK"

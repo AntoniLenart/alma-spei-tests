@@ -1,0 +1,15 @@
+18:02:53 INFO  step: STEP: Upload 'QA-98557d79.csv' and expect it to be staged
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Create donor 'Stanisław Basaj QA-98557d79'
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Decide row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3 ('existing-donor')
+18:02:53 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0a227e2-1517-46f0-a69c-3c22303761e3/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0a227e2-1517-46f0-a69c-3c22303761e3/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0a227e2-1517-46f0-a69c-3c22303761e3/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  step: STEP: Submit a decision payload for row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0a227e2-1517-46f0-a69c-3c22303761e3/rows/1/1/decision "HTTP/1.1 409 Conflict"
+18:02:53 INFO  step: STEP: Read the decision of row 1 of import d0a227e2-1517-46f0-a69c-3c22303761e3
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0a227e2-1517-46f0-a69c-3c22303761e3/rows/1/1/decision "HTTP/1.1 200 OK"

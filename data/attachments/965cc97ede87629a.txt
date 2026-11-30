@@ -1,0 +1,13 @@
+18:02:27 INFO  step: STEP: Create donor 'Rafał Kubisz QA-d307ab63'
+18:02:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:27 INFO  step: STEP: Stage one row per sender for QA-d307ab63
+18:02:27 INFO  step: STEP: Upload 'QA-d307ab63.csv' and expect it to be staged
+18:02:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:27 INFO  step: STEP: Reconcile import 57676e9c-556e-42a8-b5dc-ee9f2d994f0f under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:27 INFO  step: STEP: Read the review versions of row 1 of import 57676e9c-556e-42a8-b5dc-ee9f2d994f0f
+18:02:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/57676e9c-556e-42a8-b5dc-ee9f2d994f0f/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/57676e9c-556e-42a8-b5dc-ee9f2d994f0f/reconciliation "HTTP/1.1 200 OK"
+18:02:27 INFO  step: STEP: Reconcile import 57676e9c-556e-42a8-b5dc-ee9f2d994f0f under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:27 INFO  step: STEP: Read the review versions of row 1 of import 57676e9c-556e-42a8-b5dc-ee9f2d994f0f
+18:02:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/57676e9c-556e-42a8-b5dc-ee9f2d994f0f/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/57676e9c-556e-42a8-b5dc-ee9f2d994f0f/reconciliation "HTTP/1.1 200 OK"

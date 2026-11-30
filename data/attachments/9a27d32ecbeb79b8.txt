@@ -1,0 +1,7 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.d2d52b01c20e
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open the login form
+INFO     step:_decorator.py:52 STEP: Log in through the form as qa.d2d52b01c20e
+INFO     step:_decorator.py:52 STEP: Change the temporary password through the form
+INFO     step:_decorator.py:52 STEP: Deactivate account b3f1b87f-1096-46d5-9040-2d2fc953e7f1
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/b3f1b87f-1096-46d5-9040-2d2fc953e7f1 "HTTP/1.1 200 OK"

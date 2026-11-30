@@ -1,0 +1,2 @@
+18:03:24 INFO  step: STEP: Read the columns of donor_merge_payments
+18:03:24 INFO  step: STEP: Read the tables referenced by donor_merge_payments

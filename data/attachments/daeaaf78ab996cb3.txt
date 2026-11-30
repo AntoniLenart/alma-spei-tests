@@ -1,0 +1,1 @@
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/cfc96867-11a0-4126-8650-ee24dbeba4b4 "HTTP/1.1 403 Forbidden"

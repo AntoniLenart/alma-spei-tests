@@ -1,0 +1,4 @@
+18:02:30 INFO  step: STEP: Create donor 'Rozalia Kargol QA-5be9ab5b-cel'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Merge donor 150f1663-a6f3-47c7-b8a2-63b16b5772e9 into another profile
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/150f1663-a6f3-47c7-b8a2-63b16b5772e9/merge "HTTP/1.1 404 Not Found"

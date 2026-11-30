@@ -1,0 +1,3 @@
+18:02:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:16 INFO  step: STEP: List accounts
+18:02:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"

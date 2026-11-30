@@ -1,0 +1,9 @@
+18:04:42 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:42 INFO  step: STEP: Create donor 'Oliwier Cłapa QA-819bc818'
+18:04:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:42 INFO  step: STEP: Stage one row per sender for QA-819bc818
+18:04:42 INFO  step: STEP: Upload 'QA-819bc818.csv' and expect it to be staged
+18:04:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:42 INFO  step: STEP: Deep-link to the summary of import ab35f4b8-60fc-446d-b968-1df51d11f74a
+18:04:42 INFO  step: STEP: Wait for the import summary of 'QA-819bc818.csv'
+18:04:42 INFO  step: STEP: Confirm the source currency PLN and run the matching

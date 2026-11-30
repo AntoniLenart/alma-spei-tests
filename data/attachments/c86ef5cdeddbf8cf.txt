@@ -1,0 +1,7 @@
+18:02:10 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:10 INFO  step: STEP: Create account qa.6b1b0ed863ef
+18:02:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:02:10 INFO  step: STEP: Log in as qa.6b1b0ed863ef
+18:02:11 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+18:02:11 INFO  step: STEP: Deactivate account e5d7fe85-e2fe-4fc5-a442-c0dc7e8c5258
+18:02:11 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/e5d7fe85-e2fe-4fc5-a442-c0dc7e8c5258 "HTTP/1.1 200 OK"

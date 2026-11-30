@@ -1,0 +1,34 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-c874e977.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Krzysztof Fidor QA-c874e977'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import c2586ebd-3958-4de9-a2b1-f8439f1f0622 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview f9b3b4bf-455b-40f8-93fd-d9d9e8a9e2bf of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/previews/f9b3b4bf-455b-40f8-93fd-d9d9e8a9e2bf/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the import history {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the applied effects of import c2586ebd-3958-4de9-a2b1-f8439f1f0622 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/commit-items "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the undo eligibility of import c2586ebd-3958-4de9-a2b1-f8439f1f0622
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c2586ebd-3958-4de9-a2b1-f8439f1f0622/undo-eligibility "HTTP/1.1 200 OK"

@@ -1,0 +1,5 @@
+18:03:20 INFO  step: STEP: Create account qa.6d4bc4266ac8
+18:03:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:03:20 INFO  step: STEP: Read user qa.6d4bc4266ac8 with its local credential
+18:03:20 INFO  step: STEP: Deactivate account 28ac55e5-6a0e-48e1-91e6-878c0b81b374
+18:03:20 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/28ac55e5-6a0e-48e1-91e6-878c0b81b374 "HTTP/1.1 200 OK"

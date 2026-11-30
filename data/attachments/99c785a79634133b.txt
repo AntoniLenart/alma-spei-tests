@@ -1,0 +1,10 @@
+18:02:29 INFO  step: STEP: Create donor 'Apolonia Nicewicz QA-b86183d7'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Krzysztof Kuźnia QA-b86183d7-cel'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Merge donor a71f61bc-7ef9-41e7-b3d2-f61994dc51e7 into 1b8b8580-9dd9-4d13-a347-81f9964cc273
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/a71f61bc-7ef9-41e7-b3d2-f61994dc51e7/merge "HTTP/1.1 200 OK"
+18:02:30 INFO  step: STEP: Read the change history of donor a71f61bc-7ef9-41e7-b3d2-f61994dc51e7
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/a71f61bc-7ef9-41e7-b3d2-f61994dc51e7/history "HTTP/1.1 200 OK"
+18:02:30 INFO  step: STEP: Read the change history of donor 1b8b8580-9dd9-4d13-a347-81f9964cc273
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/1b8b8580-9dd9-4d13-a347-81f9964cc273/history "HTTP/1.1 200 OK"

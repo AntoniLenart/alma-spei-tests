@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Jerzy Matejczyk QA-6e2dac4d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-6e2dac4d
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6e2dac4d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 6f1b9557-1bbc-495a-97f5-26d032260729 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 6f1b9557-1bbc-495a-97f5-26d032260729
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6f1b9557-1bbc-495a-97f5-26d032260729/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/6f1b9557-1bbc-495a-97f5-26d032260729/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import 6f1b9557-1bbc-495a-97f5-26d032260729 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6f1b9557-1bbc-495a-97f5-26d032260729/reconciliation "HTTP/1.1 200 OK"

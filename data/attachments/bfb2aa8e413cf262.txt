@@ -1,0 +1,4 @@
+18:03:26 INFO  step: STEP: Upload 'QA-92d306e3.csv' as a bank import
+18:03:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+18:03:26 INFO  step: STEP: Read the events of import batch a1121ec5-a039-4dd9-95b1-74454989d300
+18:03:26 INFO  step: STEP: Read the staged rows of import batch a1121ec5-a039-4dd9-95b1-74454989d300

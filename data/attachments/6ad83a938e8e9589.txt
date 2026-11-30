@@ -1,0 +1,12 @@
+18:04:38 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:38 INFO  step: STEP: Upload 'QA-8b427f0d.csv' and expect it to be staged
+18:04:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:38 INFO  step: STEP: Create donor 'Rozalia Jereczek QA-8b427f0d'
+18:04:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:38 INFO  step: STEP: Archive donor d8a8707c-e8e9-4040-a194-b51ff015c7a3 directly in the database
+18:04:38 INFO  step: STEP: Deep-link to the summary of import 47c7db25-29f5-4474-9250-50b66b8f0348
+18:04:38 INFO  step: STEP: Wait for the import summary of 'QA-8b427f0d.csv'
+18:04:38 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:38 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Kalina Ankiewicz')
+18:04:38 INFO  step: STEP: Look up archived donors in the catalogue
+18:04:38 INFO  step: STEP: Search for 'QA-8b427f0d' and compare with 'Rozalia Jereczek QA-8b427f0d'

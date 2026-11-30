@@ -1,0 +1,9 @@
+18:02:54 INFO  step: STEP: Upload 'QA-ff18c809.csv' and expect it to be staged
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Create donor 'Janina Kośka QA-ff18c809'
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Read user qa.admin with its local credential
+18:02:54 INFO  step: STEP: Read the review versions of row 1 of import 58d43757-e5db-465b-b71f-d34479454d0c
+18:02:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/58d43757-e5db-465b-b71f-d34479454d0c/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:54 INFO  step: STEP: Submit a decision payload for row 1 of import 58d43757-e5db-465b-b71f-d34479454d0c
+18:02:54 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/58d43757-e5db-465b-b71f-d34479454d0c/rows/1/1/decision "HTTP/1.1 400 Bad Request"

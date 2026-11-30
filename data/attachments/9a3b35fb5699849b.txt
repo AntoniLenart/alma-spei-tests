@@ -1,0 +1,33 @@
+18:02:36 INFO  step: STEP: Upload 'QA-d9833a9f.csv' and expect it to be staged
+18:02:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:36 INFO  step: STEP: Create donor 'Radosław Szatko QA-d9833a9f'
+18:02:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:36 INFO  step: STEP: Decide every row of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Decide row 1 of import b405e29d-54e7-47cb-b71a-02a748294075 ('existing-donor')
+18:02:36 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Read the review versions of row 1 of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:36 INFO  step: STEP: Decide row 2 of import b405e29d-54e7-47cb-b71a-02a748294075 ('existing-donor')
+18:02:36 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Read the review versions of row 2 of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:36 INFO  step: STEP: Prepare, back up and approve import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Create a ready preview of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Prepare a preview of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  step: STEP: Read the review versions of row 1 of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:36 INFO  step: STEP: Request a preview of import b405e29d-54e7-47cb-b71a-02a748294075 at batch version 4
+18:02:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/preview "HTTP/1.1 201 Created"
+18:02:36 INFO  step: STEP: Confirm a backup of the ready preview
+18:02:36 INFO  step: STEP: Request a backup receipt for preview 43dc28b3-5a77-4f9f-be2e-76fc6e2cdc8e of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/previews/43dc28b3-5a77-4f9f-be2e-76fc6e2cdc8e/backup "HTTP/1.1 200 OK"
+18:02:37 INFO  step: STEP: Create donor 'Mariusz Kastelik QA-d9833a9f'
+18:02:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:37 INFO  step: STEP: Submit an import commit
+18:02:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 409 Conflict"
+18:02:37 INFO  step: STEP: Read the outcome of import b405e29d-54e7-47cb-b71a-02a748294075
+18:02:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b405e29d-54e7-47cb-b71a-02a748294075/outcome "HTTP/1.1 200 OK"
+18:02:37 INFO  step: STEP: Open donor card 4727d3ea-8075-418b-8ead-a081b245b7f1
+18:02:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/4727d3ea-8075-418b-8ead-a081b245b7f1 "HTTP/1.1 200 OK"

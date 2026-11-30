@@ -1,0 +1,5 @@
+18:04:23 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:23 INFO  step: STEP: Open the import upload screen
+18:04:23 INFO  step: STEP: Choose 'QA-ccaa4b71.xlsx' in the upload form
+18:04:23 INFO  step: STEP: Confirm the file's currency PLN and submit it
+18:04:23 INFO  step: STEP: Wait for the import summary of 'QA-ccaa4b71.xlsx'

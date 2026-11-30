@@ -1,0 +1,1 @@
+18:03:24 INFO  step: STEP: Count rows in application_metadata

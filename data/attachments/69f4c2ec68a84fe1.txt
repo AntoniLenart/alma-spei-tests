@@ -1,0 +1,4 @@
+18:04:51 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:51 INFO  step: STEP: Upload 'QA-d20fd363-master.csv' and expect it to be staged
+18:04:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:51 INFO  step: STEP: Open the import history from the navigation

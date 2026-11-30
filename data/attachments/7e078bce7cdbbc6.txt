@@ -1,0 +1,7 @@
+18:02:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:24 INFO  step: STEP: Create account qa.5163f092017d
+18:02:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:02:24 INFO  step: STEP: Log in as qa.5163f092017d
+18:02:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 403 Forbidden"
+18:02:24 INFO  step: STEP: Deactivate account f443662c-aab2-4a66-aa72-167956f13295
+18:02:24 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/f443662c-aab2-4a66-aa72-167956f13295 "HTTP/1.1 200 OK"

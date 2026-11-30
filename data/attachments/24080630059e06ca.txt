@@ -1,0 +1,6 @@
+18:04:03 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:03 INFO  step: STEP: Create donor 'Maurycy Mueller QA-00667d8e'
+18:04:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:04:03 INFO  step: STEP: Open the donor list
+18:04:03 INFO  step: STEP: Search donors for 'QA-00667d8e'
+18:04:04 INFO  step: STEP: Open the card of donor 'Maurycy Mueller QA-00667d8e'

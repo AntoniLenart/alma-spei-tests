@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-7f446d0c.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import f7ceea57-54fc-4bc2-8a8e-02042be4774b
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-7f446d0c.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching

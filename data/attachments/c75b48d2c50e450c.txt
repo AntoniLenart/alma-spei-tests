@@ -1,0 +1,5 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Rafał Szajna QA-6e68cc89'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read donor row 9e0e8e7d-b796-49f7-b779-cb26c51b11e9
+INFO     step:_decorator.py:52 STEP: Read audit actions of donor 9e0e8e7d-b796-49f7-b779-cb26c51b11e9

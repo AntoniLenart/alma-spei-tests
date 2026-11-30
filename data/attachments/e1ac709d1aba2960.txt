@@ -1,0 +1,5 @@
+18:03:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts/8c02d6f0-d7df-43b9-9c8a-9498cfd1fd2e/reset-password "HTTP/1.1 403 Forbidden"
+18:03:02 INFO  step: STEP: Deactivate account 528095ba-fb7e-4975-8ffc-d04973c00df9
+18:03:02 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/528095ba-fb7e-4975-8ffc-d04973c00df9 "HTTP/1.1 200 OK"
+18:03:02 INFO  step: STEP: Deactivate account 32f2bd4c-fd75-4d10-b1ab-c420b41394e3
+18:03:02 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/32f2bd4c-fd75-4d10-b1ab-c420b41394e3 "HTTP/1.1 200 OK"

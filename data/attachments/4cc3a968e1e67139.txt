@@ -1,0 +1,4 @@
+18:02:28 INFO  step: STEP: Create donor 'Krystian Burzawa QA-6e4894ee'
+18:02:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:28 INFO  step: STEP: List donors tagged QA-6E4894EE
+18:02:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-6E4894EE "HTTP/1.1 200 OK"

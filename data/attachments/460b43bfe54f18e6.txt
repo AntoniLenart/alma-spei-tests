@@ -1,0 +1,36 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-3ea7f1fa.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marek Andrzejuk QA-3ea7f1fa'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import b10a3a0b-0261-42d3-a718-694d23aa838f ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import b10a3a0b-0261-42d3-a718-694d23aa838f ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import b10a3a0b-0261-42d3-a718-694d23aa838f at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 80286ad7-5488-4ffd-a6bb-99a57c5101bf of import b10a3a0b-0261-42d3-a718-694d23aa838f
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b10a3a0b-0261-42d3-a718-694d23aa838f/previews/80286ad7-5488-4ffd-a6bb-99a57c5101bf/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Archive donor 54ee7805-b528-4dd0-bffc-74ebbe70e75e
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/54ee7805-b528-4dd0-bffc-74ebbe70e75e/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 54ee7805-b528-4dd0-bffc-74ebbe70e75e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/54ee7805-b528-4dd0-bffc-74ebbe70e75e "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-3ea7f1fa
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-3ea7f1fa "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-3ea7f1fa
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-3ea7f1fa&status=archived "HTTP/1.1 200 OK"

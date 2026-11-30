@@ -1,0 +1,23 @@
+18:02:57 INFO  step: STEP: Upload 'QA-b9a6a6ea.csv' and expect it to be staged
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Create donor 'Sylwia Wałdoch QA-b9a6a6ea'
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Decide every row of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  step: STEP: Decide row 1 of import a38a9560-087e-46cc-a038-cc435d7d54f8 ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Decide row 2 of import a38a9560-087e-46cc-a038-cc435d7d54f8 ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  step: STEP: Read the review versions of row 2 of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Create a ready preview of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  step: STEP: Prepare a preview of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import a38a9560-087e-46cc-a038-cc435d7d54f8
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Request a preview of import a38a9560-087e-46cc-a038-cc435d7d54f8 at batch version 4
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/preview "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Read staged rows of import a38a9560-087e-46cc-a038-cc435d7d54f8 {}
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a38a9560-087e-46cc-a038-cc435d7d54f8/rows "HTTP/1.1 200 OK"

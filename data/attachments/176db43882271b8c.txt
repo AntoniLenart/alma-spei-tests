@@ -1,0 +1,1 @@
+18:03:54 INFO  step: STEP: Open the application shell and wait for its health check

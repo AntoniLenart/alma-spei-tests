@@ -1,0 +1,10 @@
+18:02:30 INFO  step: STEP: Create donor 'Józef Żelazo QA-5b194dd6'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Create donor 'Ernest Misztela QA-5b194dd6-cel'
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:30 INFO  step: STEP: Merge donor 3bc8b4f1-d939-4cd8-9937-c60cb50c7bee into another profile
+18:02:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/3bc8b4f1-d939-4cd8-9937-c60cb50c7bee/merge "HTTP/1.1 409 Conflict"
+18:02:30 INFO  step: STEP: Open donor card 3bc8b4f1-d939-4cd8-9937-c60cb50c7bee
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/3bc8b4f1-d939-4cd8-9937-c60cb50c7bee "HTTP/1.1 200 OK"
+18:02:30 INFO  step: STEP: Open donor card 5e04b3e1-9465-484e-997b-6358f7a7dff8
+18:02:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/5e04b3e1-9465-484e-997b-6358f7a7dff8 "HTTP/1.1 200 OK"

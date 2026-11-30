@@ -1,0 +1,6 @@
+18:02:31 INFO  step: STEP: Create donor 'Adam Damian QA-39ea74fc'
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:31 INFO  step: STEP: Archive donor 100b46f3-f3e5-4e65-9b20-3139914b6f2c
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/100b46f3-f3e5-4e65-9b20-3139914b6f2c/archive "HTTP/1.1 200 OK"
+18:02:31 INFO  step: STEP: Archive donor 100b46f3-f3e5-4e65-9b20-3139914b6f2c
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/100b46f3-f3e5-4e65-9b20-3139914b6f2c/archive "HTTP/1.1 409 Conflict"

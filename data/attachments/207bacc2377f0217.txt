@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-0c0af8e5.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal '  Konrad Bisaga QA-0c0af8e5  ' for import 73b47b73-c5a3-42a8-9ec6-2ff2d4d6bec3
+INFO     step:_decorator.py:52 STEP: Propose donor '  Konrad Bisaga QA-0c0af8e5  ' for import 73b47b73-c5a3-42a8-9ec6-2ff2d4d6bec3
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 73b47b73-c5a3-42a8-9ec6-2ff2d4d6bec3
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/73b47b73-c5a3-42a8-9ec6-2ff2d4d6bec3/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/73b47b73-c5a3-42a8-9ec6-2ff2d4d6bec3/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the stored profile of donor proposal 07f056eb-99aa-4a91-b9ef-43aa3fb28585

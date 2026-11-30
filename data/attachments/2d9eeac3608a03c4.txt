@@ -1,0 +1,7 @@
+18:02:32 INFO  step: STEP: Stage one row per sender for QA-faf9689a
+18:02:32 INFO  step: STEP: Upload 'QA-faf9689a.csv' and expect it to be staged
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Reconcile import 69b4233e-95f7-4745-a5d2-6f47b7754464 under {'currency': 'PLN', 'new-donor-type': None}
+18:02:32 INFO  step: STEP: Read the review versions of row 1 of import 69b4233e-95f7-4745-a5d2-6f47b7754464
+18:02:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/69b4233e-95f7-4745-a5d2-6f47b7754464/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/69b4233e-95f7-4745-a5d2-6f47b7754464/reconciliation "HTTP/1.1 200 OK"

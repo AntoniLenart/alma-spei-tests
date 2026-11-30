@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor '+48 600 100 200 QA-652e60d1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 67a205ed-9c1e-4884-bcd8-2cd34ddaf512
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/67a205ed-9c1e-4884-bcd8-2cd34ddaf512 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-652e60d1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-652e60d1 "HTTP/1.1 200 OK"

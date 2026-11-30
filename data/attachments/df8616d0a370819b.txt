@@ -1,0 +1,6 @@
+18:02:46 INFO  step: STEP: Upload 'QA-68237da0.csv' and expect it to be staged
+18:02:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:46 INFO  step: STEP: Create donor 'Ksawery Oczko QA-68237da0'
+18:02:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:46 INFO  step: STEP: Compare staged row 1/1 of import 4b6ade4f-0e7c-41ed-b051-2fab12374747 with donor 5747fcd3-0af1-4e84-82e1-a81193cc0f61
+18:02:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4b6ade4f-0e7c-41ed-b051-2fab12374747/rows/1/1/comparison?donor-id=5747fcd3-0af1-4e84-82e1-a81193cc0f61 "HTTP/1.1 200 OK"

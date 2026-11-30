@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Bruno Kaja QA-77f66755'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 260d5ebd-637b-402c-bf15-df946799f936 directly in the database
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-77f66755
+INFO     step:_decorator.py:52 STEP: Upload 'QA-77f66755.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b5c6f52b-fa27-4f31-a2f2-8b7a7036ef07/rows/1/1/decision "HTTP/1.1 200 OK"

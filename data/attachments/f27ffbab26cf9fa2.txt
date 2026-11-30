@@ -1,0 +1,6 @@
+18:02:07 INFO  step: STEP: Create account qa.790166a46bee
+18:02:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:02:07 INFO  step: STEP: Request account QA.790166A46BEE
+18:02:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 409 Conflict"
+18:02:07 INFO  step: STEP: Deactivate account 572a9353-198c-4bf7-9c6f-a5bd4cafddbd
+18:02:07 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/572a9353-198c-4bf7-9c6f-a5bd4cafddbd "HTTP/1.1 200 OK"

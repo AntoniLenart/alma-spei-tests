@@ -1,0 +1,4 @@
+18:02:47 INFO  step: STEP: Upload 'QA-ee822ab2.csv' as a bank import
+18:02:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+18:02:47 INFO  step: STEP: Retry failed import 5b5e2052-249b-4b90-9270-7f476bda2863 (version 2) with 'QA-ee822ab2-again.csv'
+18:02:48 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"

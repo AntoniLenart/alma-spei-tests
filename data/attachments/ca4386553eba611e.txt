@@ -1,0 +1,6 @@
+18:02:31 INFO  step: STEP: Create donor 'Marika Duszkiewicz QA-204aaf7a'
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:31 INFO  step: STEP: Update donor 80ece6a1-b8a4-49e4-b88e-3bbadbd1f22c
+18:02:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/80ece6a1-b8a4-49e4-b88e-3bbadbd1f22c "HTTP/1.1 200 OK"
+18:02:31 INFO  step: STEP: Read the change history of donor 80ece6a1-b8a4-49e4-b88e-3bbadbd1f22c
+18:02:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/80ece6a1-b8a4-49e4-b88e-3bbadbd1f22c/history?limit=1&offset=1 "HTTP/1.1 200 OK"

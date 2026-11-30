@@ -1,0 +1,13 @@
+18:02:53 INFO  step: STEP: Upload 'QA-71cf83c3.csv' and expect it to be staged
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Create donor 'Franciszek Kusek QA-71cf83c3'
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Read the review versions of row 2 of import 3febab4d-eadf-475c-b114-f29c30d6e7be
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/3febab4d-eadf-475c-b114-f29c30d6e7be/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  step: STEP: Decide row 1 of import 3febab4d-eadf-475c-b114-f29c30d6e7be ('existing-donor')
+18:02:53 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 3febab4d-eadf-475c-b114-f29c30d6e7be
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import 3febab4d-eadf-475c-b114-f29c30d6e7be
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/3febab4d-eadf-475c-b114-f29c30d6e7be/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/3febab4d-eadf-475c-b114-f29c30d6e7be/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  step: STEP: Submit a decision payload for row 2 of import 3febab4d-eadf-475c-b114-f29c30d6e7be
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/3febab4d-eadf-475c-b114-f29c30d6e7be/rows/1/2/decision "HTTP/1.1 409 Conflict"

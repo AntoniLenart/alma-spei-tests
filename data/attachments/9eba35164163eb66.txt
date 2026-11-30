@@ -1,0 +1,6 @@
+18:02:54 INFO  step: STEP: Upload 'QA-efd208d5.csv' and expect it to be staged
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:54 INFO  step: STEP: Read the review versions of row 1 of import 141e15c8-434f-44cb-8cba-7dc7f0972ab4
+18:02:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/141e15c8-434f-44cb-8cba-7dc7f0972ab4/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:54 INFO  step: STEP: Submit a donor proposal for import 141e15c8-434f-44cb-8cba-7dc7f0972ab4
+18:02:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/141e15c8-434f-44cb-8cba-7dc7f0972ab4/donor-proposals "HTTP/1.1 400 Bad Request"

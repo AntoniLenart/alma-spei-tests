@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Stanisław Majtczak QA-038305f1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Mateusz Dybaś QA-038305f1-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 710c93f0-79ff-4d2a-9349-962a42775f75 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/710c93f0-79ff-4d2a-9349-962a42775f75/merge "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Open donor card 710c93f0-79ff-4d2a-9349-962a42775f75
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/710c93f0-79ff-4d2a-9349-962a42775f75 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 05edd429-c9ae-4369-80c6-885fdf6da85d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/05edd429-c9ae-4369-80c6-885fdf6da85d "HTTP/1.1 200 OK"

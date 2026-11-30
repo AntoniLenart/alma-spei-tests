@@ -1,0 +1,12 @@
+18:02:32 INFO  step: STEP: Create donor 'Nataniel Sieg QA-c7efd551'
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Stage one row per sender for QA-c7efd551
+18:02:32 INFO  step: STEP: Upload 'QA-c7efd551.csv' and expect it to be staged
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:32 INFO  step: STEP: Reconcile import df94b255-52e4-4696-abeb-0b23e05e189c under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:32 INFO  step: STEP: Read the review versions of row 1 of import df94b255-52e4-4696-abeb-0b23e05e189c
+18:02:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/df94b255-52e4-4696-abeb-0b23e05e189c/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/df94b255-52e4-4696-abeb-0b23e05e189c/reconciliation "HTTP/1.1 200 OK"
+18:02:32 INFO  step: STEP: Archive donor c5012e9b-1003-49ca-8e5b-fbcdf7abe01f directly in the database
+18:02:32 INFO  step: STEP: Read the reconciliation report of import df94b255-52e4-4696-abeb-0b23e05e189c {}
+18:02:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/df94b255-52e4-4696-abeb-0b23e05e189c/reconciliation "HTTP/1.1 200 OK"

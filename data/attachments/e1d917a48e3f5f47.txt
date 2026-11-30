@@ -1,0 +1,15 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f503992d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Robert Zysk QA-f503992d' for import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     step:_decorator.py:52 STEP: Propose donor 'Robert Zysk QA-f503992d' for import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Edit donor proposal ad80f1df-be9b-4ce7-8426-c491934da226 of import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/donor-proposals/ad80f1df-be9b-4ce7-8426-c491934da226 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Edit donor proposal ad80f1df-be9b-4ce7-8426-c491934da226 of import 10505f58-29ce-4b8d-a03b-244333942c7e
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/10505f58-29ce-4b8d-a03b-244333942c7e/donor-proposals/ad80f1df-be9b-4ce7-8426-c491934da226 "HTTP/1.1 409 Conflict"

@@ -1,0 +1,1 @@
+18:03:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9b6baa-3207-4464-b5ca-7d2cf7abd7f3/rows "HTTP/1.1 403 Forbidden"

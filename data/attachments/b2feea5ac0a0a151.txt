@@ -1,0 +1,9 @@
+18:02:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:28 INFO  step: STEP: Create account qa.00726520b6db
+18:02:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:02:28 INFO  step: STEP: Log in as qa.00726520b6db
+18:02:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+18:02:28 INFO  step: STEP: Upload 'QA-7dd8ce76.csv' as a bank import
+18:02:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 403 Forbidden"
+18:02:28 INFO  step: STEP: Deactivate account 7a315e69-6139-457e-99ab-ed3abf2769fb
+18:02:28 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/7a315e69-6139-457e-99ab-ed3abf2769fb "HTTP/1.1 200 OK"

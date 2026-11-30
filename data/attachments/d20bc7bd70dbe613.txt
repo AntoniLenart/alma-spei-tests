@@ -1,0 +1,25 @@
+18:03:07 INFO  step: STEP: Upload 'QA-4fa96e9d.csv' and expect it to be staged
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:03:08 INFO  step: STEP: Create donor 'Przemysław Dziczek QA-4fa96e9d'
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:03:08 INFO  step: STEP: Decide every row of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  step: STEP: Decide row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2 ('existing-donor')
+18:03:08 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  step: STEP: Read the review versions of row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:08 INFO  step: STEP: Decide row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2 ('existing-donor')
+18:03:08 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  step: STEP: Read the review versions of row 2 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/2/decision "HTTP/1.1 200 OK"
+18:03:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/2/decision "HTTP/1.1 200 OK"
+18:03:08 INFO  step: STEP: Create a ready preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  step: STEP: Prepare a preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  step: STEP: Read the review versions of row 1 of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:03:08 INFO  step: STEP: Request a preview of import c1f764c4-10de-46aa-84f8-ae86972e04c2 at batch version 4
+18:03:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/preview "HTTP/1.1 201 Created"
+18:03:08 INFO  step: STEP: Read preview 05c58a08-37a3-4224-b58d-aac0ca35975f of import c1f764c4-10de-46aa-84f8-ae86972e04c2
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/previews/05c58a08-37a3-4224-b58d-aac0ca35975f "HTTP/1.1 200 OK"
+18:03:08 INFO  step: STEP: Read the planned effects of preview 05c58a08-37a3-4224-b58d-aac0ca35975f {}
+18:03:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1f764c4-10de-46aa-84f8-ae86972e04c2/previews/05c58a08-37a3-4224-b58d-aac0ca35975f/items "HTTP/1.1 200 OK"

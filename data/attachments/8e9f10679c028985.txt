@@ -1,0 +1,6 @@
+18:04:41 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:41 INFO  step: STEP: Upload 'QA-7f446d0c.csv' and expect it to be staged
+18:04:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:41 INFO  step: STEP: Deep-link to the summary of import f7ceea57-54fc-4bc2-8a8e-02042be4774b
+18:04:41 INFO  step: STEP: Wait for the import summary of 'QA-7f446d0c.csv'
+18:04:41 INFO  step: STEP: Confirm the source currency PLN and run the matching

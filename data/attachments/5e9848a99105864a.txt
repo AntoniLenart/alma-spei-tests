@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Tymon Kocurek QA-454d8b4e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-454d8b4e'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Tymon Kocurek QA-454d8b4e'
+INFO     step:_decorator.py:52 STEP: Archive the open donor card through its dialog
+INFO     step:_decorator.py:52 STEP: Open donor card 37887e1f-0762-4c2d-a627-ff86f1956c6a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/37887e1f-0762-4c2d-a627-ff86f1956c6a "HTTP/1.1 200 OK"

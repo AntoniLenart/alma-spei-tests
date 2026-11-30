@@ -1,0 +1,15 @@
+18:04:36 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:36 INFO  step: STEP: Upload 'QA-c2cd68c4.csv' and expect it to be staged
+18:04:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:36 INFO  step: STEP: Deep-link to the summary of import 174ffdbd-8186-4228-ac37-a57471a9a4bf
+18:04:36 INFO  step: STEP: Wait for the import summary of 'QA-c2cd68c4.csv'
+18:04:36 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:36 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Aleks Gałaj')
+18:04:36 INFO  step: STEP: Prepare new donor 'Adam Szmurło QA-c2cd68c4' for the transfer
+18:04:37 INFO  step: STEP: Settle the payment as new and return to the summary
+18:04:37 INFO  step: STEP: Answer the payment question (PLN, new)
+18:04:37 INFO  step: STEP: Wait for the import summary of 'QA-c2cd68c4.csv'
+18:04:37 INFO  step: STEP: Read the decision of row 1 of import 174ffdbd-8186-4228-ac37-a57471a9a4bf
+18:04:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/174ffdbd-8186-4228-ac37-a57471a9a4bf/rows/1/1/decision "HTTP/1.1 200 OK"
+18:04:37 INFO  step: STEP: List the donor proposals of import 174ffdbd-8186-4228-ac37-a57471a9a4bf {}
+18:04:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/174ffdbd-8186-4228-ac37-a57471a9a4bf/donor-proposals "HTTP/1.1 200 OK"

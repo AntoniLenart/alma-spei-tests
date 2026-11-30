@@ -1,0 +1,4 @@
+18:02:31 INFO  step: STEP: Create donor 'Cyprian Ornat QA-a685fb71'
+18:02:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:31 INFO  step: STEP: Update donor 8a905490-d10d-45fb-a635-b90f1c29e5f8
+18:02:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/8a905490-d10d-45fb-a635-b90f1c29e5f8 "HTTP/1.1 200 OK"

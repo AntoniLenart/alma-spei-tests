@@ -1,0 +1,8 @@
+18:03:22 INFO  step: STEP: Create account qa.438225836a32
+18:03:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:03:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:03:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+18:03:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+18:03:22 INFO  step: STEP: Count security audit rows mentioning a secret
+18:03:22 INFO  step: STEP: Deactivate account 7b05e102-0c46-4461-9053-6c904ab02505
+18:03:22 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/7b05e102-0c46-4461-9053-6c904ab02505 "HTTP/1.1 200 OK"

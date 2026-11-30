@@ -1,0 +1,10 @@
+18:02:29 INFO  step: STEP: Create donor 'Alfa QA-9f937884'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Beta QA-9f937884'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Gamma QA-9f937884'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: List donors tagged QA-9f937884
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-9f937884&sort-by=name&sort-direction=asc "HTTP/1.1 200 OK"
+18:02:29 INFO  step: STEP: List donors tagged QA-9f937884
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-9f937884&sort-by=name&sort-direction=desc "HTTP/1.1 200 OK"

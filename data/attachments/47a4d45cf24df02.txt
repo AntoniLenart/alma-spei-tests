@@ -1,0 +1,22 @@
+18:02:55 INFO  step: STEP: Upload 'QA-3c223aa0.csv' and expect it to be staged
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Create donor proposal 'Ewelina Paśnik QA-3c223aa0' for import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  step: STEP: Propose donor 'Ewelina Paśnik QA-3c223aa0' for import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  step: STEP: Read the review versions of row 1 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/donor-proposals "HTTP/1.1 201 Created"
+18:02:55 INFO  step: STEP: Decide every row of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  step: STEP: Decide row 1 of import aa574d96-1c40-4a4d-997a-3605d1332055 ('new-proposal')
+18:02:55 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  step: STEP: Read the review versions of row 1 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  step: STEP: Decide row 2 of import aa574d96-1c40-4a4d-997a-3605d1332055 ('new-proposal')
+18:02:55 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  step: STEP: Read the review versions of row 2 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  step: STEP: Read the decision of row 1 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:55 INFO  step: STEP: Read the decision of row 2 of import aa574d96-1c40-4a4d-997a-3605d1332055
+18:02:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa574d96-1c40-4a4d-997a-3605d1332055/rows/1/2/decision "HTTP/1.1 200 OK"

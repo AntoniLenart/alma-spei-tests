@@ -1,0 +1,4 @@
+18:03:05 INFO  step: STEP: Upload 'QA-a68cb300.csv' as a tax import
+18:03:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+18:03:05 INFO  step: STEP: Retry failed import 7e893b77-0674-43be-b7b8-abfd3e5ad66f (version 2) with 'QA-a68cb300.csv'
+18:03:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

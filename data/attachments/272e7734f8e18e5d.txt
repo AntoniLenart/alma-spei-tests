@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.eff02a8d41e7
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Age the sessions of user ae16948e-acc3-4603-bc6b-7c7f3cd28ff4 (idle 31 min, expired False)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors "HTTP/1.1 401 Unauthorized"
+INFO     step:_decorator.py:52 STEP: Deactivate account ae16948e-acc3-4603-bc6b-7c7f3cd28ff4
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/ae16948e-acc3-4603-bc6b-7c7f3cd28ff4 "HTTP/1.1 200 OK"

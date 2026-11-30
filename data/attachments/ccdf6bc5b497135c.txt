@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Edit account 67ea0656-f4e1-4a13-860d-0c32909101d2
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/67ea0656-f4e1-4a13-860d-0c32909101d2 "HTTP/1.1 404 Not Found"

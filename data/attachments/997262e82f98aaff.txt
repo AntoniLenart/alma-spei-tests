@@ -1,0 +1,9 @@
+18:02:52 INFO  step: STEP: Upload 'QA-293c3c9d.csv' and expect it to be staged
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:52 INFO  step: STEP: Create donor 'Maurycy Posłuszny QA-293c3c9d'
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:52 INFO  step: STEP: Read user qa.admin with its local credential
+18:02:52 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ef87aeee-6e9e-4399-8cca-d40862ff9c56
+18:02:52 INFO  step: STEP: Read the review versions of row 1 of import ef87aeee-6e9e-4399-8cca-d40862ff9c56
+18:02:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ef87aeee-6e9e-4399-8cca-d40862ff9c56/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ef87aeee-6e9e-4399-8cca-d40862ff9c56/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,8 @@
+18:04:30 INFO  step: STEP: Create account qa.413e13ea6602
+18:04:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:04:30 INFO  step: STEP: Open the login form
+18:04:30 INFO  step: STEP: Log in through the form as qa.413e13ea6602
+18:04:31 INFO  step: STEP: Change the temporary password through the form
+18:04:31 INFO  step: STEP: Wait until signed in as QA Dariusz Banek
+18:04:31 INFO  step: STEP: Deactivate account ad8ce467-ef49-46bd-aee5-56769af7da64
+18:04:31 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/ad8ce467-ef49-46bd-aee5-56769af7da64 "HTTP/1.1 200 OK"

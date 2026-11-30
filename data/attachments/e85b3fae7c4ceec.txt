@@ -1,0 +1,6 @@
+18:05:01 INFO  step: STEP: Hand the API session's cookies to the browser
+18:05:01 INFO  step: STEP: Open the import upload screen
+18:05:01 INFO  step: STEP: Choose the document type 'tax'
+18:05:01 INFO  step: STEP: Choose 'QA-ae366c80.csv' in the upload form
+18:05:01 INFO  step: STEP: Wait for the analysis status 'Analiza zakończona błędem'
+18:05:01 INFO  step: STEP: Confirm and retry the format check of 'QA-ae366c80.csv'

@@ -1,0 +1,8 @@
+18:02:53 INFO  step: STEP: Upload 'QA-fad11861.csv' and expect it to be staged
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Create donor 'Ewa Motak QA-fad11861'
+18:02:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:53 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import bfe6d3e3-8614-4fad-84df-81fbc2cf24c7
+18:02:53 INFO  step: STEP: Read the review versions of row 1 of import bfe6d3e3-8614-4fad-84df-81fbc2cf24c7
+18:02:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bfe6d3e3-8614-4fad-84df-81fbc2cf24c7/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:53 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/bfe6d3e3-8614-4fad-84df-81fbc2cf24c7/rows/1/1/decision "HTTP/1.1 409 Conflict"

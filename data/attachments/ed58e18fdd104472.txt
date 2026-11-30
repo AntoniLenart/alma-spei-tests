@@ -1,0 +1,13 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-969e8379.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Bartek Nagórka QA-969e8379' for import b09aa427-54c1-4306-88d5-47bd3bb226fe
+INFO     step:_decorator.py:52 STEP: Propose donor 'Bartek Nagórka QA-969e8379' for import b09aa427-54c1-4306-88d5-47bd3bb226fe
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b09aa427-54c1-4306-88d5-47bd3bb226fe
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b09aa427-54c1-4306-88d5-47bd3bb226fe/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b09aa427-54c1-4306-88d5-47bd3bb226fe/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-969e8379-b.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 1 of import abc7edbb-7b5a-49a1-8ffa-0b087ba80cc9
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import abc7edbb-7b5a-49a1-8ffa-0b087ba80cc9
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/abc7edbb-7b5a-49a1-8ffa-0b087ba80cc9/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/abc7edbb-7b5a-49a1-8ffa-0b087ba80cc9/rows/1/1/decision "HTTP/1.1 404 Not Found"

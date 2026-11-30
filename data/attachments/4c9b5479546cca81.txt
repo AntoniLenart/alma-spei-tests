@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-a34996bc
+INFO     step:_decorator.py:52 STEP: Upload 'QA-a34996bc.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 2c9dc300-d35e-4c8a-a63e-1897e5473091 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 2c9dc300-d35e-4c8a-a63e-1897e5473091
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/2c9dc300-d35e-4c8a-a63e-1897e5473091/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/2c9dc300-d35e-4c8a-a63e-1897e5473091/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import 2c9dc300-d35e-4c8a-a63e-1897e5473091 {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/2c9dc300-d35e-4c8a-a63e-1897e5473091/reconciliation?queue=exact "HTTP/1.1 200 OK"

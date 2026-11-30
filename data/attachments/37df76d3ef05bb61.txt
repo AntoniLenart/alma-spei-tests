@@ -1,0 +1,8 @@
+18:03:32 INFO  step: STEP: List donors {'limit': 100, 'offset': 0}
+18:03:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?limit=100&offset=0 "HTTP/1.1 200 OK"
+18:03:32 INFO  step: STEP: List donors {'limit': 100, 'offset': 0, 'status': <DonorStatusFilter.ALL: 'all'>}
+18:03:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?limit=100&offset=0&status=all "HTTP/1.1 200 OK"
+18:03:33 INFO  step: STEP: List donors {'limit': 100, 'offset': 100, 'status': <DonorStatusFilter.ALL: 'all'>}
+18:03:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?limit=100&offset=100&status=all "HTTP/1.1 200 OK"
+18:03:33 INFO  step: STEP: List donors {'limit': 100, 'offset': 200, 'status': <DonorStatusFilter.ALL: 'all'>}
+18:03:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?limit=100&offset=200&status=all "HTTP/1.1 200 OK"

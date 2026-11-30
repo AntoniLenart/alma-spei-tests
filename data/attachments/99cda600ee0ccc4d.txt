@@ -1,0 +1,2 @@
+18:02:46 INFO  step: STEP: Read import batch bad
+18:02:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bad "HTTP/1.1 404 Not Found"

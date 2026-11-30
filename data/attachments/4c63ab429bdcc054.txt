@@ -1,0 +1,12 @@
+18:02:29 INFO  step: STEP: Create donor 'Alfa QA-88086a73'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Beta QA-88086a73'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Gamma QA-88086a73'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: List donors {'search': 'QA-88086a73', 'limit': 2, 'offset': 0}
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-88086a73&limit=2&offset=0 "HTTP/1.1 200 OK"
+18:02:29 INFO  step: STEP: List donors {'search': 'QA-88086a73', 'limit': 2, 'offset': 2}
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-88086a73&limit=2&offset=2 "HTTP/1.1 200 OK"
+18:02:29 INFO  step: STEP: List donors {'search': 'QA-88086a73', 'limit': 2, 'offset': 4}
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-88086a73&limit=2&offset=4 "HTTP/1.1 200 OK"

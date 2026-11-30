@@ -1,0 +1,11 @@
+18:02:52 INFO  step: STEP: Create donor 'Sara Miszkiel QA-ea847343'
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:52 INFO  step: STEP: Stage one row per sender for QA-ea847343
+18:02:52 INFO  step: STEP: Upload 'QA-ea847343.csv' and expect it to be staged
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:52 INFO  step: STEP: Reconcile import 2baaac82-59da-45c0-829d-3cbc37618d13 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+18:02:52 INFO  step: STEP: Read the review versions of row 1 of import 2baaac82-59da-45c0-829d-3cbc37618d13
+18:02:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2baaac82-59da-45c0-829d-3cbc37618d13/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/2baaac82-59da-45c0-829d-3cbc37618d13/reconciliation "HTTP/1.1 200 OK"
+18:02:52 INFO  step: STEP: Read the reconciliation report of import 2baaac82-59da-45c0-829d-3cbc37618d13 {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+18:02:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2baaac82-59da-45c0-829d-3cbc37618d13/reconciliation?queue=exact "HTTP/1.1 200 OK"

@@ -1,0 +1,24 @@
+18:02:56 INFO  step: STEP: Upload 'QA-2e06209f.csv' and expect it to be staged
+18:02:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:56 INFO  step: STEP: Create donor proposal 'Dagmara Karpiel QA-2e06209f' for import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:56 INFO  step: STEP: Propose donor 'Dagmara Karpiel QA-2e06209f' for import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:56 INFO  step: STEP: Read the review versions of row 1 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/donor-proposals "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Decide every row of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  step: STEP: Decide row 1 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2 ('new-proposal')
+18:02:57 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Decide row 2 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2 ('new-proposal')
+18:02:57 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  step: STEP: Read the review versions of row 2 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Create a ready preview of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  step: STEP: Prepare a preview of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import f65c29ae-fc61-44f9-89a9-481aa680bbd2
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Request a preview of import f65c29ae-fc61-44f9-89a9-481aa680bbd2 at batch version 5
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f65c29ae-fc61-44f9-89a9-481aa680bbd2/preview "HTTP/1.1 201 Created"

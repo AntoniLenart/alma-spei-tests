@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-298a2370.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 2 of import d2377d0e-ed98-4fd1-944d-a54777958769
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2377d0e-ed98-4fd1-944d-a54777958769/rows/1/2/decision "HTTP/1.1 200 OK"

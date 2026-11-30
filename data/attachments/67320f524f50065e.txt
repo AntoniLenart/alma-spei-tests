@@ -1,0 +1,11 @@
+18:02:29 INFO  step: STEP: Create donor 'Ewelina Paprotny QA-2ccdcbb8'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Create donor 'Kornel Matyjasek QA-2ccdcbb8'
+18:02:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:29 INFO  step: STEP: Archive donor d29e2662-542a-4c90-b182-34a6c95eacac directly in the database
+18:02:29 INFO  step: STEP: List donors tagged QA-2ccdcbb8
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-2ccdcbb8 "HTTP/1.1 200 OK"
+18:02:29 INFO  step: STEP: List donors tagged QA-2ccdcbb8
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-2ccdcbb8&status=archived "HTTP/1.1 200 OK"
+18:02:29 INFO  step: STEP: List donors tagged QA-2ccdcbb8
+18:02:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-2ccdcbb8&status=all "HTTP/1.1 200 OK"

@@ -1,0 +1,23 @@
+18:02:57 INFO  step: STEP: Upload 'QA-f9e96c41.csv' and expect it to be staged
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Create donor 'Dariusz Tałaj QA-f9e96c41'
+18:02:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+18:02:57 INFO  step: STEP: Decide every row of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  step: STEP: Decide row 1 of import c1e92486-6cc4-413a-bbd5-f21135f2a243 ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Decide row 2 of import c1e92486-6cc4-413a-bbd5-f21135f2a243 ('existing-donor')
+18:02:57 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  step: STEP: Read the review versions of row 2 of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/rows/1/2/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Create a ready preview of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  step: STEP: Prepare a preview of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  step: STEP: Read the review versions of row 1 of import c1e92486-6cc4-413a-bbd5-f21135f2a243
+18:02:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/rows/1/1/decision "HTTP/1.1 200 OK"
+18:02:57 INFO  step: STEP: Request a preview of import c1e92486-6cc4-413a-bbd5-f21135f2a243 at batch version 4
+18:02:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/preview "HTTP/1.1 201 Created"
+18:02:58 INFO  step: STEP: Read the planned effects of preview d88d7fec-8890-4a9d-8601-5781d1aa4d13 {'limit': 2, 'offset': 2}
+18:02:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c1e92486-6cc4-413a-bbd5-f21135f2a243/previews/d88d7fec-8890-4a9d-8601-5781d1aa4d13/items?limit=2&offset=2 "HTTP/1.1 200 OK"

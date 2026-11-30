@@ -1,0 +1,6 @@
+18:02:37 INFO  step: STEP: Count rows in the canonical donor tables
+18:02:37 INFO  step: STEP: Upload 'QA-4192f0d6-embedded-newline+embedded-newline+nasty-field+encoding.csv' as a bank import
+18:02:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:02:37 INFO  step: STEP: Read staged rows of import 56b0b306-e6ed-4abc-8cac-0fc34b49b716 {'limit': 100, 'offset': 0}
+18:02:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/56b0b306-e6ed-4abc-8cac-0fc34b49b716/rows?limit=100&offset=0 "HTTP/1.1 200 OK"
+18:02:37 INFO  step: STEP: Count rows in the canonical donor tables

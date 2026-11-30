@@ -1,0 +1,6 @@
+18:04:29 INFO  step: STEP: Create account qa.13d7b683d379
+18:04:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:04:29 INFO  step: STEP: Open the login form
+18:04:30 INFO  step: STEP: Log in through the form as qa.13d7b683d379
+18:04:30 INFO  step: STEP: Deactivate account 68d71a26-5c15-4392-a240-9115fc8bc8ef
+18:04:30 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/68d71a26-5c15-4392-a240-9115fc8bc8ef "HTTP/1.1 200 OK"

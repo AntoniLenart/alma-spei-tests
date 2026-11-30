@@ -1,0 +1,4 @@
+18:02:31 INFO  step: STEP: Open donor card 0bb2b163-89ea-4893-9247-7d752b44ace9
+18:02:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0bb2b163-89ea-4893-9247-7d752b44ace9 "HTTP/1.1 404 Not Found"
+18:02:31 INFO  step: STEP: Read the change history of donor 0bb2b163-89ea-4893-9247-7d752b44ace9
+18:02:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0bb2b163-89ea-4893-9247-7d752b44ace9/history "HTTP/1.1 404 Not Found"

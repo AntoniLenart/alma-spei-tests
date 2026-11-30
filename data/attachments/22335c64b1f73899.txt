@@ -1,0 +1,9 @@
+18:02:12 INFO  step: STEP: Create account qa.39d59bcc8302
+18:02:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+18:02:12 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+18:02:13 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+18:02:13 INFO  step: STEP: Age the sessions of user 681ad6a4-69cb-4602-876c-3774e10f62a6 (idle 29 min, expired False)
+18:02:13 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+18:02:13 INFO  step: STEP: Deactivate account 681ad6a4-69cb-4602-876c-3774e10f62a6
+18:02:13 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/681ad6a4-69cb-4602-876c-3774e10f62a6 "HTTP/1.1 200 OK"

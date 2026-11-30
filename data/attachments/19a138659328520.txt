@@ -1,0 +1,8 @@
+18:04:45 INFO  step: STEP: Hand the API session's cookies to the browser
+18:04:45 INFO  step: STEP: Stage one row per sender for QA-1bcbaa54
+18:04:45 INFO  step: STEP: Upload 'QA-1bcbaa54.csv' and expect it to be staged
+18:04:45 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+18:04:45 INFO  step: STEP: Deep-link to the summary of import bca11b73-bf73-4ea0-b8da-696faa99ca1a
+18:04:45 INFO  step: STEP: Wait for the import summary of 'QA-1bcbaa54.csv'
+18:04:45 INFO  step: STEP: Confirm the source currency PLN and run the matching
+18:04:45 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Apolonia Patrzałek QA-1bcbaa54, plac Mickiewicza 87/20, 38-496 Mińsk Mazowiecki')
