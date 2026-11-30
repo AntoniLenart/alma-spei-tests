@@ -298,11 +298,14 @@ def run_matching(review: ReviewPage, currency: str = REVIEW_CURRENCY) -> ReviewP
 
 @step("Explain the exception of row {row} (the card showing '{card_text}')")
 def explain_exception(review: ReviewPage, row: int, card_text: str) -> ReviewPage:
-    """Open one exception beside its source row, once its decision is loaded."""
+    """Open one exception beside its source row, once its decision is loaded.
+
+    An invalid row has no decision editor, only the alert to correct the file.
+    """
     review.exception_card(card_text).get_by_role("button", name=ReviewMessages.EXPLAIN).click()
     expect(review.exception_heading).to_have_text(ReviewMessages.EXCEPTION_HEADING)
     expect(review.source_card).to_contain_text(ReviewMessages.source_location(row))
-    expect(review.idle_editor).to_be_visible()
+    expect(review.idle_editor.or_(review.invalid_row_alert)).to_be_visible()
     return review
 
 
