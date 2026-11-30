@@ -4,7 +4,8 @@ The upload screen offers a bank statement (the default), the master donor
 database and the 1.5% tax list. Each type shows its own column instructions.
 Only a bank statement asks for the currency and goes on to the automatic
 matching; a master or tax upload ends at a paged validation report on the same
-screen, with columns of its own. A retry keeps the original document type.
+screen, with columns of its own. A retry of a failed analysis keeps the document type
+(the server refuses a retry as another type).
 
 The browser borrows the administrator's API session (``signed_in_page``). Every
 file embeds the test's tag, since the backend refuses byte-identical content.
@@ -35,8 +36,6 @@ from alma_spei_tests.pages import ImportMessages, ImportsPage
 from alma_spei_tests.steps import imports_steps, ui_steps
 from alma_spei_tests.testbase import BaseE2ETest
 
-#: Every staged row is on the only worksheet.
-WORKSHEET = 1
 #: The master header is row 1, so data starts at row 2.
 MASTER_FIRST_DATA_ROW = 2
 #: One row more than a report page, to exercise paging.
@@ -108,8 +107,8 @@ class TestValidationReport(BaseE2ETest):
         )
         ui_steps.submit_source_check(imports)
         expect(imports.report_headers).to_have_text(report_headers(ImportSource.MASTER))
-        valid = imports.report_row(WORKSHEET, MASTER_FIRST_DATA_ROW)
-        invalid = imports.report_row(WORKSHEET, MASTER_FIRST_DATA_ROW + 1)
+        valid = imports.report_row(MASTER_FIRST_DATA_ROW)
+        invalid = imports.report_row(MASTER_FIRST_DATA_ROW + 1)
         expect(imports.report_cell(valid, "Pełna nazwa", ImportSource.MASTER)).to_have_text(name)
         expect(imports.report_cell(valid, "Miejscowość", ImportSource.MASTER)).to_have_text(
             MasterRow.city
@@ -141,8 +140,8 @@ class TestValidationReport(BaseE2ETest):
         )
         ui_steps.submit_source_check(imports)
         expect(imports.report_headers).to_have_text(report_headers(ImportSource.TAX))
-        couple = imports.report_row(WORKSHEET, TAX_FIRST_DATA_ROW)
-        anonymous = imports.report_row(WORKSHEET, TAX_FIRST_DATA_ROW + 1)
+        couple = imports.report_row(TAX_FIRST_DATA_ROW)
+        anonymous = imports.report_row(TAX_FIRST_DATA_ROW + 1)
         expect(imports.report_cell(couple, "Podatnik", ImportSource.TAX)).to_have_text(
             subject_text(taxpayer)
         )
@@ -173,7 +172,7 @@ class TestValidationReport(BaseE2ETest):
         expect(imports.report_rows).to_have_count(IMPORT_PAGE_DEFAULT_LIMIT)
         imports.next_rows_button.click()
         expect(imports.report_rows).to_have_count(1)
-        expect(imports.report_row(WORKSHEET, TAX_FIRST_DATA_ROW + PAGED_ROWS - 1)).to_be_visible()
+        expect(imports.report_row(TAX_FIRST_DATA_ROW + PAGED_ROWS - 1)).to_be_visible()
 
 
 @allure.feature("Import upload UI: document types")
@@ -225,8 +224,7 @@ class TestSourceErrors(BaseE2ETest):
         # 1. Choose the 1.5% tax list and a CSV whose header is not the tax layout
         # 2. Send it and wait for the failed analysis
         # 3. Confirm and retry the same file
-        # 4. Verification: the type cannot change while retrying and stays the tax list; the
-        #    retry is a second attempt
+        # 4. Verification: the type stays the tax list and the retry is a second attempt
         filename = f"{tag}.csv"
         content = tax_csv(
             [TaxRow("1", TaxSubject("Jan", f"Ponowienie {tag}"))], header=WRONG_TAX_HEADER
@@ -235,7 +233,6 @@ class TestSourceErrors(BaseE2ETest):
         imports.check_button.click()
         ui_steps.wait_for_import_state(imports, ImportMessages.STATE_FAILED)
         expect(imports.alert_message).to_have_text(ImportMessages.INVALID_FILE)
-        expect(imports.source_select).to_be_disabled()
         expect(imports.chosen_source).to_have_text(ImportMessages.SOURCES[ImportSource.TAX])
         ui_steps.retry_source_check(imports, filename, content)
         expect(imports.summary_value(ImportMessages.ATTEMPT)).to_have_text(str(SECOND_ATTEMPT))

@@ -3,9 +3,12 @@
 Mirrors the ``accounts`` and ``edit-form`` views in src/ui/alma_spei/ui/auth/views.cljs.
 Reached from the sidebar ("Konta użytkowników", shown to administrators only).
 The panel offers a "Nowe konto" form and one form per account (display name,
-"Konto aktywne", "Zarządzanie kontami", "Zapisz", "Resetuj hasło"); saving and
-resetting ask for a browser confirmation first. A new or reset account's
-temporary password is shown once, in a status box with "Zamknij hasło".
+"Konto aktywne", "Może zarządzać kontami (administrator)", "Zapisz", "Resetuj
+hasło"), whose controls carry the account's username in their accessible names
+(task 88). Saving and resetting ask for a browser confirmation first; a saved
+account is confirmed in a status message. A new or reset account's temporary
+password is shown once, in a status box headed with the account's username and
+closed with "Zamknij hasło".
 """
 
 from playwright.sync_api import Locator
@@ -22,16 +25,37 @@ class AccountMessages:
     NEW_ACCOUNT = "Nowe konto"
     USERNAME = "Nazwa użytkownika (niezmienna)"
     DISPLAY_NAME = "Nazwa wyświetlana"
-    ADMINISTRATOR = "Zarządzanie kontami"
+    ADMINISTRATOR = "Może zarządzać kontami (administrator)"
     ACTIVE = "Konto aktywne"
     CREATE = "Utwórz konto"
     SAVE = "Zapisz"
     RESET_PASSWORD = "Resetuj hasło"
     TEMPORARY_PASSWORD_NOTICE = (
-        "Hasło tymczasowe — przekaż je bezpiecznie."
-        " Po zamknięciu nie będzie można go ponownie wyświetlić."
+        "Przekaż je bezpiecznie. Po zamknięciu nie będzie można go ponownie wyświetlić."
     )
     CLOSE_PASSWORD = "Zamknij hasło"
+
+    @staticmethod
+    def temporary_password_heading(username: str) -> str:
+        return f"Hasło tymczasowe dla konta {username}"
+
+    @staticmethod
+    def saved(username: str) -> str:
+        return f"Zapisano zmiany konta {username}."
+
+    @staticmethod
+    def save_button(username: str) -> str:
+        """The accessible name of an account's "Zapisz" button."""
+        return f"Zapisz konto {username}"
+
+    @staticmethod
+    def reset_button(username: str) -> str:
+        """The accessible name of an account's "Resetuj hasło" button."""
+        return f"Resetuj hasło konta {username}"
+
+    @staticmethod
+    def active_checkbox(username: str) -> str:
+        return f"Konto aktywne: {username}"
 
 
 class AccountsPage(BasePage):
@@ -66,10 +90,22 @@ class AccountsPage(BasePage):
         )
 
     def active_checkbox(self, username: str) -> Locator:
-        return self.account_form(username).get_by_label(AccountMessages.ACTIVE)
+        return self.account_form(username).get_by_role(
+            "checkbox", name=AccountMessages.active_checkbox(username), exact=True
+        )
 
-    def account_button(self, username: str, name: str) -> Locator:
-        return self.account_form(username).get_by_role("button", name=name, exact=True)
+    def save_button(self, username: str) -> Locator:
+        return self.account_form(username).get_by_role(
+            "button", name=AccountMessages.save_button(username), exact=True
+        )
+
+    def reset_button(self, username: str) -> Locator:
+        return self.account_form(username).get_by_role(
+            "button", name=AccountMessages.reset_button(username), exact=True
+        )
+
+    def saved_notice(self, username: str) -> Locator:
+        return self.page.get_by_role("status").filter(has_text=AccountMessages.saved(username))
 
     # --- one-time temporary password ---------------------------------------------
     @property
@@ -77,6 +113,11 @@ class AccountsPage(BasePage):
         return self.page.locator("aside[role='status']").filter(
             has_text=AccountMessages.TEMPORARY_PASSWORD_NOTICE
         )
+
+    @property
+    def temporary_password_heading(self) -> Locator:
+        """The heading of the password box, naming the account it belongs to."""
+        return self.temporary_password_box.get_by_role("heading")
 
     @property
     def temporary_password(self) -> Locator:

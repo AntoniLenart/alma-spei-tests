@@ -28,6 +28,7 @@ class AuthMessages:
     USERNAME_LABEL = "Nazwa użytkownika"
     PASSWORD_LABEL = "Hasło"
     LOGIN_BUTTON = "Zaloguj się"
+    INVALID_CREDENTIALS = "Nieprawidłowa nazwa użytkownika lub hasło."
 
     PASSWORD_HEADING = "Zmiana hasła"
     TEMPORARY_NOTICE = "Przed rozpoczęciem pracy zmień hasło tymczasowe."

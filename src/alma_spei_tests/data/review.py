@@ -25,14 +25,20 @@ class Financial:
     evidence: str = "Waluta potwierdzona w syntetycznym wyciągu testowym."
     disposition: Disposition = Disposition.NEW
     overlap_checked: bool = True
+    #: For a same-file duplicate: the kept row's (worksheet, row, decision version).
+    duplicate_of: tuple[int, int, int] | None = None
 
     def to_payload(self) -> dict[str, object]:
-        return {
+        payload: dict[str, object] = {
             "currency": self.currency,
             "evidence": self.evidence,
             "disposition": self.disposition.value,
             "overlap-checked": self.overlap_checked,
         }
+        if self.duplicate_of is not None:
+            worksheet, row, version = self.duplicate_of
+            payload["duplicate-of"] = {"worksheet": worksheet, "row": row, "version": version}
+        return payload
 
     def with_changes(self, **changes: Any) -> "Financial":
         return dataclasses.replace(self, **changes)
@@ -115,6 +121,20 @@ def already_recorded(
         financial=base.with_changes(disposition=Disposition.EXISTING),
         donation_id=payment["id"],
         donation_version=payment["version"],
+    )
+
+
+def same_file_duplicate(
+    donor: dict[str, Any], kept_row: int, kept_version: int, worksheet: int = 1
+) -> RowDecision:
+    """The row repeats ``kept_row`` of the same upload for ``donor``: not a second payment."""
+    return existing_donor(
+        donor,
+        Financial(
+            evidence="Ten sam przelew występuje w pliku dwa razy (syntetyczny wyciąg testowy).",
+            disposition=Disposition.SAME_FILE,
+            duplicate_of=(worksheet, kept_row, kept_version),
+        ),
     )
 
 

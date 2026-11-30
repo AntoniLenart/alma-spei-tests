@@ -32,6 +32,7 @@ from alma_spei_tests.data.review import (
     existing_donor,
     proposal_payload,
     proposed_donor,
+    same_file_duplicate,
 )
 
 __all__ = [
@@ -51,6 +52,7 @@ __all__ = [
     "blank_only_csv",
     "demo_donor_ids",
     "existing_donor",
+    "same_file_duplicate",
     "new_account",
     "new_bank_statement",
     "new_donor_profile",

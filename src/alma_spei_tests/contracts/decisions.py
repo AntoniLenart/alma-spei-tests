@@ -44,9 +44,13 @@ FINANCIAL = ClosedMap(
         "evidence": Predicate(
             "a string of at most 500 chars", lambda v: isinstance(v, str) and len(v) <= 500
         ),
-        "disposition": Enum("unresolved", "new", "existing"),
+        "disposition": Enum("unresolved", "new", "existing", "same-file"),
         "overlap-checked": BOOLEAN,
-    }
+    },
+    #: A same-file duplicate names the kept row of the upload (task 83).
+    optional={
+        "duplicate-of": ClosedMap({"worksheet": POSITIVE, "row": POSITIVE, "version": POSITIVE})
+    },
 )
 DECISION_FIELDS = {
     "kind": Enum("unresolved", "existing-donor", "new-proposal"),

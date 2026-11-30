@@ -25,7 +25,7 @@ from alma_spei_tests.constants import (
 )
 from alma_spei_tests.data import ProvisionedAccount, new_account
 from alma_spei_tests.db import DbQueries
-from alma_spei_tests.pages import AuthMessages, LoginPage
+from alma_spei_tests.pages import AccountMessages, AuthMessages, LoginPage
 from alma_spei_tests.steps import auth_steps, ui_steps
 from alma_spei_tests.testbase import BaseE2ETest
 
@@ -102,14 +102,17 @@ class TestAccountsPanel(BaseE2ETest):
         # 1. Open the account panel as the administrator
         # 2. Create an account
         # 3. Close the temporary password box
-        # 4. Verification: the account is listed; its temporary password was shown once and
-        #    signs it in with a required password change
+        # 4. Verification: the account is listed; its temporary password was shown once, in
+        #    a box naming the account, and signs it in with a required password change
         account = new_account()
         accounts = ui_steps.open_accounts(signed_in_page)
         temporary = ui_steps.create_account_via_panel(
             accounts, account.username, account.display_name
         )
         panel_accounts.append(account.username)
+        expect(accounts.temporary_password_heading).to_have_text(
+            AccountMessages.temporary_password_heading(account.username)
+        )
         accounts.close_password_button.click()
         expect(accounts.temporary_password_box).to_be_hidden()
         expect(accounts.account_form(account.username)).to_be_visible()
@@ -127,9 +130,13 @@ class TestAccountsPanel(BaseE2ETest):
     ):
         # 1. Sign a staff account in (its own session)
         # 2. Reset its password in the panel and confirm
-        # 3. Verification: a new temporary password is shown, and the staff session ended
+        # 3. Verification: a new temporary password is shown for that account, and the staff
+        #    session ended
         accounts = ui_steps.open_accounts(signed_in_page)
         temporary = ui_steps.reset_password_via_panel(accounts, staff.username)
+        expect(accounts.temporary_password_heading).to_have_text(
+            AccountMessages.temporary_password_heading(staff.username)
+        )
         with soft_assertions():
             assert_that(temporary).described_as(
                 "the reset should issue a new temporary password"
@@ -143,9 +150,10 @@ class TestAccountsPanel(BaseE2ETest):
     ):
         # 1. Sign a staff account in (its own session)
         # 2. Untick "Konto aktywne" in the panel, save and confirm
-        # 3. Verification: the staff session ended immediately
+        # 3. Verification: the panel confirms the save, and the staff session ended immediately
         accounts = ui_steps.open_accounts(signed_in_page)
         ui_steps.deactivate_via_panel(accounts, staff.username)
+        expect(accounts.saved_notice(staff.username)).to_be_visible()
         assert_that(staff_api.current_user()).described_as(
             "deactivation should end the account's sessions at once"
         ).is_none()

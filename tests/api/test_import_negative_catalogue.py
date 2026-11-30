@@ -45,6 +45,8 @@ AMOUNT = RowErrorCode.INVALID_AMOUNT
 AMBIGUOUS = RowErrorCode.AMBIGUOUS_AMOUNT
 VALID: tuple[str, ...] = ()
 
+#: The columns of a bank statement row: date, sender, description, amount.
+BANK_COLUMNS = 4
 #: The longest cell the parser accepts (characters).
 CELL_LIMIT = 4096
 #: The most rows a file may have.
@@ -85,6 +87,8 @@ class Refused:
 
     status: HTTPStatus
     payload: dict[str, str]
+    #: For a bank CSV row with too many columns: ``{row, expected, actual}`` counts.
+    columns: dict[str, int] | None = None
 
 
 Outcome = Staged | StagedCount | Refused
@@ -119,8 +123,16 @@ def staged(*rows: tuple[int, tuple[str, ...]], **kwargs: Any) -> Staged:
     return Staged(tuple(rows), **kwargs)
 
 
-def refused(status: HTTPStatus, payload: dict[str, str]) -> Refused:
-    return Refused(status, payload)
+def refused(
+    status: HTTPStatus, payload: dict[str, str], columns: dict[str, int] | None = None
+) -> Refused:
+    return Refused(status, payload, columns)
+
+
+def too_many_columns(actual: int, row: int = 1) -> Refused:
+    """A bank CSV row wider than the four expected columns (task 85)."""
+    counts = {"row": row, "expected": BANK_COLUMNS, "actual": actual}
+    return refused(HTTPStatus.BAD_REQUEST, ImportErrorPayload.CSV_COLUMN_COUNT, counts)
 
 
 BAD_FILE = refused(HTTPStatus.BAD_REQUEST, ImportErrorPayload.PARSE_FAILED)
@@ -228,7 +240,7 @@ CATALOGUE = [
     Case(
         "five-columns",
         lines(raw("2026-01-15;Jan Testowy {tag};Darowizna;10,00;nadmiar")),
-        BAD_STRUCTURE,
+        too_many_columns(5),
     ),  # noqa: E501
     Case(
         "ragged-rows",
@@ -282,7 +294,9 @@ CATALOGUE = [
         lines(raw("2026-01-15\tJan Testowy {tag}\tDarowizna\t10,00")),
         staged((1, (DATE, SENDER, AMOUNT))),
     ),
-    Case("separator-inside-unquoted-field", with_sender("Kowalski; Jan {tag}"), BAD_STRUCTURE),
+    Case(
+        "separator-inside-unquoted-field", with_sender("Kowalski; Jan {tag}"), too_many_columns(5)
+    ),
     # --- quotes ------------------------------------------------------------------------
     Case("quoted-separator", with_sender('"Kowalski; Jan {tag}"'), kept("Kowalski; Jan {tag}")),
     Case(
@@ -499,6 +513,10 @@ class TestNegativeImportCatalogue(BaseApiTest):
 def assert_outcome(api: AlmaSpeiApi, response: Any, expected: Outcome, tag: str, content: bytes):
     if isinstance(expected, Refused):
         assert_error_includes(response, expected.status, expected.payload)
+        if expected.columns is not None:
+            assert_that(response.json().get("columns")).described_as(
+                "the error should say which row has how many columns"
+            ).is_equal_to(expected.columns)
         return
     assert_that(response.status_code).described_as(
         f"the file should be staged (body: {response.text[:300]})"

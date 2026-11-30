@@ -167,13 +167,15 @@ class TestNoGuessing(BaseApiTest):
     ):
         # 1. Create a donor and archive it
         # 2. Stage a row with exactly its identity and reconcile it
-        # 3. Verification: left for a person; only active profiles are suggested (task 61), so
-        #    the archived donor is not offered
+        # 3. Verification: left for a person as an archived match, with the archived donor
+        #    shown for inspection (it is never assigned automatically)
         archived = donor_factory(new_donor_profile(tag=tag))
         db_steps.archive_donor(db, archived["id"])
         batch_id = imports_steps.stage_senders(api, tag, [sender_of(archived)])
         body = review_steps.reconcile(api, batch_id, INDIVIDUALS).json()
-        assert_left_for_a_person(api, batch_id, body, ExceptionReason.IDENTITY_AMBIGUITY, [])
+        assert_left_for_a_person(
+            api, batch_id, body, ExceptionReason.ARCHIVED_IDENTITY_MATCH, [archived]
+        )
 
     def test_a_sender_without_an_address_is_left_for_a_person(
         self, api: AlmaSpeiApi, donor: dict[str, Any], tag: str

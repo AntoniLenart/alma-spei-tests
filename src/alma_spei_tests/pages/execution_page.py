@@ -54,7 +54,8 @@ class ExecutionMessages:
     # batch context <dt> labels and state labels
     FILE = "Plik"
     STATE = "Stan"
-    UPLOADED_BY = "Przesłał(a)"
+    #: Neutral wording instead of gendered forms (task 85).
+    UPLOADED_BY = "Osoba przesyłająca"
     STATE_COMMITTED = "Zapisany"
     STATE_REVIEW = "Oczekuje na weryfikację"
     STATE_UNDONE = "Cofnięty"
@@ -73,7 +74,7 @@ class ExecutionMessages:
 
     @staticmethod
     def committed_by(actor: str) -> str:
-        return f"Zatwierdził(a): {actor}"
+        return f"Osoba zatwierdzająca: {actor}"
 
     @staticmethod
     def undo_counts(payments: int, donors: int) -> str:

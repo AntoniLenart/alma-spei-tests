@@ -16,7 +16,7 @@ from playwright.sync_api import Page, expect
 
 from alma_spei_tests.constants import REVIEW_CURRENCY, CsvSeparator
 from alma_spei_tests.data import BankRow, BankStatement, blank_only_csv, new_bank_statement
-from alma_spei_tests.pages import ImportMessages, ReviewMessages, ReviewPage
+from alma_spei_tests.pages import ImportMessages, LoginPage, ReviewMessages, ReviewPage
 from alma_spei_tests.steps import ui_steps
 from alma_spei_tests.testbase import BaseE2ETest
 
@@ -30,6 +30,9 @@ EXCEPTIONS_PAGE = 25
 #: The address of a batch's summary, whatever its id.
 SUMMARY_URL = re.compile(r"#review/[0-9a-f-]{36}/0$")
 
+#: A fifth cell, one more than a statement row has.
+EXTRA_CELL = "nadmiar"
+NEWLINE = "\n"
 SENDER_FORMAT = ReviewMessages.REASONS["sender-format"]
 INVALID_ROW_REASON = ReviewMessages.REASONS["invalid-row"]
 
@@ -55,8 +58,8 @@ class TestUploadScreen(BaseE2ETest):
         # 1. Open the upload screen
         # 2. Verify the five import steps, with "Plik" as the current one
         # 3. Upload a valid statement in PLN
-        # 4. Verification: the import summary opens with "Dopasowanie" as the current step,
-        #    since its senders still need a decision
+        # 4. Verification: the import summary opens with "Podsumowanie" as the current step,
+        #    as its heading says (task 85)
         filename = f"{tag}.csv"
         imports = ui_steps.open_imports(signed_in_page)
         expect(imports.step_labels).to_have_text(list(ImportMessages.STEPS))
@@ -66,7 +69,7 @@ class TestUploadScreen(BaseE2ETest):
         )
         ui_steps.submit_upload(imports)
         review = ui_steps.wait_for_summary(ReviewPage(signed_in_page), filename)
-        expect(review.current_step).to_contain_text(ImportMessages.STEPS[2])
+        expect(review.current_step).to_contain_text(ImportMessages.STEPS[3])
 
     def test_csv_needs_a_separator_before_it_can_be_sent(
         self, signed_in_page: Page, bank_statement: BankStatement, tag: str
@@ -133,7 +136,11 @@ class TestUploadSummary(BaseE2ETest):
                 "each line should be listed as an exception with its date, amount and reason"
             ).is_equal_to(
                 [
-                    [row.sender, f"{row.date_text} · {row.amount} {REVIEW_CURRENCY}", SENDER_FORMAT]
+                    [
+                        row.sender,
+                        f"{row.date_shown} · {row.amount} {REVIEW_CURRENCY}",
+                        SENDER_FORMAT,
+                    ]
                     for row in bank_statement.rows
                 ]
             )
@@ -189,6 +196,58 @@ class TestUploadSummary(BaseE2ETest):
 
 @allure.feature("Bank upload UI")
 class TestUploadFailures(BaseE2ETest):
+    def test_a_corrected_file_is_sent_as_a_new_import_after_a_failed_analysis(
+        self, signed_in_page: Page, bank_statement: BankStatement, tag: str
+    ):
+        # 1. Upload a CSV without rows and wait for the failed analysis
+        # 2. Choose a corrected statement and send it as a new import
+        # 3. Verification: the failure explains that a corrected file is sent as a new
+        #    import; the corrected statement opens its own summary
+        imports = ui_steps.open_imports(signed_in_page)
+        ui_steps.choose_import_file(
+            imports, f"{tag}.csv", blank_only_csv(tag), CsvSeparator.SEMICOLON
+        )
+        ui_steps.submit_upload(imports)
+        ui_steps.wait_for_import_state(imports, ImportMessages.STATE_FAILED)
+        expect(imports.recovery_hint).to_be_visible()
+        corrected = f"{tag}-poprawiony.csv"
+        ui_steps.choose_import_file(
+            imports, corrected, bank_statement.to_csv(), CsvSeparator.SEMICOLON
+        )
+        imports.currency_input.fill(REVIEW_CURRENCY)
+        imports.new_import_button.click()
+        ui_steps.wait_for_summary(ReviewPage(signed_in_page), corrected)
+
+    def test_new_import_in_the_menu_starts_over_after_a_failed_analysis(
+        self, signed_in_page: Page, tag: str
+    ):
+        # 1. Upload a CSV without rows and wait for the failed analysis
+        # 2. Choose "Nowy import" in the sidebar again
+        # 3. Verification: an empty upload form, without the failed attempt
+        imports = ui_steps.open_imports(signed_in_page)
+        ui_steps.choose_import_file(
+            imports, f"{tag}.csv", blank_only_csv(tag), CsvSeparator.SEMICOLON
+        )
+        ui_steps.submit_upload(imports)
+        ui_steps.wait_for_import_state(imports, ImportMessages.STATE_FAILED)
+        LoginPage(signed_in_page).nav_button(ImportMessages.NAV).click()
+        expect(imports.summary_value(ImportMessages.STATUS)).to_have_count(0)
+        expect(imports.upload_button).to_be_disabled()
+
+    def test_a_csv_row_with_too_many_columns_is_named_with_its_count(
+        self, signed_in_page: Page, bank_statement: BankStatement, tag: str
+    ):
+        # 1. Upload a CSV whose only line has a fifth column
+        # 2. Verification: the alert names the row and its column count
+        cells = [*bank_statement.rows[0].cells(), EXTRA_CELL]
+        wide = (CsvSeparator.SEMICOLON.join(cells) + NEWLINE).encode()
+        imports = ui_steps.open_imports(signed_in_page)
+        ui_steps.choose_import_file(imports, f"{tag}.csv", wide, CsvSeparator.SEMICOLON)
+        ui_steps.submit_upload(imports)
+        expect(imports.alert_message).to_have_text(
+            ImportMessages.COLUMN_COUNT.format(row=1, actual=5, expected=4)
+        )
+
     def test_duplicate_file_is_explained(
         self,
         signed_in_page: Page,

@@ -61,7 +61,7 @@ the row is valid.
 | Case | File | Expected |
 | --- | --- | --- |
 | `three-columns` | A line without the amount | Staged, `1: invalid-amount` |
-| `five-columns` | A line with an extra column | Refused, 400 invalid-structure |
+| `five-columns` | A line with an extra column | Refused, 400 invalid-structure with "Wiersz CSV ma nieprawidłową liczbę kolumn." and `columns` `{row: 1, expected: 4, actual: 5}` |
 | `ragged-rows` | One full line, one without the amount | Staged, `1: ok, 2: invalid-amount` |
 | `header-row` | A header line `Data;Nadawca;Opis;Kwota` | Staged, `1: invalid-date, invalid-amount` (the header is visible, not hidden), `2: ok, 3: ok` |
 | `blank-and-whitespace-lines` | An empty and a spaces-only line between rows | Staged, `1: ok, 4: ok`, 2 skipped (physical line numbers kept) |
@@ -78,7 +78,7 @@ the row is valid.
 | `commas-read-with-semicolon` | Comma-separated content, `;` chosen | Staged, `1: invalid-date, missing-sender, invalid-amount` (one-cell line, nothing guessed) |
 | `mixed-separators` | One `;` line and one `,` line | Staged, `1: ok, 2: invalid-date, missing-sender, invalid-amount` |
 | `tab-separated` | Tab-separated content | Staged, `1: invalid-date, missing-sender, invalid-amount` |
-| `separator-inside-unquoted-field` | `Kowalski; Jan` unquoted | Refused, 400 invalid-structure (five columns) |
+| `separator-inside-unquoted-field` | `Kowalski; Jan` unquoted | Refused like `five-columns` (row 1 has five columns) |
 
 ### Quotes
 

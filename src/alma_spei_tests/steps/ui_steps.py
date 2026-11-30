@@ -6,7 +6,6 @@ from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.constants import REVIEW_CURRENCY, ApiPath, ContentType, DonorStatusFilter
 from alma_spei_tests.data import DonorProfile, Financial
 from alma_spei_tests.pages import (
-    AccountMessages,
     AccountsPage,
     AppPage,
     DonorCardPage,
@@ -446,7 +445,7 @@ def create_account_via_panel(accounts: AccountsPage, username: str, display_name
 @step("Reset the password of {username} through the panel")
 def reset_password_via_panel(accounts: AccountsPage, username: str) -> str:
     confirm_next_dialog(accounts.page)
-    accounts.account_button(username, AccountMessages.RESET_PASSWORD).click()
+    accounts.reset_button(username).click()
     expect(accounts.temporary_password).not_to_be_empty()
     return accounts.temporary_password.inner_text()
 
@@ -456,5 +455,5 @@ def deactivate_via_panel(accounts: AccountsPage, username: str) -> AccountsPage:
     accounts.active_checkbox(username).uncheck()
     confirm_next_dialog(accounts.page)
     with accounts.page.expect_response(lambda r: r.request.method == "PATCH"):
-        accounts.account_button(username, AccountMessages.SAVE).click()
+        accounts.save_button(username).click()
     return accounts
