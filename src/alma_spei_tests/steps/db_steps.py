@@ -104,6 +104,13 @@ def probe_donor_audit(db: DbQueries, actor_id: str, action: str, field_name: str
     return db.donor_audit_violation(actor_id, action=action, field_name=field_name)
 
 
+@step("Probe a donor merge record (same donor: {same_donor}, twice: {merged_twice}) (rolled back)")
+def probe_donor_merge(
+    db: DbQueries, actor_id: str, *, same_donor: bool = False, merged_twice: bool = False
+) -> str | None:
+    return db.donor_merge_violation(actor_id, same_donor=same_donor, merged_twice=merged_twice)
+
+
 @step("Read the app role's {kind} privilege on columns {columns} of {table}")
 def read_column_privileges(
     db: DbQueries, table: str, columns: Sequence[str], kind: str
