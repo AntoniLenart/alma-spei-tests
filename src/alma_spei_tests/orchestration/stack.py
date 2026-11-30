@@ -279,6 +279,15 @@ class Stack:
         )
         return SeedResult(result.returncode, result.stdout, result.stderr)
 
+    def source_fixtures(self, directory: Path) -> CommandResult:
+        """Run ``bb source-fixtures`` to write the synthetic master and tax files to ``directory``.
+
+        The generator needs no database; a non-zero exit is returned rather than raised.
+        """
+        return self._command(
+            [self.settings.bb_cmd, "source-fixtures", str(directory)], self._utf8_env()
+        )
+
     def bootstrap_admin(self, username: str, display_name: str) -> CommandResult:
         """Run the app's first-administrator bootstrap again, for another account.
 

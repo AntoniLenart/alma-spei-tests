@@ -1,10 +1,10 @@
 """API security tests for response headers and error bodies.
 
 Every response - the UI page and its script, API answers, refusals and "not
-found" pages - must carry the protective headers, and an error must explain
-itself in Polish without exposing internals (stack traces, class names, file
-paths, server versions). A Content-Security-Policy and a framing ban are missing
-today; those checks are strict expected failures until the filed bug is fixed.
+found" pages - must carry the protective headers, including the
+Content-Security-Policy and the framing ban, and an error must explain itself in
+Polish without exposing internals (stack traces, class names, file paths, server
+versions).
 """
 
 from http import HTTPStatus
@@ -16,7 +16,13 @@ import pytest
 from assertpy import assert_that, soft_assertions
 
 from alma_spei_tests.clients import AlmaSpeiApi
-from alma_spei_tests.constants import BODY_LIMIT_BYTES, ContentType, Header, SecurityHeaderValue
+from alma_spei_tests.constants import (
+    BODY_LIMIT_BYTES,
+    CONTENT_SECURITY_POLICY,
+    ContentType,
+    Header,
+    SecurityHeaderValue,
+)
 from alma_spei_tests.testbase import BaseApiTest
 
 #: What the different kinds of response are, and how to get one anonymously.
@@ -44,8 +50,9 @@ INTERNALS_PATTERN = (
 
 #: The server software the backend runs on, which no response should name.
 SERVER_SOFTWARE = "jetty"
-#: The filed bug for the missing Content-Security-Policy and framing protection.
-MISSING_CSP_BUG = "no Content-Security-Policy or framing ban on any response; filed as a bug"
+#: CSP source keywords.
+SELF_SOURCE = "'self'"
+NONE_SOURCE = "'none'"
 
 
 @allure.feature("Security: headers")
@@ -55,17 +62,23 @@ class TestSecurityHeaders(BaseApiTest):
         self, anonymous_api: AlmaSpeiApi, kind: str
     ):
         # 1. Get one response of this kind without a session
-        # 2. Verification: no MIME sniffing, no referrer and no caching
+        # 2. Verification: no MIME sniffing, no referrer, no caching, no framing and the
+        #    app's Content-Security-Policy
         response = fetch(anonymous_api, kind)
-        assert_that(protective_headers(response)).described_as(
-            f"the {kind} response should carry the protective headers"
-        ).is_equal_to(
-            {
-                Header.CONTENT_TYPE_OPTIONS: SecurityHeaderValue.NOSNIFF,
-                Header.REFERRER_POLICY: SecurityHeaderValue.NO_REFERRER,
-                Header.CACHE_CONTROL: SecurityHeaderValue.NO_STORE,
-            }
-        )
+        with soft_assertions():
+            assert_that(protective_headers(response)).described_as(
+                f"the {kind} response should carry the protective headers"
+            ).is_equal_to(
+                {
+                    Header.CONTENT_TYPE_OPTIONS: SecurityHeaderValue.NOSNIFF,
+                    Header.REFERRER_POLICY: SecurityHeaderValue.NO_REFERRER,
+                    Header.CACHE_CONTROL: SecurityHeaderValue.NO_STORE,
+                    Header.FRAME_OPTIONS: SecurityHeaderValue.FRAME_DENY,
+                }
+            )
+            assert_that(csp_directives(response)).described_as(
+                f"the {kind} response should carry the app's Content-Security-Policy"
+            ).is_equal_to(CONTENT_SECURITY_POLICY)
 
     @pytest.mark.parametrize("kind", list(RESPONSES))
     def test_no_response_names_the_server_software(self, anonymous_api: AlmaSpeiApi, kind: str):
@@ -85,19 +98,25 @@ class TestSecurityHeaders(BaseApiTest):
                 "no X-Powered-By header should be sent"
             ).is_none()
 
-    @pytest.mark.xfail(strict=True, reason=MISSING_CSP_BUG)
     def test_the_ui_page_restricts_scripts_and_cannot_be_framed(self, anonymous_api: AlmaSpeiApi):
         # 1. Get the UI page
-        # 2. Verification: a Content-Security-Policy, and framing forbidden (frame-ancestors
-        #    or X-Frame-Options)
-        response = fetch(anonymous_api, "ui-page")
-        policy = response.headers.get("content-security-policy", "")
-        framing = response.headers.get("x-frame-options", "").upper()
+        # 2. Verification: scripts only from the app's origin (no inline code, no eval),
+        #    no plugins, no foreign base URL, and no framing by any site
+        directives = csp_directives(fetch(anonymous_api, "ui-page"))
+        script_sources = directives.get("script-src", "").split()
         with soft_assertions():
-            assert_that(policy).described_as("the page should have a CSP").is_not_empty()
-            assert_that(
-                "frame-ancestors" in policy or framing in {"DENY", "SAMEORIGIN"}
-            ).described_as("the page should not be framable by another site").is_true()
+            assert_that(script_sources).described_as(
+                "scripts should only load from the app's own origin, with no inline code or eval"
+            ).is_equal_to([SELF_SOURCE])
+            assert_that(directives.get("object-src")).described_as(
+                "plugins should be forbidden"
+            ).is_equal_to(NONE_SOURCE)
+            assert_that(directives.get("base-uri")).described_as(
+                "the page should not accept a foreign base URL"
+            ).is_equal_to(NONE_SOURCE)
+            assert_that(directives.get("frame-ancestors")).described_as(
+                "no site should be allowed to frame the page"
+            ).is_equal_to(NONE_SOURCE)
 
 
 @allure.feature("Security: headers")
@@ -132,5 +151,17 @@ def fetch(client: AlmaSpeiApi, kind: str) -> httpx.Response:
 def protective_headers(response: httpx.Response) -> dict[str, str | None]:
     return {
         name: response.headers.get(name)
-        for name in (Header.CONTENT_TYPE_OPTIONS, Header.REFERRER_POLICY, Header.CACHE_CONTROL)
+        for name in (
+            Header.CONTENT_TYPE_OPTIONS,
+            Header.REFERRER_POLICY,
+            Header.CACHE_CONTROL,
+            Header.FRAME_OPTIONS,
+        )
     }
+
+
+def csp_directives(response: httpx.Response) -> dict[str, str]:
+    """The Content-Security-Policy as ``{directive: sources}``."""
+    policy = response.headers.get(Header.CONTENT_SECURITY_POLICY, "")
+    pairs = (part.strip().split(maxsplit=1) for part in policy.split(";") if part.strip())
+    return {pair[0]: pair[1] if len(pair) > 1 else "" for pair in pairs}

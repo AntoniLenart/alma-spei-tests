@@ -42,6 +42,7 @@ from alma_spei_tests.testbase import BaseApiTest
 DATE = RowErrorCode.INVALID_DATE
 SENDER = RowErrorCode.MISSING_SENDER
 AMOUNT = RowErrorCode.INVALID_AMOUNT
+AMBIGUOUS = RowErrorCode.AMBIGUOUS_AMOUNT
 VALID: tuple[str, ...] = ()
 
 #: The longest cell the parser accepts (characters).
@@ -173,11 +174,18 @@ def serial_row(serial: int, *, date_style: bool = True) -> Callable[[str], str]:
     )
 
 
-#: A file whose last line ends with a lone CR gets a phantom invalid row (filed bug).
-TRAILING_CR_BUG = (
-    "a trailing CR is read back as U+FFFF and staged as an extra invalid row"
-    " (clojure.data.csv unreads the end of file); filed as a bug"
-)
+def number_amount_row(tag: str, amount: str) -> str:
+    """A text row whose amount is an XLSX number cell."""
+    return xlsx_row(
+        1,
+        [
+            inline_cell("A1", SOME_DAY.isoformat()),
+            inline_cell("B1", f"Jan Testowy {tag}"),
+            inline_cell("C1", f"Darowizna {tag}"),
+            number_cell("D1", amount),
+        ],
+    )
+
 
 CATALOGUE = [
     # --- encoding ----------------------------------------------------------------
@@ -247,13 +255,11 @@ CATALOGUE = [
         "cr-line-endings",
         lines(ok(1), ok(2), newline="\r"),
         staged((1, VALID), (2, VALID)),
-        known_bug=TRAILING_CR_BUG,
     ),
     Case(
         "mixed-line-endings",
         lambda t: f"{valid_line(t, 1)}\r\n{valid_line(t, 2)}\n{valid_line(t, 3)}\r".encode(),
         staged((1, VALID), (2, VALID), (3, VALID)),
-        known_bug=TRAILING_CR_BUG,
     ),
     Case(
         "crlf-without-final-newline",
@@ -315,13 +321,21 @@ CATALOGUE = [
     Case("empty-amount", with_amount(""), staged((1, (AMOUNT,)))),
     Case("negative-amount", with_amount("-50,00"), staged((1, VALID))),
     Case("plus-sign", with_amount("+10,00"), staged((1, VALID))),
-    # A dot is a decimal separator for the parser, so "1.000" is one zloty. Whether
-    # a Polish thousands dot should be refused instead is open (reported to dev).
+    # In a CSV, one to three integer digits (no leading zero), a dot and exactly three
+    # digits could be a Polish thousands group, so the amount is refused as ambiguous.
+    Case("dot-thousands-without-decimals", with_amount("1.000"), staged((1, (AMBIGUOUS,)))),
+    Case("ambiguous-two-digit-group", with_amount("25.500"), staged((1, (AMBIGUOUS,)))),
+    Case("ambiguous-negative", with_amount("-999.999"), staged((1, (AMBIGUOUS,)))),
+    Case("ambiguous-with-plus-sign", with_amount("+123.456"), staged((1, (AMBIGUOUS,)))),
+    Case("three-decimals-after-zero", with_amount("0.125"), staged((1, VALID), amounts=("0.125",))),  # noqa: E501
     Case(
-        "dot-thousands-without-decimals",
-        with_amount("1.000"),
-        staged((1, VALID), amounts=("1.000",)),
+        "four-integer-digits-three-decimals",
+        with_amount("1234.567"),
+        staged((1, VALID), amounts=("1234.567",)),
     ),
+    Case("comma-three-decimals", with_amount("1,000"), staged((1, VALID), amounts=("1.000",))),
+    Case("integer-thousand", with_amount("1000"), staged((1, VALID), amounts=("1000",))),
+    Case("dot-four-decimals", with_amount("1.0000"), staged((1, VALID), amounts=("1.0000",))),
     # --- fields -------------------------------------------------------------------------
     Case("empty-sender", with_sender(""), staged((1, (SENDER,)))),
     Case(
@@ -357,6 +371,14 @@ CATALOGUE = [
     Case("just-under-the-size-limit", near_the_size_limit, StagedCount()),  # noqa: E501
     Case("over-the-row-limit", over_the_row_limit, TOO_LARGE),
     # --- XLSX ----------------------------------------------------------------------------
+    # The ambiguity rule is for CSV text only: an XLSX number keeps its exact value.
+    Case(
+        "xlsx-number-with-three-decimals",
+        xlsx(lambda t: number_amount_row(t, "1.000")),
+        staged((1, VALID), amounts=("1.000",)),
+        extension="xlsx",
+        separator=None,
+    ),
     Case(
         "xlsx-truncated-archive",
         lambda t: xlsx_workbook([text_row(1, t)])[:400],

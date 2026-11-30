@@ -68,8 +68,8 @@ the row is valid.
 | `no-trailing-newline` | The last line without a newline | Staged, `1: ok, 2: ok` |
 | `crlf-line-endings` | CRLF | Staged, `1: ok, 2: ok` |
 | `crlf-without-final-newline` | CRLF, last line without one | Staged, `1: ok, 2: ok` |
-| `cr-line-endings` | CR only (old Mac) | Staged, `1: ok, 2: ok`. **Known bug:** the final CR adds a phantom invalid row (`strict xfail`). |
-| `mixed-line-endings` | CRLF, LF and a final CR | Staged, three valid rows. **Same known bug.** |
+| `cr-line-endings` | CR only (old Mac) | Staged, `1: ok, 2: ok`. The final CR adds no extra row (it did before the fix of the trailing-CR bug). |
+| `mixed-line-endings` | CRLF, LF and a final CR | Staged, three valid rows |
 
 ### Separators
 
@@ -108,7 +108,14 @@ the row is valid.
 | --- | --- | --- |
 | `space-thousands` | `1 000,00` | Staged, `1: invalid-amount` |
 | `dot-thousands-and-comma-decimals` | `1.000,00` | Staged, `1: invalid-amount` |
-| `dot-thousands-without-decimals` | `1.000` | Staged, `1: ok`, amount `1.000` (one zloty, by the confirmed dot-or-comma decimal rule). **Open question, reported:** a Polish reader may mean one thousand. |
+| `dot-thousands-without-decimals` | `1.000` | Staged, `1: ambiguous-amount`: in a CSV the dot could be a thousands separator |
+| `ambiguous-two-digit-group`, `ambiguous-negative`, `ambiguous-with-plus-sign` | `25.500`, `-999.999`, `+123.456` | Staged, `1: ambiguous-amount` |
+| `three-decimals-after-zero` | `0.125` | Staged, `1: ok`, amount `0.125` (a leading zero cannot be a thousands group) |
+| `four-integer-digits-three-decimals` | `1234.567` | Staged, `1: ok`, amount `1234.567` |
+| `comma-three-decimals` | `1,000` | Staged, `1: ok`, amount `1.000` (one zloty) |
+| `integer-thousand` | `1000` | Staged, `1: ok`, amount `1000` |
+| `dot-four-decimals` | `1.0000` | Staged, `1: ok`, amount `1.0000` |
+| `xlsx-number-with-three-decimals` | XLSX number cell `1.000` | Staged, `1: ok`, amount `1.000`: the rule is for CSV text only |
 | `currency-symbol` | `100 zł` | Staged, `1: invalid-amount` |
 | `currency-code` | `PLN 100` | Staged, `1: invalid-amount` |
 | `scientific-notation` | `1e3` | Staged, `1: invalid-amount` |
@@ -185,8 +192,5 @@ There are no exports yet, so escaping formulas on export is checked when exports
 
 - **Future and very old dates are accepted.** Should a transfer dated 2099, or
   1900, stay valid?
-- **`1.000` is read as one zloty.** The rule "a dot or a comma is the decimal
-  separator" is confirmed, but a Polish reader may mean one thousand. Should a
-  dot followed by exactly three digits be refused as ambiguous?
 - **Control characters and right-to-left marks in names are kept.** Should they
   be refused or stripped?

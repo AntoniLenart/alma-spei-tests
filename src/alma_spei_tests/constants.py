@@ -25,6 +25,8 @@ class Header(StrEnum):
     CACHE_CONTROL = "cache-control"
     CONTENT_TYPE_OPTIONS = "x-content-type-options"
     REFERRER_POLICY = "referrer-policy"
+    CONTENT_SECURITY_POLICY = "content-security-policy"
+    FRAME_OPTIONS = "x-frame-options"
 
 
 class SecurityHeaderValue(StrEnum):
@@ -33,6 +35,20 @@ class SecurityHeaderValue(StrEnum):
     NO_STORE = "no-store"
     NOSNIFF = "nosniff"
     NO_REFERRER = "no-referrer"
+    FRAME_DENY = "DENY"
+
+
+#: Content-Security-Policy directives of the app outside the dev UI watcher
+#: (http/middleware.clj ``content-security-policy``).
+CONTENT_SECURITY_POLICY: dict[str, str] = {
+    "default-src": "'self'",
+    "script-src": "'self'",
+    "connect-src": "'self'",
+    "object-src": "'none'",
+    "frame-ancestors": "'none'",
+    "base-uri": "'none'",
+    "form-action": "'self'",
+}
 
 
 class Cookie(StrEnum):
@@ -500,6 +516,8 @@ class RowErrorCode(StrEnum):
     INVALID_DATE = "invalid-date"
     MISSING_SENDER = "missing-sender"
     INVALID_AMOUNT = "invalid-amount"
+    #: A CSV amount like ``1.000`` whose dot could be a thousands separator.
+    AMBIGUOUS_AMOUNT = "ambiguous-amount"
 
 
 #: Polish message per staged-row validation code (contracts/imports.cljc ``row-messages``).
@@ -507,11 +525,15 @@ ROW_ERROR_MESSAGES: dict[str, str] = {
     RowErrorCode.INVALID_DATE: "Nieprawidłowa data transakcji.",
     RowErrorCode.MISSING_SENDER: "Brakuje danych nadawcy.",
     RowErrorCode.INVALID_AMOUNT: "Nieprawidłowa kwota transakcji.",
+    RowErrorCode.AMBIGUOUS_AMOUNT: (
+        "Niejednoznaczna kwota. Użyj przecinka dziesiętnego lub zapisz liczbę całkowitą"
+        " bez separatora tysięcy."
+    ),
 }
 
-#: Parser/mapping versions recorded on staged bank batches.
-BANK_PARSE_VERSION = "bank-parser-v1"
-BANK_MAPPING_VERSION = "bank-four-columns-v1"
+#: Parser/mapping versions recorded on staged bank batches (v2: ambiguous CSV amounts).
+BANK_PARSE_VERSION = "bank-parser-v2"
+BANK_MAPPING_VERSION = "bank-four-columns-v2"
 
 #: Upload limits (imports/limits.clj): file 5 MiB, whole request 6 MiB.
 IMPORT_FILE_LIMIT_BYTES = 5 * 1024 * 1024
