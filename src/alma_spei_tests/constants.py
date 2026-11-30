@@ -25,6 +25,8 @@ class Header(StrEnum):
     CACHE_CONTROL = "cache-control"
     CONTENT_TYPE_OPTIONS = "x-content-type-options"
     REFERRER_POLICY = "referrer-policy"
+    CONTENT_SECURITY_POLICY = "content-security-policy"
+    FRAME_OPTIONS = "x-frame-options"
 
 
 class SecurityHeaderValue(StrEnum):
@@ -33,6 +35,20 @@ class SecurityHeaderValue(StrEnum):
     NO_STORE = "no-store"
     NOSNIFF = "nosniff"
     NO_REFERRER = "no-referrer"
+    FRAME_DENY = "DENY"
+
+
+#: Content-Security-Policy directives of the app outside the dev UI watcher
+#: (http/middleware.clj ``content-security-policy``).
+CONTENT_SECURITY_POLICY: dict[str, str] = {
+    "default-src": "'self'",
+    "script-src": "'self'",
+    "connect-src": "'self'",
+    "object-src": "'none'",
+    "frame-ancestors": "'none'",
+    "base-uri": "'none'",
+    "form-action": "'self'",
+}
 
 
 class Cookie(StrEnum):
