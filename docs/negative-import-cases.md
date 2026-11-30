@@ -68,8 +68,8 @@ the row is valid.
 | `no-trailing-newline` | The last line without a newline | Staged, `1: ok, 2: ok` |
 | `crlf-line-endings` | CRLF | Staged, `1: ok, 2: ok` |
 | `crlf-without-final-newline` | CRLF, last line without one | Staged, `1: ok, 2: ok` |
-| `cr-line-endings` | CR only (old Mac) | Staged, `1: ok, 2: ok`. **Known bug:** the final CR adds a phantom invalid row (`strict xfail`). |
-| `mixed-line-endings` | CRLF, LF and a final CR | Staged, three valid rows. **Same known bug.** |
+| `cr-line-endings` | CR only (old Mac) | Staged, `1: ok, 2: ok`. The final CR adds no extra row (it did before the fix of the trailing-CR bug). |
+| `mixed-line-endings` | CRLF, LF and a final CR | Staged, three valid rows |
 
 ### Separators
 
