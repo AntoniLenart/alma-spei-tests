@@ -3,7 +3,12 @@
 from alma_spei_tests.pages.accounts_page import AccountMessages, AccountsPage
 from alma_spei_tests.pages.app_page import AppPage, ShellMessages
 from alma_spei_tests.pages.base_page import BasePage
-from alma_spei_tests.pages.donors_page import DonorCardPage, DonorListPage, DonorMessages
+from alma_spei_tests.pages.donors_page import (
+    DonorCardPage,
+    DonorListPage,
+    DonorMessages,
+    GroupUiMessages,
+)
 from alma_spei_tests.pages.execution_page import ExecutionMessages, ExecutionPage
 from alma_spei_tests.pages.imports_page import ImportMessages, ImportsPage
 from alma_spei_tests.pages.login_page import AuthMessages, LoginPage
@@ -18,6 +23,7 @@ __all__ = [
     "DonorCardPage",
     "DonorListPage",
     "DonorMessages",
+    "GroupUiMessages",
     "ExecutionMessages",
     "ExecutionPage",
     "ImportMessages",
