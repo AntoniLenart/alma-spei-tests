@@ -238,19 +238,19 @@ class ImportsPage(BasePage):
     # --- validation report ---------------------------------------------------------
     @property
     def report(self) -> Locator:
-        return self.page.get_by_role("region", name=ImportMessages.REPORT)
+        """The scrollable region around the report table.
+
+        A master or tax report sits in a section with the same accessible name, so the
+        innermost region (the last in document order) is the one with the table.
+        """
+        return self.page.get_by_role("region", name=ImportMessages.REPORT).last
 
     @property
     def report_details(self) -> Locator:
-        """The collapsed "Szczegóły odczytu pliku" section around the report table."""
+        """The collapsed "Szczegóły odczytu pliku" section (a bank statement only)."""
         return self.page.locator("details").filter(
             has=self.page.locator("summary", has_text=ImportMessages.REPORT_DETAILS)
         )
-
-    def open_report(self):
-        """Expand the section with the report table (it starts collapsed)."""
-        if not self.report_details.evaluate("details => details.open"):
-            self.report_details.locator("summary").click()
 
     @property
     def report_headers(self) -> Locator:
