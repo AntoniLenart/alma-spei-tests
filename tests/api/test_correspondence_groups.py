@@ -40,8 +40,9 @@ from alma_spei_tests.constants import (
     MergeChoice,
 )
 from alma_spei_tests.data import DonorFactory, new_donor_profile, new_household
+from alma_spei_tests.db import DbQueries
 from alma_spei_tests.http import HeaderOverrides
-from alma_spei_tests.steps import correspondence_steps, donors_steps
+from alma_spei_tests.steps import correspondence_steps, db_steps, donors_steps
 from alma_spei_tests.steps.correspondence_steps import group_payload
 from alma_spei_tests.steps.execution_steps import CommittedImport
 from alma_spei_tests.testbase import BaseApiTest
@@ -613,6 +614,26 @@ class TestArchiveAndMerge(BaseApiTest):
 
 @allure.feature("Correspondence groups")
 class TestGroupHistory(BaseApiTest):
+    def test_each_group_change_moves_the_catalogue_revision(
+        self, api: AlmaSpeiApi, db: DbQueries, household: list[Donor], tag: str
+    ):
+        # 1. Read the catalogue revision, create a group, read it again
+        # 2. Update the group, read the revision; dissolve it, read the revision
+        # 3. Verification: every change moves the revision forward (open import previews
+        #    built on the old catalogue become stale)
+        first, second, third = household
+        revisions = [db_steps.read_catalog_revision(db)]
+        group = correspondence_steps.create_group(api, header_of(tag), first, [first, second])
+        revisions.append(db_steps.read_catalog_revision(db))
+        payload = group_payload(header_of(tag), first, household, version=group["version"])
+        updated = correspondence_steps.request_update(api, group["id"], payload).json()["group"]
+        revisions.append(db_steps.read_catalog_revision(db))
+        correspondence_steps.request_dissolve(api, group["id"], updated["version"])
+        revisions.append(db_steps.read_catalog_revision(db))
+        assert_that(revisions).described_as(
+            "create, update and dissolve should each move the catalogue revision"
+        ).is_equal_to(sorted(set(revisions))).is_length(4)
+
     def test_creating_a_group_is_recorded_in_each_members_history(
         self, api: AlmaSpeiApi, household: list[Donor], tag: str
     ):
