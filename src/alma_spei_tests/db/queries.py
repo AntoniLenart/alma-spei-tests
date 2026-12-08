@@ -67,6 +67,15 @@ PROBE_TAX_ROLE: dict[str, object] = {
     "tax_year": 2024,
 }
 
+#: A valid mailing export history entry, for constraint probes. The filter snapshot
+#: is JSON text, cast to jsonb on insert.
+PROBE_MAILING_EXPORT: dict[str, object] = {
+    "format": "csv",
+    "row_count": 0,
+    "filter_schema_version": 1,
+    "filter_snapshot": "{}",
+}
+
 #: A valid account row for constraint probes (the other columns have defaults).
 PROBE_USER: dict[str, object] = {"username": "qa.schema.probe", "display_name": "QA probe"}
 
@@ -196,6 +205,10 @@ class DbQueries:
                 statements.append(_donor_insert(str(role["donor_id"]), actor_id, {}))
             statements.append(_tax_role_insert(batch_id, role))
         return self.client.constraint_violated_by(statements)
+
+    def mailing_export_violation(self, actor_id: str, **changes: object) -> str | None:
+        """The constraint a mailing export entry violates; ``changes`` alter a valid row."""
+        return self.client.constraint_violated_by([_mailing_export_insert(actor_id, changes)])
 
     def foreign_key_targets(self, table: str) -> set[str]:
         """The tables that ``table``'s foreign keys reference."""
@@ -615,6 +628,16 @@ def _tax_role_insert(batch_id: str, role: Mapping[str, object]) -> Statement:
         "INSERT INTO tax_identification_evidence (batch_id, worksheet_index, row_number,"
         " subject_role, donor_id, tax_year) VALUES (%s, %s, %s, %s, %s::uuid, %s)",
         (batch_id, *(role[column] for column in columns)),
+    )
+
+
+def _mailing_export_insert(actor_id: str, changes: Mapping[str, object]) -> Statement:
+    row = {"created_by": actor_id, **PROBE_MAILING_EXPORT, **changes}
+    columns = ("created_by", "format", "row_count", "filter_schema_version", "filter_snapshot")
+    return (
+        "INSERT INTO mailing_exports (id, created_by, format, row_count, filter_schema_version,"
+        " filter_snapshot) VALUES (%s, %s, %s, %s, %s, %s::jsonb)",
+        (_new_id(), *(row[column] for column in columns)),
     )
 
 
