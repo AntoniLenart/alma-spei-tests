@@ -24,6 +24,7 @@ from alma_spei_tests.config import Settings
 from alma_spei_tests.constants import KNOWN_PASSWORD, ContentType, ErrorCode, Header
 from alma_spei_tests.data import ProvisionedAccount, new_account
 from alma_spei_tests.db import DbQueries
+from alma_spei_tests.http import HeaderOverrides
 from alma_spei_tests.routes import (
     ADMIN_ONLY,
     BLOCKED_BY_TEMPORARY_PASSWORD,
@@ -120,7 +121,11 @@ def staff_session(
 
 
 def call(client: AlmaSpeiApi, route: Route) -> httpx.Response:
-    return client.session.request(route.method, route.url(), **route.body())
+    """Call the route; a read that checks CSRF gets the token, as mutations do."""
+    headers: HeaderOverrides | None = (
+        {Header.CSRF_TOKEN: client.session.csrf_token} if route.csrf_on_read else None
+    )
+    return client.session.request(route.method, route.url(), headers=headers, **route.body())
 
 
 def assert_refused(response: httpx.Response, status: HTTPStatus, code: str):

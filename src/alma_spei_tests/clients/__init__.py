@@ -3,6 +3,7 @@
 from alma_spei_tests.clients.accounts import AccountsClient
 from alma_spei_tests.clients.auth import AuthClient
 from alma_spei_tests.clients.base import ApiError, BaseClient, expect_status
+from alma_spei_tests.clients.correspondence import CorrespondenceClient
 from alma_spei_tests.clients.donors import DonorsClient
 from alma_spei_tests.clients.facade import AlmaSpeiApi
 from alma_spei_tests.clients.health import HealthClient
@@ -14,6 +15,7 @@ __all__ = [
     "ApiError",
     "AuthClient",
     "BaseClient",
+    "CorrespondenceClient",
     "DonorsClient",
     "HealthClient",
     "ImportsClient",

@@ -75,6 +75,31 @@ class DonorProfile:
 DonorFactory = Callable[[DonorProfile], dict[str, Any]]
 
 
+#: The city and postal code of every synthetic household (the street carries the tag).
+HOUSEHOLD_CITY = "Kraków"
+HOUSEHOLD_POSTAL_CODE = "30-001"
+
+
+def household_address(tag: str) -> dict[str, str]:
+    """A synthetic address shared by one test's household: street, postal code, city.
+
+    The street embeds the tag, so no other test's donors live there.
+    """
+    return {
+        "street": f"ul. Wspólna {tag} 1",
+        "postal_code": HOUSEHOLD_POSTAL_CODE,
+        "city": HOUSEHOLD_CITY,
+    }
+
+
+def new_household(tag: str, count: int) -> list[DonorProfile]:
+    """``count`` synthetic individuals living at the same tagged address."""
+    address = household_address(tag)
+    return [
+        new_donor_profile(tag=f"{tag}-{n}").with_changes(**address) for n in range(1, count + 1)
+    ]
+
+
 def new_donor_profile(
     entity_type: EntityType = EntityType.INDIVIDUAL,
     *,

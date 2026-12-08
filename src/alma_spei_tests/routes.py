@@ -28,6 +28,8 @@ class Route:
     temporary_password_allowed: bool = False
     #: The upload takes a multipart form instead of JSON.
     multipart: bool = False
+    #: A read that checks the CSRF token too (the correspondence group reads).
+    csrf_on_read: bool = False
 
     @property
     def mutating(self) -> bool:
@@ -73,6 +75,11 @@ ROUTES = (
     Route("GET", "/api/donors/{id}/history"),
     Route("POST", "/api/donors/{id}/merge"),
     Route("POST", "/api/donors/{id}/archive"),
+    Route("GET", "/api/donors/{id}/correspondence-group", csrf_on_read=True),
+    Route("GET", "/api/donors/{id}/household-suggestions", csrf_on_read=True),
+    Route("POST", "/api/correspondence-groups"),
+    Route("PUT", "/api/correspondence-groups/{id}"),
+    Route("POST", "/api/correspondence-groups/{id}/dissolve"),
     Route("GET", "/api/imports/capabilities"),
     Route("GET", "/api/imports"),
     Route("POST", "/api/imports/commit"),

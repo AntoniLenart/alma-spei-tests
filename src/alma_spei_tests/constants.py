@@ -69,6 +69,7 @@ class ApiPath(StrEnum):
     AUTH_PASSWORD = "/api/auth/password"
     ACCOUNTS = "/api/accounts"
     DONORS = "/api/donors"
+    CORRESPONDENCE_GROUPS = "/api/correspondence-groups"
     IMPORTS = "/api/imports"
     IMPORT_UPLOAD = "/api/imports/upload"
     IMPORT_REVIEW = "/api/imports/review"
@@ -139,6 +140,10 @@ class ErrorCode(StrEnum):
     UNDO_BLOCKED = "undo-blocked"
     # automatic reconciliation (task 60)
     POLICY_CONFLICT = "policy-conflict"
+    # correspondence groups
+    MEMBERSHIP_CONFLICT = "membership-conflict"
+    STALE_GROUP = "stale-group"
+    GROUP_MERGE_CONFLICT = "group-merge-conflict"
 
 
 class ApiErrorPayload:
@@ -207,6 +212,38 @@ class ApiErrorPayload:
     BODY_TOO_LARGE = {
         "code": ErrorCode.BODY_TOO_LARGE,
         "message": "Przekroczono rozmiar formularza.",
+    }
+    # correspondence groups
+    GROUP_VALIDATION = {
+        "code": ErrorCode.VALIDATION,
+        "message": "Sprawdź dane grupy korespondencyjnej.",
+    }
+    GROUP_PARAMETERS = {"code": ErrorCode.VALIDATION, "message": "Nieprawidłowe parametry grupy."}
+    GROUP_NOT_FOUND = {
+        "code": ErrorCode.NOT_FOUND,
+        "message": "Nie znaleziono grupy korespondencyjnej.",
+    }
+    GROUP_INACTIVE_MEMBER = {
+        "code": ErrorCode.INACTIVE_DONOR,
+        "message": "Wybrany darczyńca nie istnieje lub jest zarchiwizowany.",
+    }
+    INACTIVE_SUGGESTION_SOURCE = {
+        "code": ErrorCode.INACTIVE_DONOR,
+        "message": "Wybrany profil jest zarchiwizowany.",
+    }
+    MEMBERSHIP_CONFLICT = {
+        "code": ErrorCode.MEMBERSHIP_CONFLICT,
+        "message": "Wybrany darczyńca należy już do innej grupy.",
+    }
+    STALE_GROUP = {
+        "code": ErrorCode.STALE_GROUP,
+        "message": "Dane grupy zmieniły się. Wczytaj je ponownie.",
+    }
+    GROUP_MERGE_CONFLICT = {
+        "code": ErrorCode.GROUP_MERGE_CONFLICT,
+        "message": (
+            "Profile należą do różnych grup korespondencyjnych. Najpierw zmień ich członkostwo."
+        ),
     }
 
 
@@ -584,6 +621,8 @@ class AuditAction(StrEnum):
     UPDATE = "update"
     ARCHIVE = "archive"
     MERGE = "merge"
+    #: A correspondence group of the donor was created, changed or dissolved.
+    CORRESPONDENCE = "correspondence"
 
 
 class MergeChoice(StrEnum):
@@ -703,3 +742,20 @@ WEAK_PASSWORD = "weakpassword1"
 
 #: Policy-valid but wrong for every account - used for failed-login checks.
 WRONG_PASSWORD = "Wrong-Password9!"
+
+
+class GroupMessages:
+    """Polish field messages of correspondence group validation errors."""
+
+    MEMBERS = "Wybierz co najmniej dwóch różnych darczyńców."
+    MAILING_HEADER = "Podaj nagłówek przesyłki (maksymalnie 500 znaków)."
+    PRIMARY = "Wybierz głównego adresata z członków grupy."
+    VERSION = "Odśwież dane grupy."
+    LIMIT = "Liczba wyników musi wynosić od 1 do 100."
+    CURSOR = "Nieprawidłowa pozycja na liście podpowiedzi."
+    UNKNOWN_FIELD = "Formularz zawiera nieobsługiwane pole."
+    #: The longest mailing header, in characters.
+    MAILING_HEADER_LIMIT = 500
+    #: Suggestions per page: the default and the allowed range.
+    DEFAULT_LIMIT = 25
+    MAX_LIMIT = 100

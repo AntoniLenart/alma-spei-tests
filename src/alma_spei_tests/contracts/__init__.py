@@ -6,6 +6,11 @@ from alma_spei_tests.contracts.auth import (
     SESSION_RESPONSE,
     TEMPORARY_RESPONSE,
 )
+from alma_spei_tests.contracts.correspondence import (
+    DONOR_GROUP_RESPONSE,
+    GROUP_RESPONSE,
+    SUGGESTIONS_RESPONSE,
+)
 from alma_spei_tests.contracts.decisions import (
     BLOCKERS_RESPONSE,
     DECISION_RESPONSE,
@@ -47,6 +52,9 @@ from alma_spei_tests.contracts.reconciliation import RECONCILIATION_RESPONSE
 from alma_spei_tests.contracts.schema import Schema
 
 __all__ = [
+    "DONOR_GROUP_RESPONSE",
+    "GROUP_RESPONSE",
+    "SUGGESTIONS_RESPONSE",
     "APPLIED_ITEMS_RESPONSE",
     "BACKUP_RESPONSE",
     "CAPABILITIES",
