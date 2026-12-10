@@ -35,6 +35,7 @@ from alma_spei_tests.constants import (
     MERGE_FIELDS,
     ApiErrorPayload,
     AuditAction,
+    FieldErrorCode,
     GroupMessages,
     Header,
     MergeChoice,
@@ -55,6 +56,12 @@ GROUP_FIELD = "correspondence-group"
 UNKNOWN_ID = "00000000-0000-4000-8000-000000000000"
 #: The payments ``committed_import`` gives the ``donor`` fixture.
 DONOR_PAYMENTS = 2
+#: The refusal of a primary recipient who is not a member of the group.
+PRIMARY_OUTSIDE_ERROR = {
+    "field": ["primary-donor-id"],
+    "code": FieldErrorCode.INVALID,
+    "message": GroupMessages.PRIMARY,
+}
 
 Donor = dict[str, Any]
 
@@ -269,19 +276,7 @@ class TestGroupValidation(BaseApiTest):
             pytest.param("same-member-other-case", GroupMessages.MEMBERS, id="same-member-case"),
             pytest.param("blank-header", GroupMessages.MAILING_HEADER, id="blank-header"),
             pytest.param("long-header", GroupMessages.MAILING_HEADER, id="header-501"),
-            pytest.param(
-                "primary-outside",
-                GroupMessages.PRIMARY,
-                id="primary-outside-group",
-                marks=pytest.mark.xfail(
-                    strict=True,
-                    reason=(
-                        "app bug: the primary-recipient check runs on the whole body, so the"
-                        " refusal names no field and says only 'Nieprawidłowe dane"
-                        " formularza.' instead of the primary-recipient message"
-                    ),
-                ),
-            ),
+            pytest.param("primary-outside", GroupMessages.PRIMARY, id="primary-outside-group"),
             pytest.param("unknown-field", GroupMessages.UNKNOWN_FIELD, id="unknown-field"),
         ],
     )
@@ -305,12 +300,13 @@ class TestGroupValidation(BaseApiTest):
                 "a refused group should not exist"
             ).is_none()
 
-    def test_a_primary_recipient_outside_the_group_is_refused(
+    def test_a_primary_recipient_outside_the_group_is_refused_on_its_own_field(
         self, api: AlmaSpeiApi, household: list[Donor], tag: str
     ):
         # 1. Group two donors with the third, who is not a member, as primary recipient
-        # 2. Verification: 400 group validation and no group is created (the message
-        #    itself is checked, as a known bug, by the parametrized test above)
+        # 2. Verification: 400 group validation with a single error, on the primary
+        #    recipient field and with its message (not the generic form error); no
+        #    group is created
         first, second, third = household
         payload = invalid_group("primary-outside", tag, first, second, third)
         response = correspondence_steps.request_create(api, payload)
@@ -318,9 +314,35 @@ class TestGroupValidation(BaseApiTest):
             assert_error_includes(
                 response, HTTPStatus.BAD_REQUEST, ApiErrorPayload.GROUP_VALIDATION
             )
+            assert_that(response.json().get("errors")).described_as(
+                "the refusal should name the primary recipient field"
+            ).is_equal_to([PRIMARY_OUTSIDE_ERROR])
             assert_that(correspondence_steps.donor_group(api, first["id"])["group"]).described_as(
                 "a refused group should not exist"
             ).is_none()
+
+    def test_an_update_to_a_primary_recipient_outside_the_group_is_refused(
+        self, api: AlmaSpeiApi, household: list[Donor], tag: str
+    ):
+        # 1. Group two donors of a household
+        # 2. Update it with the third donor, who is not a member, as primary recipient
+        # 3. Verification: 400 group validation on the primary recipient field; the
+        #    group keeps its primary recipient and version
+        first, second, third = household
+        group = correspondence_steps.create_group(api, header_of(tag), first, [first, second])
+        payload = group_payload(header_of(tag), third, [first, second], version=group["version"])
+        response = correspondence_steps.request_update(api, group["id"], payload)
+        kept = correspondence_steps.donor_group(api, first["id"])["group"]
+        with soft_assertions():
+            assert_error_includes(
+                response, HTTPStatus.BAD_REQUEST, ApiErrorPayload.GROUP_VALIDATION
+            )
+            assert_that(response.json().get("errors")).described_as(
+                "the refusal should name the primary recipient field"
+            ).is_equal_to([PRIMARY_OUTSIDE_ERROR])
+            assert_that((kept["primary-donor-id"], kept["version"])).described_as(
+                "a refused update should leave the group as it was"
+            ).is_equal_to((first["id"], group["version"]))
 
     def test_a_header_of_500_characters_is_accepted(
         self, api: AlmaSpeiApi, household: list[Donor], tag: str

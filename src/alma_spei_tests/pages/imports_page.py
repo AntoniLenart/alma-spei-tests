@@ -238,12 +238,8 @@ class ImportsPage(BasePage):
     # --- validation report ---------------------------------------------------------
     @property
     def report(self) -> Locator:
-        """The scrollable region around the report table.
-
-        A master or tax report sits in a section with the same accessible name, so the
-        innermost region (the last in document order) is the one with the table.
-        """
-        return self.page.get_by_role("region", name=ImportMessages.REPORT).last
+        """The scrollable region around the report table, the only one with this name."""
+        return self.page.get_by_role("region", name=ImportMessages.REPORT)
 
     @property
     def report_details(self) -> Locator:
