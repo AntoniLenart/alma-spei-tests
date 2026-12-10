@@ -15,6 +15,7 @@ from typing import Any
 from alma_spei_tests.clients.accounts import AccountsClient
 from alma_spei_tests.clients.auth import AuthClient
 from alma_spei_tests.clients.base import ApiError, expect_status
+from alma_spei_tests.clients.correspondence import CorrespondenceClient
 from alma_spei_tests.clients.donors import DonorsClient
 from alma_spei_tests.clients.health import HealthClient
 from alma_spei_tests.clients.imports import ImportsClient
@@ -28,6 +29,7 @@ class AlmaSpeiApi:
         self.auth = AuthClient(session)
         self.accounts = AccountsClient(session)
         self.donors = DonorsClient(session)
+        self.correspondence = CorrespondenceClient(session)
         self.imports = ImportsClient(session)
 
     @classmethod

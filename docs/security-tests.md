@@ -12,6 +12,7 @@ unexpectedly, which reminds us to remove the marker.
 | --- | --- | --- |
 | Access per route: anonymous → 401, temporary password → 403, staff on account routes → 403 | A01 Broken access control | `tests/api/test_security_access.py` (every route of `alma_spei_tests.routes`) |
 | CSRF on every mutating route: no token, forged token, foreign origin, no origin → 403 | A01 | `tests/api/test_security_csrf.py` |
+| CSRF on the correspondence group reads too (no `X-CSRF-Token` → 403) | A01 | `tests/api/test_correspondence_groups.py` |
 | Sessions, cookies, expiry, logout, no self-registration, login throttle, no-store, Argon2id, token digests | A02 / A07 | Existing `tests/api/test_auth_hardening.py`, `test_auth_session.py`, `test_auth_password.py`, `tests/db/test_auth_schema.py`, `tests/db/test_auth_persistence.py` |
 | SQL injection in filters, ids and paging; text stored as typed (SQL- and formula-looking) | A03 Injection | `tests/api/test_security_injection.py`, plus `test_donor_list.py` (literal search) |
 | Stored XSS through donor names, import senders and file names | A03 | `tests/e2e/test_security_xss.py` |

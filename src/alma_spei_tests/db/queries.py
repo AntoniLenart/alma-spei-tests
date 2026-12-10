@@ -76,6 +76,10 @@ PROBE_MAILING_EXPORT: dict[str, object] = {
     "filter_snapshot": "{}",
 }
 
+#: A valid correspondence group row, for constraint probes (the primary recipient is
+#: one of the probe's donors).
+PROBE_GROUP: dict[str, object] = {"mailing_header": "Państwo Próbni", "version": 1}
+
 #: A valid account row for constraint probes (the other columns have defaults).
 PROBE_USER: dict[str, object] = {"username": "qa.schema.probe", "display_name": "QA probe"}
 
@@ -405,6 +409,40 @@ class DbQueries:
             ]
         return self.client.constraint_violated_by(statements)
 
+    def correspondence_group_violation(
+        self,
+        actor_id: str,
+        group: Mapping[str, object] | None = None,
+        *,
+        second_membership: str | None = None,
+    ) -> str | None:
+        """The constraint a correspondence group of two new donors violates.
+
+        ``group`` alters a valid group row (header, primary recipient, version).
+        ``second_membership`` then records the first donor once more: ``"same-group"``
+        (again in its group), ``"other-group"`` (active in a second valid group) or
+        ``"other-group-inactive"`` (an inactive membership of a second group).
+        """
+        first, second, group_id = _new_id(), _new_id(), _new_id()
+        statements: list[Statement] = [
+            _donor_insert(first, actor_id, {}),
+            _donor_insert(second, actor_id, {}),
+            _group_insert(group_id, actor_id, {"primary_donor_id": first, **(group or {})}),
+            _membership_insert(group_id, first),
+            _membership_insert(group_id, second),
+        ]
+        if second_membership == "same-group":
+            statements.append(_membership_insert(group_id, first))
+        elif second_membership is not None:
+            other_group, third = _new_id(), _new_id()
+            statements += [
+                _donor_insert(third, actor_id, {}),
+                _group_insert(other_group, actor_id, {"primary_donor_id": third}),
+                _membership_insert(other_group, third),
+                _membership_insert(other_group, first, active=second_membership == "other-group"),
+            ]
+        return self.client.constraint_violated_by(statements)
+
     def archive_donor(self, donor_id: str):
         self.client.execute("UPDATE donors SET is_active = false WHERE id = %s", (donor_id,))
 
@@ -592,6 +630,30 @@ def _merge_insert(source: str, target: str, source_event: str, target_event: str
         "INSERT INTO donor_merges (source_donor_id, target_donor_id, source_event_id,"
         " target_event_id) VALUES (%s, %s, %s, %s)",
         (source, target, source_event, target_event),
+    )
+
+
+def _group_insert(group_id: str, actor_id: str, changes: Mapping[str, object]) -> Statement:
+    row = {**PROBE_GROUP, **changes}
+    return (
+        "INSERT INTO correspondence_groups (id, mailing_header, primary_donor_id, version,"
+        " created_by, updated_by) VALUES (%s, %s, %s, %s, %s, %s)",
+        (
+            group_id,
+            row["mailing_header"],
+            row["primary_donor_id"],
+            row["version"],
+            actor_id,
+            actor_id,
+        ),
+    )
+
+
+def _membership_insert(group_id: str, donor_id: str, *, active: bool = True) -> Statement:
+    return (
+        "INSERT INTO correspondence_group_members (group_id, donor_id, is_active)"
+        " VALUES (%s, %s, %s)",
+        (group_id, donor_id, active),
     )
 
 

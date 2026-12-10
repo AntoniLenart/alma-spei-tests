@@ -2,7 +2,7 @@
 
 Mirrors ``src/common/alma_spei/common/contracts/donors.cljc`` (``donor``,
 ``donor-response``, ``donors-response``, ``donation``, ``detail-response``,
-``audit-change``, ``audit-event``, ``history-response``).
+``audit-change``, ``audit-event``, ``history-response``, ``group-audit-value``).
 """
 
 from alma_spei_tests.constants import EntityType
@@ -56,7 +56,22 @@ DETAIL_RESPONSE = ClosedMap(
     {"donor": DONOR, "donations": Vector(DONATION), "donations-total": TOTAL}
 )
 
-AUDIT_VALUE = Maybe(Predicate("a string or boolean", lambda v: isinstance(v, str | bool)))
+#: What a donor's history records of a correspondence group: the group as it was or
+#: became, with its members' ids and names (null when there was or is no group).
+GROUP_AUDIT_VALUE = ClosedMap(
+    {
+        "id": IDENTIFIER,
+        "mailing-header": STRING,
+        "primary-donor-id": IDENTIFIER,
+        "members": Vector(ClosedMap({"id": IDENTIFIER, "name": STRING})),
+    }
+)
+AUDIT_VALUE = Maybe(
+    Predicate(
+        "a string, a boolean or a correspondence group",
+        lambda v: isinstance(v, str | bool) or not GROUP_AUDIT_VALUE.explain(v),
+    )
+)
 AUDIT_CHANGE = ClosedMap(
     {
         "field": Enum(
@@ -68,6 +83,7 @@ AUDIT_CHANGE = ClosedMap(
             "city",
             "province",
             "is-active",
+            "correspondence-group",
         ),
         "before": AUDIT_VALUE,
         "after": AUDIT_VALUE,
@@ -79,7 +95,7 @@ AUDIT_EVENT = ClosedMap(
         "actor-id": IDENTIFIER,
         "actor-name": NONBLANK_STRING,
         "occurred-at": STRING,
-        "action": Enum("create", "update", "archive", "merge"),
+        "action": Enum("create", "update", "archive", "merge", "correspondence"),
         "changes": Vector(AUDIT_CHANGE),
     }
 )

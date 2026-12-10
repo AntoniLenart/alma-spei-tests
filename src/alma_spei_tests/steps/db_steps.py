@@ -111,6 +111,17 @@ def probe_donor_merge(
     return db.donor_merge_violation(actor_id, same_donor=same_donor, merged_twice=merged_twice)
 
 
+@step("Probe a correspondence group {group} with second membership {second_membership}")
+def probe_correspondence_group(
+    db: DbQueries,
+    actor_id: str,
+    group: Mapping[str, object] | None = None,
+    *,
+    second_membership: str | None = None,
+) -> str | None:
+    return db.correspondence_group_violation(actor_id, group, second_membership=second_membership)
+
+
 @step("Read the app role's {kind} privilege on columns {columns} of {table}")
 def read_column_privileges(
     db: DbQueries, table: str, columns: Sequence[str], kind: str
