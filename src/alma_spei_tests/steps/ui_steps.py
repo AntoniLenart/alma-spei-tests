@@ -278,10 +278,8 @@ def choose_import_source(imports: ImportsPage, source: str) -> ImportsPage:
 
 @step("Send the file for a format check and wait for its report")
 def submit_source_check(imports: ImportsPage) -> ImportsPage:
-    """Submit a master or tax file; the screen ends at its validation report."""
+    """Submit a master or tax file; the screen ends at its validation report, shown open."""
     imports.check_button.click()
-    expect(imports.report_details).to_be_visible()
-    imports.open_report()
     expect(imports.report).to_be_visible()
     return imports
 

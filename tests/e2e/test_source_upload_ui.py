@@ -4,8 +4,9 @@ The upload screen offers a bank statement (the default), the master donor
 database and the 1.5% tax list. Each type shows its own column instructions.
 Only a bank statement asks for the currency and goes on to the automatic
 matching; a master or tax upload ends at a paged validation report on the same
-screen, with columns of its own. A retry of a failed analysis keeps the document type
-(the server refuses a retry as another type).
+screen, with columns of its own. That report is its last step, so it is shown open,
+not collapsed like the bank statement's "Szczegóły odczytu pliku". A retry of a
+failed analysis keeps the document type (the server refuses a retry as another type).
 
 The browser borrows the administrator's API session (``signed_in_page``). Every
 file embeds the test's tag, since the backend refuses byte-identical content.
@@ -159,6 +160,20 @@ class TestValidationReport(BaseE2ETest):
         )
         expect(imports.report_check(couple)).to_have_text(ImportMessages.VALID_FORMAT)
 
+    @pytest.mark.parametrize("source", SOURCE_TYPES)
+    def test_the_report_is_shown_without_expanding_anything(
+        self, signed_in_page: Page, tag: str, source: str
+    ):
+        # 1. Choose the master database or the 1.5% tax list and a one-row CSV
+        # 2. Send it for a format check, without clicking anything else
+        # 3. Verification: the report row is visible straight away, and there is no
+        #    collapsed "Szczegóły odczytu pliku" section to open
+        imports = open_with_file(signed_in_page, source, f"{tag}.csv", one_row_file(source, tag))
+        ui_steps.submit_source_check(imports)
+        expect(imports.report_rows).to_have_count(1)
+        expect(imports.report_rows).to_be_visible()
+        expect(imports.report_details).to_have_count(0)
+
     def test_the_report_pages_through_more_rows_than_fit(self, signed_in_page: Page, tag: str):
         # 1. Choose the 1.5% tax list and a CSV one row longer than a report page
         # 2. Send it for a format check
@@ -243,6 +258,13 @@ def open_with_file(page: Page, source: str, filename: str, content: bytes) -> Im
     """Open the upload screen, choose the document type and a ';'-separated CSV."""
     imports = ui_steps.choose_import_source(ui_steps.open_imports(page), source)
     return ui_steps.choose_import_file(imports, filename, content, CsvSeparator.SEMICOLON)
+
+
+def one_row_file(source: str, tag: str) -> bytes:
+    """A valid one-row CSV of the master database or of the 1.5% tax list."""
+    if source == ImportSource.MASTER:
+        return master_csv([MasterRow(name=f"Anna Widok {tag}")])
+    return tax_csv([TaxRow("1", TaxSubject("Jan", f"Widok {tag}"))])
 
 
 def report_headers(source: str) -> list[str]:

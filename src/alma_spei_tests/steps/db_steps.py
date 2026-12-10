@@ -148,6 +148,11 @@ def probe_source_evidence(
     )
 
 
+@step("Probe a mailing export entry with {changes} (rolled back)")
+def probe_mailing_export(db: DbQueries, actor_id: str, **changes: object) -> str | None:
+    return db.mailing_export_violation(actor_id, **changes)
+
+
 @step("Read the tables referenced by {table}")
 def read_foreign_key_targets(db: DbQueries, table: str) -> set[str]:
     return db.foreign_key_targets(table)
