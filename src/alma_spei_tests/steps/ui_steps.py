@@ -13,6 +13,7 @@ from alma_spei_tests.pages import (
     DonorMessages,
     ExecutionMessages,
     ExecutionPage,
+    GroupUiMessages,
     ImportMessages,
     ImportsPage,
     LoginPage,
@@ -179,6 +180,47 @@ def archive_via_dialog(card: DonorCardPage) -> DonorCardPage:
     expect(card.dialog).to_contain_text(DonorMessages.ARCHIVE_EXPLANATION)
     card.confirm_archive_button.click()
     expect(card.notice(DonorMessages.ARCHIVED_NOTICE)).to_be_visible()
+    return card
+
+
+@step("Open the correspondence group dialog with '{label}'")
+def open_group_dialog(card: DonorCardPage, label: str) -> DonorCardPage:
+    """Open the dialog from the card's group section ("Utwórz grupę" or "Edytuj grupę")."""
+    card.group_button(label).click()
+    expect(card.group_dialog).to_be_visible()
+    return card
+
+
+@step("Tick '{name}' in the correspondence group dialog")
+def tick_group_member(
+    card: DonorCardPage, name: str, within: Locator | None = None
+) -> DonorCardPage:
+    """Tick a donor among the suggestions, the search results or the chosen members.
+
+    The checkbox is controlled: it shows the new state a frame after the click, so
+    the step clicks and waits instead of using ``check()``.
+    """
+    checkbox = card.group_checkbox(name, within).first
+    expect(checkbox).not_to_be_checked()
+    checkbox.click()
+    expect(checkbox).to_be_checked()
+    return card
+
+
+@step("Untick '{name}' in the correspondence group dialog")
+def untick_group_member(card: DonorCardPage, name: str) -> DonorCardPage:
+    checkbox = card.group_checkbox(name).first
+    expect(checkbox).to_be_checked()
+    checkbox.click()
+    expect(checkbox).not_to_be_checked()
+    return card
+
+
+@step("Save the correspondence group and wait for the confirmation")
+def save_group(card: DonorCardPage, label: str = GroupUiMessages.SAVE) -> DonorCardPage:
+    card.group_dialog_button(label).click()
+    expect(card.notice(GroupUiMessages.SAVED)).to_be_visible()
+    expect(card.group_dialog).to_have_count(0)
     return card
 
 

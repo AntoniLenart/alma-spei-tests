@@ -5,7 +5,9 @@ Mirrors src/ui/alma_spei/ui/donors/views.cljs (list) and detail_views.cljs
 selected; the card replaces the list when a donor is opened. An active card
 offers the merge and archive dialogs (task 71): a modal that searches another
 active profile, compares the differing fields and confirms the merge, or
-explains and confirms the archive.
+explains and confirms the archive. The card also shows the donor's
+correspondence group and opens a native <dialog> to create or edit it
+(correspondence_views.cljs).
 """
 
 import re
@@ -67,6 +69,34 @@ class DonorMessages:
     @staticmethod
     def results_summary(first: int, last: int, total: int) -> str:
         return f"Wyniki: {first}–{last} z {total}"
+
+
+class GroupUiMessages:
+    """Exact Polish strings of the correspondence group section and dialog."""
+
+    SECTION = "Grupa korespondencyjna"
+    NO_GROUP = "Ten darczyńca nie należy do grupy korespondencyjnej."
+    HEADER_LABEL = "Nagłówek: "
+    PRIMARY_MARK = "— główny adresat"
+    CREATE = "Utwórz grupę"
+    EDIT = "Edytuj grupę"
+    CREATE_HEADING = "Utwórz grupę korespondencyjną"
+    EDIT_HEADING = "Edytuj grupę korespondencyjną"
+    PAYMENTS_STAY_APART = (
+        "Grupa dotyczy tylko wspólnej korespondencji. "
+        "Historia wpłat każdego darczyńcy pozostaje osobna."
+    )
+    HEADER_FIELD = "Nagłówek przesyłki"
+    PRIMARY_FIELD = "Główny adresat"
+    SUGGESTIONS = "Podpowiedzi spod tego samego adresu"
+    SEARCH = "Wyszukaj aktywnego darczyńcę"
+    SEARCH_FIELD = "Nazwa, nazwisko lub adres"
+    SEARCH_BUTTON = "Szukaj"
+    SAVE = "Zapisz grupę"
+    DISSOLVE = "Rozwiąż grupę"
+    CANCEL = "Anuluj"
+    SAVED = "Zapisano zmiany grupy korespondencyjnej."
+    DISSOLVE_QUESTION = "W grupie pozostanie mniej niż dwóch członków. Rozwiązać grupę?"
 
 
 class DonorListPage(BasePage):
@@ -237,6 +267,58 @@ class DonorCardPage(BasePage):
     def payment_rows(self) -> Locator:
         """The payment rows of the card's history table."""
         return self.page.get_by_role("table", name=DonorMessages.PAYMENTS_TABLE).locator("tbody tr")
+
+    # --- correspondence group ------------------------------------------------------
+    @property
+    def group_section(self) -> Locator:
+        return self.page.get_by_role("region", name=GroupUiMessages.SECTION)
+
+    @property
+    def group_header(self) -> Locator:
+        """The mailing header shown in the section (bold after "Nagłówek: ")."""
+        return self.group_section.locator("p", has_text=GroupUiMessages.HEADER_LABEL).locator(
+            "strong"
+        )
+
+    @property
+    def group_members(self) -> Locator:
+        """One list item per member: a button with the name, the primary one marked."""
+        return self.group_section.get_by_role("listitem")
+
+    def group_member(self, name: str) -> Locator:
+        return self.group_members.filter(has=self.page.get_by_role("button", name=name))
+
+    def group_button(self, label: str) -> Locator:
+        """ "Utwórz grupę" or "Edytuj grupę"."""
+        return self.group_section.get_by_role("button", name=label, exact=True)
+
+    @property
+    def group_dialog(self) -> Locator:
+        return self.page.locator("dialog.correspondence-dialog")
+
+    @property
+    def group_header_input(self) -> Locator:
+        return self.group_dialog.get_by_label(GroupUiMessages.HEADER_FIELD)
+
+    @property
+    def group_primary_select(self) -> Locator:
+        return self.group_dialog.get_by_label(GroupUiMessages.PRIMARY_FIELD)
+
+    @property
+    def group_suggestions(self) -> Locator:
+        return self.group_dialog.get_by_role("region", name=GroupUiMessages.SUGGESTIONS)
+
+    @property
+    def group_search(self) -> Locator:
+        return self.group_dialog.get_by_role("region", name=GroupUiMessages.SEARCH)
+
+    def group_checkbox(self, name: str, within: Locator | None = None) -> Locator:
+        """The checkbox of a donor, labelled "name, street, postal code, city"."""
+        scope = within if within is not None else self.group_dialog
+        return scope.get_by_role("checkbox", name=re.compile(rf"^{re.escape(name)},"))
+
+    def group_dialog_button(self, label: str) -> Locator:
+        return self.group_dialog.get_by_role("button", name=label, exact=True)
 
     def start_editing(self):
         self.edit_button.click()
