@@ -1,8 +1,9 @@
 """Database tests for the donor schema: constraints and the app role's grants.
 
 Migration 202611070001-donors creates the donor, donation and donor-audit
-tables. Constraint probes insert as the least-privileged app role inside a
-transaction that is always rolled back, so they leave no rows behind.
+tables; 202612110001-provinces limits a donor's province to the 16
+voivodeships. Constraint probes insert as the least-privileged app role inside
+a transaction that is always rolled back, so they leave no rows behind.
 """
 
 import uuid
@@ -12,11 +13,13 @@ import allure
 import pytest
 from assertpy import assert_that
 
-from alma_spei_tests.constants import Privilege
+from alma_spei_tests.constants import PROVINCES, Privilege
 from alma_spei_tests.db import DbQueries
 from alma_spei_tests.steps import db_steps
 from alma_spei_tests.testbase import BaseDbTest
 
+#: The rule that keeps a donor's province to the 16 voivodeships (#92).
+PROVINCE_RULE = "donors_province_valid"
 #: Every privilege the grants tests look at.
 ALL_PRIVILEGES = tuple(Privilege)
 
@@ -50,6 +53,22 @@ class TestDonorConstraints(BaseDbTest):
             "a valid donor row should satisfy every constraint"
         ).is_none()
 
+    @pytest.mark.parametrize("province", PROVINCES)
+    def test_a_listed_province_is_accepted(self, db: DbQueries, admin_id: str, province: str):
+        # 1. Insert a donor in one of the 16 voivodeships (rolled back)
+        # 2. Verification: the province rule accepts it
+        assert_that(db_steps.probe_donor(db, admin_id, province=province)).described_as(
+            f"a donor in {province} should be accepted"
+        ).is_none()
+
+    def test_every_donor_has_a_listed_province_or_none(self, db: DbQueries):
+        # 1. Count the donors whose province is set but not one of the 16 voivodeships
+        # 2. Verification: none (the migration cleaned the old values, the rule keeps out
+        #    new ones)
+        assert_that(db_steps.count_unlisted_provinces(db, PROVINCES)).described_as(
+            "no donor should have a province outside the list"
+        ).is_equal_to(0)
+
     @pytest.mark.parametrize(
         ("changes", "constraint"),
         [
@@ -61,6 +80,9 @@ class TestDonorConstraints(BaseDbTest):
             pytest.param(
                 {"created_by": str(uuid.uuid4())}, "donors_created_by_fkey", id="unknown-author"
             ),
+            pytest.param({"province": "Małopolskie"}, PROVINCE_RULE, id="province-capital"),
+            pytest.param({"province": "slaskie"}, PROVINCE_RULE, id="province-no-polish-letters"),
+            pytest.param({"province": ""}, PROVINCE_RULE, id="province-empty-string"),
         ],
     )
     def test_an_invalid_donor_row_is_rejected(

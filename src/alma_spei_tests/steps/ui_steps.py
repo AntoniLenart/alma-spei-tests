@@ -232,6 +232,14 @@ def edit_and_save(card: DonorCardPage, field: str, value: str) -> DonorCardPage:
     return card
 
 
+@step("Edit the donor's {field}: choose '{value}' and save")
+def choose_and_save(card: DonorCardPage, field: str, value: str) -> DonorCardPage:
+    card.start_editing()
+    card.choose_field(field, value)
+    card.save()
+    return card
+
+
 @step("Wait for the save confirmation")
 def wait_until_saved(card: DonorCardPage) -> DonorCardPage:
     expect(card.saved_notice).to_have_text(DonorMessages.SAVED)
@@ -388,6 +396,7 @@ def propose_new_donor(review: ReviewPage, profile: DonorProfile) -> ReviewPage:
     review.proposal_type_select.select_option(profile.entity_type.value)
     review.proposal_field("name").fill(profile.name)
     review.proposal_field("city").fill(profile.city)
+    review.proposal_field("province").select_option(profile.province or "")
     tick(review.proposal_check(ReviewMessages.CHECKED_EXISTING))
     tick(review.proposal_check(ReviewMessages.CHECKED_PROPOSALS))
     review.donor_choice.get_by_role("button", name=ReviewMessages.SAVE_PROPOSAL).click()

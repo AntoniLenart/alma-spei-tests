@@ -491,6 +491,13 @@ REVIEW_CURRENCY = "PLN"
 OTHER_CURRENCY = "EUR"
 #: The approved currencies of bank imports and payment decisions (#93), in the app's order.
 CURRENCIES = ("PLN", "EUR", "USD", "GBP", "CHF")
+#: Known app bug: the upload parser stops at 6 multipart parts, but a CSV retry that names
+#: its currency has 7 (file, source, separator, currency and the 3 retry fields).
+RETRY_WITH_CURRENCY_BUG = (
+    "app bug: the upload parser accepts at most 6 multipart parts, so a CSV retry that "
+    "also names its currency (7 parts) ends in a server error; the upload screen always "
+    "sends the currency, so no CSV file can be retried from the UI"
+)
 #: The 16 voivodeships a donor's province is chosen from (#92), in the app's order.
 PROVINCES = (
     "dolnośląskie",

@@ -33,6 +33,11 @@ class DonorMessages:
 
     #: Profile field labels on the card (labels.cljs ``fields``).
     CITY_FIELD = "Miejscowość"
+    PROVINCE_FIELD = "Województwo"
+    #: The first option of the province list: no province (#92).
+    NO_PROVINCE = "— nie podano —"
+    #: How the card shows an empty profile field.
+    EMPTY_VALUE = "—"
 
     BACK_TO_LIST = "Wróć do listy"
     EDIT = "Edytuj dane"
@@ -325,6 +330,10 @@ class DonorCardPage(BasePage):
 
     def set_field(self, field: str, value: str):
         self.edit_field(field).fill(value)
+
+    def choose_field(self, field: str, value: str):
+        """Pick an option of a listed field (``""`` is the empty first option)."""
+        self.edit_field(field).select_option(value)
 
     def save(self):
         self.save_button.click()

@@ -1,5 +1,6 @@
 """Reusable steps for bank imports (task 35)."""
 
+from collections.abc import Mapping
 from http import HTTPStatus
 from typing import Any
 
@@ -60,6 +61,25 @@ def retry(
     source: str = ImportSource.BANK,
 ) -> httpx.Response:
     return api.imports.retry(batch_id, version, filename, content, source=source)
+
+
+def cancel_payload(version: int) -> dict[str, object]:
+    """The confirmed cancellation of an attempt at its current version (#94)."""
+    return {"version": version, "confirmed": True}
+
+
+@step("Cancel import {batch_id} with {payload}")
+def request_cancel(
+    api: AlmaSpeiApi, batch_id: str, payload: Mapping[str, object]
+) -> httpx.Response:
+    return api.imports.cancel(batch_id, payload)
+
+
+@step("Cancel import {batch[id]}")
+def cancel_import(api: AlmaSpeiApi, batch: Mapping[str, Any]) -> dict[str, Any]:
+    """Setup step: the attempt must be cancelled (200); returns the cancelled batch."""
+    response = api.imports.cancel(batch["id"], cancel_payload(batch["version"]))
+    return expect_status(response, HTTPStatus.OK, "Cancel import").json()["batch"]
 
 
 @step("Read staged rows of import {batch_id} {page}")

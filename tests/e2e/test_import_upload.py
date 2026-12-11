@@ -11,10 +11,11 @@ import re
 from typing import Any
 
 import allure
+import pytest
 from assertpy import assert_that, soft_assertions
 from playwright.sync_api import Page, expect
 
-from alma_spei_tests.constants import REVIEW_CURRENCY, CsvSeparator
+from alma_spei_tests.constants import RETRY_WITH_CURRENCY_BUG, REVIEW_CURRENCY, CsvSeparator
 from alma_spei_tests.data import BankRow, BankStatement, blank_only_csv, new_bank_statement
 from alma_spei_tests.pages import ImportMessages, LoginPage, ReviewMessages, ReviewPage
 from alma_spei_tests.steps import ui_steps
@@ -266,6 +267,7 @@ class TestUploadFailures(BaseE2ETest):
         expect(imports.alert_message).to_have_text(ImportMessages.DUPLICATE)
         expect(imports.history_link).to_be_visible()
 
+    @pytest.mark.xfail(strict=True, reason=RETRY_WITH_CURRENCY_BUG)
     def test_failed_analysis_offers_a_confirmed_retry(self, signed_in_page: Page, tag: str):
         # 1. Upload a CSV without rows
         # 2. Verify the failure alert and status, and that retry needs confirmation
