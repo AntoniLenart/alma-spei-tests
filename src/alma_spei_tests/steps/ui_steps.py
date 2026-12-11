@@ -392,7 +392,18 @@ def choose_suggested_donor(review: ReviewPage, name: str) -> ReviewPage:
 
 @step("Prepare new donor '{profile.name}' for the transfer")
 def propose_new_donor(review: ReviewPage, profile: DonorProfile) -> ReviewPage:
+    return save_new_donor(open_new_donor_form(review), profile)
+
+
+@step("Open the new donor form for the transfer")
+def open_new_donor_form(review: ReviewPage) -> ReviewPage:
     review.choice_button(ReviewMessages.NEW_DONOR).click()
+    expect(review.proposal_type_select).to_be_visible()
+    return review
+
+
+@step("Fill in and save new donor '{profile.name}'")
+def save_new_donor(review: ReviewPage, profile: DonorProfile) -> ReviewPage:
     review.proposal_type_select.select_option(profile.entity_type.value)
     review.proposal_field("name").fill(profile.name)
     review.proposal_field("city").fill(profile.city)

@@ -107,9 +107,10 @@ class TestProvinceOnANewDonor(BaseE2ETest):
         review = ui_steps.open_review_batch(signed_in_page, batch["id"], batch["original-filename"])
         ui_steps.run_matching(review)
         ui_steps.explain_exception(review, 1, bank_statement.rows[0].sender)
-        ui_steps.propose_new_donor(review, profile)
-        proposals = review_steps.list_proposals(api, batch["id"]).json()["proposals"]
+        ui_steps.open_new_donor_form(review)
         expect(review.proposal_field("province").locator("option")).to_have_text(PROVINCE_OPTIONS)
+        ui_steps.save_new_donor(review, profile)
+        proposals = review_steps.list_proposals(api, batch["id"]).json()["proposals"]
         assert_that([p["profile"]["province"] for p in proposals]).described_as(
             "the proposal should carry the chosen province"
         ).is_equal_to([profile.province])
