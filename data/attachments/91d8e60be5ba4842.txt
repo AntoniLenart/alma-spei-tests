@@ -1,0 +1,12 @@
+10:25:12 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:12 INFO  step: STEP: Create donor 'Stefan Młocek QA-cfc3982d-1'
+10:25:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:12 INFO  step: STEP: Create donor 'Albert Sobuś QA-cfc3982d-2'
+10:25:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:12 INFO  step: STEP: Create donor 'Tymon Golisz QA-cfc3982d-3'
+10:25:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:12 INFO  step: STEP: Archive donor fca7dd69-9caf-4cf0-9783-2f72867f2420
+10:25:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/fca7dd69-9caf-4cf0-9783-2f72867f2420/archive "HTTP/1.1 200 OK"
+10:25:12 INFO  step: STEP: Open the donor list
+10:25:12 INFO  step: STEP: Search donors for 'QA-cfc3982d'
+10:25:12 INFO  step: STEP: Open the card of donor 'Stefan Młocek QA-cfc3982d-1'

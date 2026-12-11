@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6e928368-drop-column+drop-column+nasty-field.csv' as a bank import
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 0b0c3a89-3d45-41ad-bd85-b86c5030db0b {'limit': 100, 'offset': 0}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0b0c3a89-3d45-41ad-bd85-b86c5030db0b/rows?limit=100&offset=0 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables

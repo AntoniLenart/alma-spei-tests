@@ -1,0 +1,14 @@
+10:24:21 INFO  step: STEP: Upload 'QA-27118db5.csv' and expect it to be staged
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Create donor 'Aleksander Tomaszuk QA-27118db5'
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Decide row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952 ('existing-donor')
+10:24:21 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952
+10:24:21 INFO  step: STEP: Read the review versions of row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/9259e204-b9d8-4aca-bea4-735c5e31c952/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/9259e204-b9d8-4aca-bea4-735c5e31c952/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  step: STEP: Decide row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952 ('unresolved')
+10:24:21 INFO  step: STEP: Save a 'unresolved' decision for row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952
+10:24:21 INFO  step: STEP: Read the review versions of row 1 of import 9259e204-b9d8-4aca-bea4-735c5e31c952
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/9259e204-b9d8-4aca-bea4-735c5e31c952/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/9259e204-b9d8-4aca-bea4-735c5e31c952/rows/1/1/decision "HTTP/1.1 200 OK"

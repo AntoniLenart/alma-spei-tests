@@ -1,0 +1,13 @@
+10:24:23 INFO  step: STEP: Upload 'QA-30a17729.csv' and expect it to be staged
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Create donor proposal 'Marcin Świadek QA-30a17729' for import bb82ce88-2669-467d-aa4c-4832b36676d1
+10:24:23 INFO  step: STEP: Propose donor 'Marcin Świadek QA-30a17729' for import bb82ce88-2669-467d-aa4c-4832b36676d1
+10:24:23 INFO  step: STEP: Read the review versions of row 1 of import bb82ce88-2669-467d-aa4c-4832b36676d1
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bb82ce88-2669-467d-aa4c-4832b36676d1/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/bb82ce88-2669-467d-aa4c-4832b36676d1/donor-proposals "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Upload 'QA-30a17729-b.csv' and expect it to be staged
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import fabbdefe-ff46-4141-9f40-9464d825cfe9
+10:24:23 INFO  step: STEP: Read the review versions of row 1 of import fabbdefe-ff46-4141-9f40-9464d825cfe9
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/fabbdefe-ff46-4141-9f40-9464d825cfe9/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/fabbdefe-ff46-4141-9f40-9464d825cfe9/rows/1/1/decision "HTTP/1.1 404 Not Found"

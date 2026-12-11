@@ -1,0 +1,3 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-284a42e4.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the events of import batch d367c1f6-8c78-46a2-ba8f-4f385c43c695

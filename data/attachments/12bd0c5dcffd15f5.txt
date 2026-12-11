@@ -1,0 +1,6 @@
+10:25:28 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:28 INFO  step: STEP: Upload 'QA-ec7e5633.csv' and expect it to be staged
+10:25:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:28 INFO  step: STEP: Open the import history from the navigation
+10:25:29 INFO  step: STEP: Read the outcome of import e2ebc5f0-6ea2-4f9a-8e17-cc43d5d0fa2b
+10:25:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e2ebc5f0-6ea2-4f9a-8e17-cc43d5d0fa2b/outcome "HTTP/1.1 200 OK"

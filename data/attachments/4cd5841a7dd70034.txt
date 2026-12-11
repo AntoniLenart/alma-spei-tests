@@ -1,0 +1,34 @@
+10:24:47 INFO  step: STEP: Upload 'QA-354445ff.csv' and expect it to be staged
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:47 INFO  step: STEP: Create donor 'Michał Machowicz QA-354445ff'
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:47 INFO  step: STEP: Decide every row of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Decide row 1 of import 05151d34-e291-4a4c-b08f-c674f1c4e482 ('existing-donor')
+10:24:47 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Read the review versions of row 1 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:47 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Decide row 2 of import 05151d34-e291-4a4c-b08f-c674f1c4e482 ('existing-donor')
+10:24:47 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Read the review versions of row 2 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:47 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Commit import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Prepare, back up and approve import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Create a ready preview of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Prepare a preview of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  step: STEP: Read the review versions of row 1 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Request a preview of import 05151d34-e291-4a4c-b08f-c674f1c4e482 at batch version 4
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/preview "HTTP/1.1 201 Created"
+10:24:47 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:47 INFO  step: STEP: Request a backup receipt for preview 76dcaefe-3865-44f2-9c8d-0f46194b5df9 of import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/previews/76dcaefe-3865-44f2-9c8d-0f46194b5df9/backup "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Submit an import commit
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Undo committed import 05151d34-e291-4a4c-b08f-c674f1c4e482
+10:24:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/05151d34-e291-4a4c-b08f-c674f1c4e482/outcome "HTTP/1.1 200 OK"
+10:24:47 INFO  step: STEP: Submit an undo of the latest import
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:47 INFO  step: STEP: Count import attempts of the file with hash 0740711abec1f66bba94a0c97386b8fee701fe11c826b2ee04029d92166a63d7

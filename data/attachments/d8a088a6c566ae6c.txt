@@ -1,0 +1,6 @@
+10:24:16 INFO  step: STEP: Upload 'QA-487c5fc9.csv' and expect it to be staged
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Create donor 'Kamila Korpal QA-487c5fc9'
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Compare staged row 2/1 of import 66bb4dbf-58e6-4dc6-9978-e7c1e2aaf5fe with donor 708cbebc-eca7-4cb0-8913-93d96d55b7c3
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/66bb4dbf-58e6-4dc6-9978-e7c1e2aaf5fe/rows/2/1/comparison?donor-id=708cbebc-eca7-4cb0-8913-93d96d55b7c3 "HTTP/1.1 404 Not Found"

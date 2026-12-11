@@ -1,0 +1,10 @@
+10:26:18 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:18 INFO  step: STEP: Create donor 'Monika Stasica QA-a35cce0b'
+10:26:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:26:18 INFO  step: STEP: Open the donor list
+10:26:18 INFO  step: STEP: Search donors for 'QA-a35cce0b'
+10:26:18 INFO  step: STEP: Open the card of donor 'Monika Stasica QA-a35cce0b'
+10:26:18 INFO  step: STEP: Edit the donor's province: choose 'dolnośląskie' and save
+10:26:18 INFO  step: STEP: Wait for the save confirmation
+10:26:18 INFO  step: STEP: Open donor card 736bce00-f937-44b8-ab6f-332200ee1d7c
+10:26:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/736bce00-f937-44b8-ab6f-332200ee1d7c "HTTP/1.1 200 OK"

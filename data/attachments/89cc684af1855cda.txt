@@ -1,0 +1,15 @@
+10:24:03 INFO  step: STEP: Create donor 'Lucja Zolkiewska QA-3437df5d'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Create donor 'Łucja Żółkiewska QA-3437df5d'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Create donor 'Inna Sąsiadka QA-3437df5d-obok'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Create donor 'Bogumił Daleki QA-3437df5d'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Stage one row per sender for QA-3437df5d
+10:24:03 INFO  step: STEP: Upload 'QA-3437df5d.csv' and expect it to be staged
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Reconcile import 506ba4c0-d855-4217-aea5-90d9576baeba under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:24:03 INFO  step: STEP: Read the review versions of row 1 of import 506ba4c0-d855-4217-aea5-90d9576baeba
+10:24:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/506ba4c0-d855-4217-aea5-90d9576baeba/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/506ba4c0-d855-4217-aea5-90d9576baeba/reconciliation "HTTP/1.1 200 OK"

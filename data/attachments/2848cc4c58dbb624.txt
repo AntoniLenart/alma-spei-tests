@@ -1,0 +1,5 @@
+10:25:53 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:53 INFO  step: STEP: Upload 'QA-85e51380.csv' and expect it to be staged
+10:25:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:53 INFO  step: STEP: Open the import review queue
+10:25:53 INFO  step: STEP: Wait for the import summary of 'QA-85e51380.csv'

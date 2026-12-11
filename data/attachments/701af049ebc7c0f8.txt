@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcin Langa QA-65d41658'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 7e438405-be5d-466e-ad37-d9700e0caa4c
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/7e438405-be5d-466e-ad37-d9700e0caa4c/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 7e438405-be5d-466e-ad37-d9700e0caa4c
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/7e438405-be5d-466e-ad37-d9700e0caa4c/history "HTTP/1.1 200 OK"

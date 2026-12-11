@@ -1,0 +1,19 @@
+10:24:09 INFO  step: STEP: Upload 'QA-72b36dfd.csv' and expect it to be staged
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Create donor 'Marcelina Grupa QA-72b36dfd'
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Decide every row of import 437beaea-7454-4c77-9ff6-50345b14744b
+10:24:09 INFO  step: STEP: Decide row 1 of import 437beaea-7454-4c77-9ff6-50345b14744b ('existing-donor')
+10:24:09 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 437beaea-7454-4c77-9ff6-50345b14744b
+10:24:09 INFO  step: STEP: Read the review versions of row 1 of import 437beaea-7454-4c77-9ff6-50345b14744b
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/437beaea-7454-4c77-9ff6-50345b14744b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/437beaea-7454-4c77-9ff6-50345b14744b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Decide row 2 of import 437beaea-7454-4c77-9ff6-50345b14744b ('existing-donor')
+10:24:09 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 437beaea-7454-4c77-9ff6-50345b14744b
+10:24:09 INFO  step: STEP: Read the review versions of row 2 of import 437beaea-7454-4c77-9ff6-50345b14744b
+10:24:10 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/437beaea-7454-4c77-9ff6-50345b14744b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:10 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/437beaea-7454-4c77-9ff6-50345b14744b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:10 INFO  step: STEP: Create donor 'Dagmara Myrcik QA-72b36dfd'
+10:24:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:10 INFO  step: STEP: Read the readiness blockers of import 437beaea-7454-4c77-9ff6-50345b14744b {}
+10:24:10 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/437beaea-7454-4c77-9ff6-50345b14744b/review-blockers "HTTP/1.1 200 OK"

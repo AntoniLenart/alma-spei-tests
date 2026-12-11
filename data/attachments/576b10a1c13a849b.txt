@@ -1,0 +1,9 @@
+10:24:21 INFO  step: STEP: Stage one row per sender for QA-7c85ed80
+10:24:21 INFO  step: STEP: Upload 'QA-7c85ed80.csv' and expect it to be staged
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Reconcile import d442dd95-9c09-42b4-9e49-8ba5cee71df2 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:24:21 INFO  step: STEP: Read the review versions of row 1 of import d442dd95-9c09-42b4-9e49-8ba5cee71df2
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d442dd95-9c09-42b4-9e49-8ba5cee71df2/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d442dd95-9c09-42b4-9e49-8ba5cee71df2/reconciliation "HTTP/1.1 200 OK"
+10:24:21 INFO  step: STEP: Read the reconciliation report of import d442dd95-9c09-42b4-9e49-8ba5cee71df2 {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d442dd95-9c09-42b4-9e49-8ba5cee71df2/reconciliation?queue=exact "HTTP/1.1 200 OK"

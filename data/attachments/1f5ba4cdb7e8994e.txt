@@ -1,0 +1,8 @@
+10:24:34 INFO  step: STEP: Create donor 'Robert Witko QA-d2d213ac'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Create donor 'Maciej Wasiuk QA-d2d213ac-cel'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Merge donor 017ebd39-a75e-4163-9d0a-60f7b757b899 into 00153494-12fe-4a2c-a7f2-78ff1ec09db0
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/017ebd39-a75e-4163-9d0a-60f7b757b899/merge "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Read the change history of donor 017ebd39-a75e-4163-9d0a-60f7b757b899
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/017ebd39-a75e-4163-9d0a-60f7b757b899/history "HTTP/1.1 200 OK"

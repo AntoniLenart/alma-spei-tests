@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Cancel import 8a73f397-b61f-4361-9bb6-53df4fe017a6 with {'version': 1, 'confirmed': True}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/8a73f397-b61f-4361-9bb6-53df4fe017a6/cancel "HTTP/1.1 404 Not Found"

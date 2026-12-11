@@ -1,0 +1,12 @@
+10:23:57 INFO  step: STEP: Create donor 'Borys Wódka QA-5609008f-1'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Tobiasz Feret QA-5609008f-2'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Kamila Klemens QA-5609008f-3'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Borys Wódka QA-5609008f-1', 'city': 'Kraków', 'first-name': 'Borys', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5609008f 1', 'is-active': True, 'id': '34496923-c7ea-48d3-9e25-140d0671cfe3', 'version': 1, 'province': 'wielkopolskie'}, {'entity-type': 'individual', 'name': 'Tobiasz Feret QA-5609008f-2', 'city': 'Kraków', 'first-name': 'Tobiasz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5609008f 1', 'is-active': True, 'id': 'e9e3436c-f134-429a-844b-9fa587f55a51', 'version': 1, 'province': 'śląskie'}, {'entity-type': 'individual', 'name': 'Kamila Klemens QA-5609008f-3', 'city': 'Kraków', 'first-name': 'Kamila', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5609008f 1', 'is-active': True, 'id': '6075d1ca-4f10-4600-8302-f8c67ef052cb', 'version': 1, 'province': 'opolskie'}] under 'Państwo QA-5609008f'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Merge donor e9e3436c-f134-429a-844b-9fa587f55a51 into 6075d1ca-4f10-4600-8302-f8c67ef052cb
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/e9e3436c-f134-429a-844b-9fa587f55a51/merge "HTTP/1.1 200 OK"
+10:23:57 INFO  step: STEP: Read the correspondence group of donor 34496923-c7ea-48d3-9e25-140d0671cfe3 (must succeed)
+10:23:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/34496923-c7ea-48d3-9e25-140d0671cfe3/correspondence-group "HTTP/1.1 200 OK"

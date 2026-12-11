@@ -1,0 +1,4 @@
+10:24:01 INFO  step: STEP: Create donor 'Emil Ligas QA-573054b4-cel'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Merge donor 058c9f3f-f351-4cb0-aef9-ce8c373c5c31 into another profile
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/058c9f3f-f351-4cb0-aef9-ce8c373c5c31/merge "HTTP/1.1 404 Not Found"

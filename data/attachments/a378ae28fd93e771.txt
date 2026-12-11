@@ -1,0 +1,6 @@
+10:23:59 INFO  step: STEP: Upload 'QA-f59374cb.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Reconcile import bbd9951a-b76a-4c38-95a3-a97501ed2fe8 under {'currency': 'CHF', 'new-donor-type': None}
+10:23:59 INFO  step: STEP: Read the review versions of row 1 of import bbd9951a-b76a-4c38-95a3-a97501ed2fe8
+10:23:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bbd9951a-b76a-4c38-95a3-a97501ed2fe8/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/bbd9951a-b76a-4c38-95a3-a97501ed2fe8/reconciliation "HTTP/1.1 200 OK"

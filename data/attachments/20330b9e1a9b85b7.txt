@@ -1,0 +1,4 @@
+10:24:33 INFO  step: STEP: Upload 'QA-e795435d.csv' and expect it to be staged
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Read the readiness blockers of import 195773d0-a41a-4abe-b41d-5b1b08f4ad4f {}
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/195773d0-a41a-4abe-b41d-5b1b08f4ad4f/review-blockers "HTTP/1.1 200 OK"

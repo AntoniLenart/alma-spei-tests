@@ -1,0 +1,30 @@
+10:25:42 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:42 INFO  step: STEP: Upload 'QA-037a14b8.csv' and expect it to be staged
+10:25:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:42 INFO  step: STEP: Create donor 'Mariusz Pietrasz QA-037a14b8'
+10:25:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:42 INFO  step: STEP: Decide every row of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Decide row 1 of import 25ca288b-37da-4149-9fa4-af1758245d09 ('existing-donor')
+10:25:42 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Read the review versions of row 1 of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:42 INFO  step: STEP: Decide row 2 of import 25ca288b-37da-4149-9fa4-af1758245d09 ('existing-donor')
+10:25:42 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Read the review versions of row 2 of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:42 INFO  step: STEP: Commit import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Prepare, back up and approve import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Create a ready preview of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Prepare a preview of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  step: STEP: Read the review versions of row 1 of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:42 INFO  step: STEP: Request a preview of import 25ca288b-37da-4149-9fa4-af1758245d09 at batch version 4
+10:25:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/preview "HTTP/1.1 201 Created"
+10:25:42 INFO  step: STEP: Confirm a backup of the ready preview
+10:25:42 INFO  step: STEP: Request a backup receipt for preview 5468bf5a-834f-48b7-8eca-dd8936a87e3d of import 25ca288b-37da-4149-9fa4-af1758245d09
+10:25:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/25ca288b-37da-4149-9fa4-af1758245d09/previews/5468bf5a-834f-48b7-8eca-dd8936a87e3d/backup "HTTP/1.1 200 OK"
+10:25:42 INFO  step: STEP: Submit an import commit
+10:25:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:25:42 INFO  step: STEP: Open the import history from the navigation

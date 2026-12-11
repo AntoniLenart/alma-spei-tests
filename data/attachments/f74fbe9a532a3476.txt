@@ -1,0 +1,8 @@
+10:24:00 INFO  step: STEP: Create donor 'Wiktor Dorna QA-52fda6a1'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'PPUH Żakiewicz-Grabias S.A. QA-52fda6a1'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Fundacja Grabara QA-52fda6a1'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: List donors tagged QA-52fda6a1
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-52fda6a1&entity-type=business "HTTP/1.1 200 OK"

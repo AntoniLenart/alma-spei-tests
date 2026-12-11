@@ -1,0 +1,8 @@
+10:24:03 INFO  step: STEP: Create donor 'Fabian Kiszczak QA-63bf7422'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Update donor b8595c04-f232-4178-b566-ac670c4febd1
+10:24:03 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/b8595c04-f232-4178-b566-ac670c4febd1 "HTTP/1.1 200 OK"
+10:24:03 INFO  step: STEP: Update donor b8595c04-f232-4178-b566-ac670c4febd1
+10:24:03 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/b8595c04-f232-4178-b566-ac670c4febd1 "HTTP/1.1 200 OK"
+10:24:03 INFO  step: STEP: Open donor card b8595c04-f232-4178-b566-ac670c4febd1
+10:24:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/b8595c04-f232-4178-b566-ac670c4febd1 "HTTP/1.1 200 OK"

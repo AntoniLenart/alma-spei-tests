@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Natan Aleksandrzak QA-83cda82b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Adrianna Pawela QA-83cda82b-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Aleksander Jakóbiak QA-83cda82b-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Natan Aleksandrzak QA-83cda82b-1', 'city': 'Kraków', 'first-name': 'Natan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-83cda82b 1', 'is-active': True, 'id': '016b9470-f746-46f2-a723-2d00edcd26c2', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Adrianna Pawela QA-83cda82b-2', 'city': 'Kraków', 'first-name': 'Adrianna', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-83cda82b 1', 'is-active': True, 'id': 'b64d250c-9d72-4e52-8871-97dba6578804', 'version': 1, 'province': 'kujawsko-pomorskie'}] under 'Państwo QA-83cda82b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group 00ad1d6e-3190-408b-a7fb-9da8b07bc38b
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/00ad1d6e-3190-408b-a7fb-9da8b07bc38b "HTTP/1.1 200 OK"

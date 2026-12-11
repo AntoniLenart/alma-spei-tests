@@ -1,0 +1,11 @@
+10:23:52 INFO  step: STEP: Create donor 'Aleksander Wlazły QA-8f01ddab'
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Stage one row per sender for QA-8f01ddab
+10:23:52 INFO  step: STEP: Upload 'QA-8f01ddab.csv' and expect it to be staged
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Reconcile import b3729595-2e48-4df4-b765-7ab585d781bc under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:52 INFO  step: STEP: Read the review versions of row 1 of import b3729595-2e48-4df4-b765-7ab585d781bc
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b3729595-2e48-4df4-b765-7ab585d781bc/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b3729595-2e48-4df4-b765-7ab585d781bc/reconciliation "HTTP/1.1 200 OK"
+10:23:52 INFO  step: STEP: Read the decision of row 1 of import b3729595-2e48-4df4-b765-7ab585d781bc
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b3729595-2e48-4df4-b765-7ab585d781bc/rows/1/1/decision "HTTP/1.1 200 OK"

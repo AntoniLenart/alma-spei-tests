@@ -1,0 +1,4 @@
+10:24:06 INFO  step: STEP: Upload 'QA-7a3bd6d6.csv' and expect it to be staged
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Upload 'QA-7a3bd6d6.csv' as a bank import
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

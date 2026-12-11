@@ -1,0 +1,13 @@
+10:23:53 INFO  step: STEP: Create donor 'Roksana Jażdżyk QA-19584388'
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:53 INFO  step: STEP: Stage one row per sender for QA-19584388
+10:23:53 INFO  step: STEP: Upload 'QA-19584388.csv' and expect it to be staged
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:53 INFO  step: STEP: Reconcile import 0d3fa397-41cd-46d2-b049-fafb05b0abdb under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:53 INFO  step: STEP: Read the review versions of row 1 of import 0d3fa397-41cd-46d2-b049-fafb05b0abdb
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0d3fa397-41cd-46d2-b049-fafb05b0abdb/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0d3fa397-41cd-46d2-b049-fafb05b0abdb/reconciliation "HTTP/1.1 200 OK"
+10:23:53 INFO  step: STEP: Reconcile import 0d3fa397-41cd-46d2-b049-fafb05b0abdb under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:53 INFO  step: STEP: Read the review versions of row 1 of import 0d3fa397-41cd-46d2-b049-fafb05b0abdb
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0d3fa397-41cd-46d2-b049-fafb05b0abdb/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0d3fa397-41cd-46d2-b049-fafb05b0abdb/reconciliation "HTTP/1.1 200 OK"

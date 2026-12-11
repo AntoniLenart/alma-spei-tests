@@ -1,0 +1,11 @@
+10:23:52 INFO  step: STEP: Create donor 'Konstanty Hajder QA-f01b2e6b'
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Stage one row per sender for QA-f01b2e6b
+10:23:52 INFO  step: STEP: Upload 'QA-f01b2e6b.csv' and expect it to be staged
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Reconcile import c8bce619-b5b9-4c45-9164-c37d3712cb7e under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:52 INFO  step: STEP: Read the review versions of row 1 of import c8bce619-b5b9-4c45-9164-c37d3712cb7e
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c8bce619-b5b9-4c45-9164-c37d3712cb7e/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c8bce619-b5b9-4c45-9164-c37d3712cb7e/reconciliation "HTTP/1.1 200 OK"
+10:23:52 INFO  step: STEP: Read the decision of row 1 of import c8bce619-b5b9-4c45-9164-c37d3712cb7e
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c8bce619-b5b9-4c45-9164-c37d3712cb7e/rows/1/1/decision "HTTP/1.1 200 OK"

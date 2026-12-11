@@ -1,0 +1,9 @@
+10:26:28 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:28 INFO  step: STEP: Create donor 'Maks Fidler QA-227542c3'
+10:26:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:26:28 INFO  step: STEP: Stage one row per sender for QA-227542c3
+10:26:28 INFO  step: STEP: Upload 'QA-227542c3.csv' and expect it to be staged
+10:26:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:26:28 INFO  step: STEP: Deep-link to the summary of import c2296c5d-49b7-4ad4-8508-53c50161e252
+10:26:29 INFO  step: STEP: Wait for the import summary of 'QA-227542c3.csv'
+10:26:29 INFO  step: STEP: Confirm the source currency PLN and run the matching

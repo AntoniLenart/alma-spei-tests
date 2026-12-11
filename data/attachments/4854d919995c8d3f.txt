@@ -1,0 +1,4 @@
+10:26:43 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:43 INFO  step: STEP: Open the import upload screen
+10:26:43 INFO  step: STEP: Choose the document type 'master'
+10:26:43 INFO  step: STEP: Choose 'QA-05c45275.csv' in the upload form

@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-e9981bd7.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Propose donor 'Marcel Wardziak QA-e9981bd7' for import dc5c768f-5151-4e58-8338-02684f93218b
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import dc5c768f-5151-4e58-8338-02684f93218b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/dc5c768f-5151-4e58-8338-02684f93218b/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/dc5c768f-5151-4e58-8338-02684f93218b/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import dc5c768f-5151-4e58-8338-02684f93218b {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/dc5c768f-5151-4e58-8338-02684f93218b/donor-proposals "HTTP/1.1 200 OK"

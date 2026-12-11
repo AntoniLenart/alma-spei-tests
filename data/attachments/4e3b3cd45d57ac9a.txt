@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Kornel Huber QA-9b1043a0'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-9b1043a0.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Read donor row a7e44b33-00f0-412f-b1f7-f1626164cec3
+INFO     step:_decorator.py:52 STEP: Reconcile import dfbaa2db-60d5-4b98-996f-39466f6d7665 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import dfbaa2db-60d5-4b98-996f-39466f6d7665
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/dfbaa2db-60d5-4b98-996f-39466f6d7665/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/dfbaa2db-60d5-4b98-996f-39466f6d7665/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Read donor row a7e44b33-00f0-412f-b1f7-f1626164cec3

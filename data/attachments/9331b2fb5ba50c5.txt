@@ -1,0 +1,38 @@
+10:23:57 INFO  step: STEP: Upload 'QA-2bb44d46.csv' and expect it to be staged
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:58 INFO  step: STEP: Create donor 'Juliusz Stwora QA-2bb44d46'
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:58 INFO  step: STEP: Decide every row of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Decide row 1 of import 0480131d-83d3-4da3-8622-7d4a304f703d ('existing-donor')
+10:23:58 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Read the review versions of row 1 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:58 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Decide row 2 of import 0480131d-83d3-4da3-8622-7d4a304f703d ('existing-donor')
+10:23:58 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Read the review versions of row 2 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:23:58 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Commit import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Prepare, back up and approve import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Create a ready preview of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Prepare a preview of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  step: STEP: Read the review versions of row 1 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Request a preview of import 0480131d-83d3-4da3-8622-7d4a304f703d at batch version 4
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/preview "HTTP/1.1 201 Created"
+10:23:58 INFO  step: STEP: Confirm a backup of the ready preview
+10:23:58 INFO  step: STEP: Request a backup receipt for preview c581c0a9-3411-4686-80df-24c08bf3ad57 of import 0480131d-83d3-4da3-8622-7d4a304f703d
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0480131d-83d3-4da3-8622-7d4a304f703d/previews/c581c0a9-3411-4686-80df-24c08bf3ad57/backup "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Submit an import commit
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Open donor card 536e9e78-34cb-4f11-ae08-82c276bbfd6e
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/536e9e78-34cb-4f11-ae08-82c276bbfd6e "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Create donor 'Liwia Klaus QA-2bb44d46-partner'
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:58 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Juliusz Stwora QA-2bb44d46', 'city': 'Łaziska Górne', 'first-name': 'Juliusz', 'postal-code': '14-990', 'street': 'pl. Szymanowskiego 81', 'is-active': True, 'id': '536e9e78-34cb-4f11-ae08-82c276bbfd6e', 'version': 1, 'province': 'mazowieckie'}, {'entity-type': 'individual', 'name': 'Liwia Klaus QA-2bb44d46-partner', 'city': 'Warszawa', 'first-name': 'Liwia', 'postal-code': '69-546', 'street': 'plac Kazimierza Wielkiego 79/10', 'is-active': True, 'id': '2531bff8-8966-47df-a3f7-399a40b38493', 'version': 1, 'province': 'warmińsko-mazurskie'}] under 'Państwo QA-2bb44d46'
+10:23:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:58 INFO  step: STEP: Open donor card 536e9e78-34cb-4f11-ae08-82c276bbfd6e
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/536e9e78-34cb-4f11-ae08-82c276bbfd6e "HTTP/1.1 200 OK"
+10:23:58 INFO  step: STEP: Open donor card 2531bff8-8966-47df-a3f7-399a40b38493
+10:23:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2531bff8-8966-47df-a3f7-399a40b38493 "HTTP/1.1 200 OK"

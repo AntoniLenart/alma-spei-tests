@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Mikołaj Rychert QA-6f12346f-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Inga Drywa QA-6f12346f-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Jakub Piłka QA-6f12346f-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group nie-ma-takiej-grupy
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/nie-ma-takiej-grupy "HTTP/1.1 404 Not Found"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group nie-ma-takiej-grupy at version 1
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/nie-ma-takiej-grupy/dissolve "HTTP/1.1 404 Not Found"

@@ -1,0 +1,18 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Gabriel Rurka QA-8fafce6a-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Ewelina Graś QA-8fafce6a-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Daniel Wiak QA-8fafce6a-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Anastazja Berendt QA-8fafce6a-obok-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Tymon Olewniczak QA-8fafce6a-obok-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Gabriel Rurka QA-8fafce6a-1', 'city': 'Kraków', 'first-name': 'Gabriel', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8fafce6a 1', 'is-active': True, 'id': 'd375591b-bf5f-4657-920f-0ae3124f75ab', 'version': 1, 'province': 'lubelskie'}, {'entity-type': 'individual', 'name': 'Ewelina Graś QA-8fafce6a-2', 'city': 'Kraków', 'first-name': 'Ewelina', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8fafce6a 1', 'is-active': True, 'id': '43c21fbf-530b-4933-9acd-2b750f006005', 'version': 1, 'province': 'świętokrzyskie'}] under 'Państwo QA-8fafce6a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Anastazja Berendt QA-8fafce6a-obok-1', 'city': 'Kraków', 'first-name': 'Anastazja', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8fafce6a-obok 1', 'is-active': True, 'id': '94ef3a2e-45a3-4ba2-85fc-d6232e9f8ecd', 'version': 1, 'province': 'łódzkie'}, {'entity-type': 'individual', 'name': 'Tymon Olewniczak QA-8fafce6a-obok-2', 'city': 'Kraków', 'first-name': 'Tymon', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8fafce6a-obok 1', 'is-active': True, 'id': 'e3cff580-9fc0-4f97-b225-dc8c30d42198', 'version': 1, 'province': 'podlaskie'}] under 'Sąsiedzi QA-8fafce6a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Submit a new correspondence group
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Update correspondence group a3ff7ad7-c74d-437e-9f2e-81628950c977
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/a3ff7ad7-c74d-437e-9f2e-81628950c977 "HTTP/1.1 409 Conflict"

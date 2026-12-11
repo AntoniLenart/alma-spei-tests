@@ -1,0 +1,6 @@
+10:26:05 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:05 INFO  step: STEP: Upload 'QA-002ab378.csv' and expect it to be staged
+10:26:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:26:05 INFO  step: STEP: Open the import upload screen
+10:26:06 INFO  step: STEP: Choose 'QA-002ab378-copy.csv' in the upload form
+10:26:06 INFO  step: STEP: Confirm the file's currency PLN and submit it

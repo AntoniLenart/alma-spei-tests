@@ -1,0 +1,6 @@
+10:24:02 INFO  step: STEP: Create donor 'Antoni Czerwionka QA-ee124cb0'
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:02 INFO  step: STEP: Update donor 53d26100-989a-4878-8754-16b3eebdb6e3
+10:24:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/53d26100-989a-4878-8754-16b3eebdb6e3 "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Read the change history of donor 53d26100-989a-4878-8754-16b3eebdb6e3
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/53d26100-989a-4878-8754-16b3eebdb6e3/history?limit=1&offset=1 "HTTP/1.1 200 OK"

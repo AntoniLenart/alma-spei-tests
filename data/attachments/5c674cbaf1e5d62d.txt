@@ -1,0 +1,4 @@
+10:24:17 INFO  step: STEP: Upload 'QA-ec9e77ec.csv' and expect it to be staged
+10:24:17 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:17 INFO  step: STEP: Read staged rows of import 9aedd4e4-361f-4071-8283-f13b63e1d767 with raw query [('limit', '101')]
+10:24:17 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/9aedd4e4-361f-4071-8283-f13b63e1d767/rows?limit=101 "HTTP/1.1 400 Bad Request"

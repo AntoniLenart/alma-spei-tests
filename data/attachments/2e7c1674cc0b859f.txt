@@ -1,0 +1,14 @@
+10:23:57 INFO  step: STEP: Create donor 'Wojciech Szara QA-ed898481-1'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Anastazja Nehring QA-ed898481-2'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Fryderyk Bogdał QA-ed898481-3'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Eryk Jeszka QA-ed898481-dup'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Wojciech Szara QA-ed898481-1', 'city': 'Kraków', 'first-name': 'Wojciech', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-ed898481 1', 'is-active': True, 'id': '9b4f5757-3b60-42d6-a609-dc3606995295', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Anastazja Nehring QA-ed898481-2', 'city': 'Kraków', 'first-name': 'Anastazja', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-ed898481 1', 'is-active': True, 'id': '2cdb9053-bc5d-4bf7-8216-992fa65bae21', 'version': 1, 'province': 'podkarpackie'}] under 'Państwo QA-ed898481'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Merge donor 9b4f5757-3b60-42d6-a609-dc3606995295 into 078f668e-5520-4590-8ab3-7c3a769b9739
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/9b4f5757-3b60-42d6-a609-dc3606995295/merge "HTTP/1.1 200 OK"
+10:23:57 INFO  step: STEP: Read the correspondence group of donor 078f668e-5520-4590-8ab3-7c3a769b9739 (must succeed)
+10:23:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/078f668e-5520-4590-8ab3-7c3a769b9739/correspondence-group "HTTP/1.1 200 OK"

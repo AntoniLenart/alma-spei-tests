@@ -1,0 +1,12 @@
+10:24:33 INFO  step: STEP: Create donor 'Stefan Judek QA-b1393aee-1'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Albert Budych QA-b1393aee-2'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Łukasz Strzelczak QA-b1393aee-3'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Submit a new correspondence group
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Update correspondence group 01d97d6f-eced-4e7e-a7c1-bb7834acc001
+10:24:33 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/01d97d6f-eced-4e7e-a7c1-bb7834acc001 "HTTP/1.1 200 OK"
+10:24:33 INFO  step: STEP: Dissolve correspondence group 01d97d6f-eced-4e7e-a7c1-bb7834acc001 at version 2
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/01d97d6f-eced-4e7e-a7c1-bb7834acc001/dissolve "HTTP/1.1 200 OK"

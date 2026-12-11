@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read the tables referenced by source_observations
+INFO     step:_decorator.py:52 STEP: Read the triggers on source_observations

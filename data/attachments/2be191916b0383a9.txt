@@ -1,0 +1,2 @@
+10:24:30 INFO  step: STEP: Upload '..\..\windows\QA-81b066d0.csv' as a bank import
+10:24:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"

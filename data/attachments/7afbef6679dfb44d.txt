@@ -1,0 +1,11 @@
+10:23:53 INFO  step: STEP: Stage one row per sender for QA-a8a84917
+10:23:53 INFO  step: STEP: Upload 'QA-a8a84917.csv' and expect it to be staged
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:53 INFO  step: STEP: Reconcile import d082ed93-c915-48dc-a8c7-5616bc2de860 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:53 INFO  step: STEP: Read the review versions of row 1 of import d082ed93-c915-48dc-a8c7-5616bc2de860
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d082ed93-c915-48dc-a8c7-5616bc2de860/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d082ed93-c915-48dc-a8c7-5616bc2de860/reconciliation "HTTP/1.1 200 OK"
+10:23:53 INFO  step: STEP: Read the decision of row 1 of import d082ed93-c915-48dc-a8c7-5616bc2de860
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d082ed93-c915-48dc-a8c7-5616bc2de860/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:53 INFO  step: STEP: List the donor proposals of import d082ed93-c915-48dc-a8c7-5616bc2de860 {}
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d082ed93-c915-48dc-a8c7-5616bc2de860/donor-proposals "HTTP/1.1 200 OK"

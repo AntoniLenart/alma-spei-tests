@@ -1,0 +1,8 @@
+10:23:59 INFO  step: STEP: Upload 'QA-d1dc7cd5.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Create donor 'Krystian Bruzda QA-d1dc7cd5'
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ffb721db-e3c0-4a15-aa5f-7e34cf442777
+10:23:59 INFO  step: STEP: Read the review versions of row 1 of import ffb721db-e3c0-4a15-aa5f-7e34cf442777
+10:23:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ffb721db-e3c0-4a15-aa5f-7e34cf442777/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:59 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ffb721db-e3c0-4a15-aa5f-7e34cf442777/rows/1/1/decision "HTTP/1.1 200 OK"

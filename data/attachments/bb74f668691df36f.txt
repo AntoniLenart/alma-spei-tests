@@ -1,0 +1,12 @@
+10:24:04 INFO  step: STEP: Create donor 'Albert Wojtalik QA-2cca3b63'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Stage one row per sender for QA-2cca3b63
+10:24:04 INFO  step: STEP: Upload 'QA-2cca3b63.csv' and expect it to be staged
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Reconcile import cbf86c82-e39e-4659-92cf-0f494bedb465 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:24:04 INFO  step: STEP: Read the review versions of row 1 of import cbf86c82-e39e-4659-92cf-0f494bedb465
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cbf86c82-e39e-4659-92cf-0f494bedb465/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cbf86c82-e39e-4659-92cf-0f494bedb465/reconciliation "HTTP/1.1 200 OK"
+10:24:04 INFO  step: STEP: Archive donor e928b56f-e81f-418e-bc14-a34948eca3e0 directly in the database
+10:24:04 INFO  step: STEP: Read the reconciliation report of import cbf86c82-e39e-4659-92cf-0f494bedb465 {}
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cbf86c82-e39e-4659-92cf-0f494bedb465/reconciliation "HTTP/1.1 200 OK"

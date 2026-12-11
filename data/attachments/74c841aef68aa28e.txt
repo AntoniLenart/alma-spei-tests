@@ -1,0 +1,11 @@
+10:24:20 INFO  step: STEP: Create donor 'Sandra Rok QA-2044d599'
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Stage one row per sender for QA-2044d599
+10:24:20 INFO  step: STEP: Upload 'QA-2044d599.csv' and expect it to be staged
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Reconcile import 0971298e-8ca9-4958-aaac-04228da7b4cc under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:24:20 INFO  step: STEP: Read the review versions of row 1 of import 0971298e-8ca9-4958-aaac-04228da7b4cc
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0971298e-8ca9-4958-aaac-04228da7b4cc/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0971298e-8ca9-4958-aaac-04228da7b4cc/reconciliation "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Read the reconciliation report of import 0971298e-8ca9-4958-aaac-04228da7b4cc {}
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0971298e-8ca9-4958-aaac-04228da7b4cc/reconciliation "HTTP/1.1 200 OK"

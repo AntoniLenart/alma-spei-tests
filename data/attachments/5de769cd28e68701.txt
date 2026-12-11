@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 00000000-0000-4000-8000-000000000000
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/00000000-0000-4000-8000-000000000000/correspondence-group "HTTP/1.1 404 Not Found"

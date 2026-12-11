@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Open donor card b0ea0667-543e-4af1-928b-8b6216179f07
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/b0ea0667-543e-4af1-928b-8b6216179f07 "HTTP/1.1 404 Not Found"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor b0ea0667-543e-4af1-928b-8b6216179f07
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/b0ea0667-543e-4af1-928b-8b6216179f07/history "HTTP/1.1 404 Not Found"

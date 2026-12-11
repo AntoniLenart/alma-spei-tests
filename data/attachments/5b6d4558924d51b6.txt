@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read the columns of correspondence_groups
+INFO     step:_decorator.py:52 STEP: Read the tables referenced by correspondence_groups

@@ -1,0 +1,2 @@
+10:24:45 INFO  step: STEP: Read user qa.admin with its local credential
+10:24:45 INFO  step: STEP: Probe a correspondence group {'primary_donor_id': '00000000-0000-4000-8000-000000000000'} with second membership None

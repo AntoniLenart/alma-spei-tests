@@ -1,0 +1,6 @@
+10:24:16 INFO  step: STEP: Upload 'QA-e2620b3f.csv' and expect it to be staged
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Read the bank review queue {}
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/review "HTTP/1.1 200 OK"
+10:24:16 INFO  step: STEP: Read the bank review queue {'offset': 161}
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/review?offset=161 "HTTP/1.1 200 OK"

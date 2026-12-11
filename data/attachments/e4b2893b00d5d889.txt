@@ -1,0 +1,5 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.80f28418639b
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read user qa.80f28418639b with its local credential
+INFO     step:_decorator.py:52 STEP: Deactivate account b4a1b832-1e1a-438d-95cc-81bfdb71938d
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/b4a1b832-1e1a-438d-95cc-81bfdb71938d "HTTP/1.1 200 OK"

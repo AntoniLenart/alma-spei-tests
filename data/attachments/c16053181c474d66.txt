@@ -1,0 +1,9 @@
+10:23:45 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+10:23:45 INFO  step: STEP: Create account qa.2104a99ad1b0
+10:23:45 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+10:23:45 INFO  step: STEP: Log in as qa.2104a99ad1b0
+10:23:45 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+10:23:45 INFO  step: STEP: List donors {}
+10:23:45 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors "HTTP/1.1 403 Forbidden"
+10:23:45 INFO  step: STEP: Deactivate account a622aec8-620b-429e-b777-1c3b45fa0463
+10:23:45 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/a622aec8-620b-429e-b777-1c3b45fa0463 "HTTP/1.1 200 OK"

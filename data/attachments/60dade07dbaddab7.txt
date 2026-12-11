@@ -1,0 +1,6 @@
+10:23:59 INFO  step: STEP: Upload 'QA-5c3faecd.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Reconcile import 4da42411-7767-494e-a362-fdd791ae374e under {'currency': 'zł', 'new-donor-type': None}
+10:23:59 INFO  step: STEP: Read the review versions of row 1 of import 4da42411-7767-494e-a362-fdd791ae374e
+10:23:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4da42411-7767-494e-a362-fdd791ae374e/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/4da42411-7767-494e-a362-fdd791ae374e/reconciliation "HTTP/1.1 400 Bad Request"

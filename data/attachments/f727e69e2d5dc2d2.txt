@@ -1,0 +1,2 @@
+10:24:30 INFO  step: STEP: Upload 'QA-e7ecb659.csv.exe' as a bank import
+10:24:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 415 Unsupported Media Type"

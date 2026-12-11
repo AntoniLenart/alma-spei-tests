@@ -1,0 +1,14 @@
+10:23:57 INFO  step: STEP: Create donor 'Daniel Rosłoń QA-b537dfbb-1'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Anita Kijas QA-b537dfbb-2'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Aurelia Zbroszczyk QA-b537dfbb-3'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Daniel Rosłoń QA-b537dfbb-1', 'city': 'Kraków', 'first-name': 'Daniel', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b537dfbb 1', 'is-active': True, 'id': '8ee7e988-cef5-47a9-9b17-bba3d387f270', 'version': 1, 'province': 'śląskie'}, {'entity-type': 'individual', 'name': 'Anita Kijas QA-b537dfbb-2', 'city': 'Kraków', 'first-name': 'Anita', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b537dfbb 1', 'is-active': True, 'id': '323a4c67-f965-4dc5-a5ca-6187fd6cf46d', 'version': 1, 'province': 'mazowieckie'}, {'entity-type': 'individual', 'name': 'Aurelia Zbroszczyk QA-b537dfbb-3', 'city': 'Kraków', 'first-name': 'Aurelia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b537dfbb 1', 'is-active': True, 'id': '2314a1d9-0212-4bcb-978e-436fb2492439', 'version': 1, 'province': 'lubelskie'}] under 'Państwo QA-b537dfbb'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Archive donor 8ee7e988-cef5-47a9-9b17-bba3d387f270
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/8ee7e988-cef5-47a9-9b17-bba3d387f270/archive "HTTP/1.1 200 OK"
+10:23:57 INFO  step: STEP: Read the correspondence group of donor 323a4c67-f965-4dc5-a5ca-6187fd6cf46d (must succeed)
+10:23:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/323a4c67-f965-4dc5-a5ca-6187fd6cf46d/correspondence-group "HTTP/1.1 200 OK"
+10:23:57 INFO  step: STEP: Read the correspondence group of donor 2314a1d9-0212-4bcb-978e-436fb2492439 (must succeed)
+10:23:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2314a1d9-0212-4bcb-978e-436fb2492439/correspondence-group "HTTP/1.1 200 OK"

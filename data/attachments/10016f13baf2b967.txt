@@ -1,0 +1,7 @@
+10:25:56 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:56 INFO  step: STEP: Upload 'QA-47bfea82.csv' and expect it to be staged
+10:25:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:56 INFO  step: STEP: Deep-link to the summary of import 417e089d-83c9-4c4a-ac92-61427404a5b9
+10:25:56 INFO  step: STEP: Wait for the import summary of 'QA-47bfea82.csv'
+10:25:57 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:25:57 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Błędy w danych źródłowych — popraw plik.')

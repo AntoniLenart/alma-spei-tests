@@ -1,0 +1,35 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f053e2bb.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Maurycy Hass QA-f053e2bb' for import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Propose donor 'Maurycy Hass QA-f053e2bb' for import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268 ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 1 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268 ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 2 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268 at batch version 5
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 0c9b0c4b-e3fe-4c42-8665-c5f9094fe371 of import d57011c4-40eb-4b36-9a3a-f6e4eb27a268
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d57011c4-40eb-4b36-9a3a-f6e4eb27a268/previews/0c9b0c4b-e3fe-4c42-8665-c5f9094fe371/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-f053e2bb
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-f053e2bb "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 20b7cc44-dfdc-43e4-90cb-aeb707f21823
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/20b7cc44-dfdc-43e4-90cb-aeb707f21823 "HTTP/1.1 200 OK"

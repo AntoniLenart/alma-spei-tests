@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-796a41b2.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import 51f6942b-3cdb-465e-b54e-2e3b2f920ece
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-796a41b2.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Paweł Tomalak')
+INFO     step:_decorator.py:52 STEP: Open the new donor form for the transfer
+INFO     step:_decorator.py:52 STEP: Fill in and save new donor 'Sandra Grosz QA-796a41b2'
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import 51f6942b-3cdb-465e-b54e-2e3b2f920ece {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/51f6942b-3cdb-465e-b54e-2e3b2f920ece/donor-proposals "HTTP/1.1 200 OK"

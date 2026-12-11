@@ -1,0 +1,11 @@
+10:24:23 INFO  step: STEP: Create donor 'Janina Hanzel QA-9021852f'
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Upload 'QA-9021852f.csv' and expect it to be staged
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Decide row 1 of import e26b07bd-0023-4731-a283-61fe9b00c44a ('existing-donor')
+10:24:23 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e26b07bd-0023-4731-a283-61fe9b00c44a
+10:24:23 INFO  step: STEP: Read the review versions of row 1 of import e26b07bd-0023-4731-a283-61fe9b00c44a
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e26b07bd-0023-4731-a283-61fe9b00c44a/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e26b07bd-0023-4731-a283-61fe9b00c44a/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  step: STEP: Read the readiness blockers of import e26b07bd-0023-4731-a283-61fe9b00c44a {}
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e26b07bd-0023-4731-a283-61fe9b00c44a/review-blockers "HTTP/1.1 200 OK"

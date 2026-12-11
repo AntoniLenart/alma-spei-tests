@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-ec7e5633.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the import history from the navigation
+INFO     step:_decorator.py:52 STEP: Read the outcome of import e2ebc5f0-6ea2-4f9a-8e17-cc43d5d0fa2b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e2ebc5f0-6ea2-4f9a-8e17-cc43d5d0fa2b/outcome "HTTP/1.1 200 OK"

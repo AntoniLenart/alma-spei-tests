@@ -1,0 +1,6 @@
+10:24:06 INFO  step: STEP: Upload 'QA-7c44516c.csv' and expect it to be staged
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Cancel import 204219ee-342b-4858-9194-81dc3dbb17f0 with {'version': 3, 'confirmed': True}
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/204219ee-342b-4858-9194-81dc3dbb17f0/cancel "HTTP/1.1 409 Conflict"
+10:24:07 INFO  step: STEP: Read import batch 204219ee-342b-4858-9194-81dc3dbb17f0
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/204219ee-342b-4858-9194-81dc3dbb17f0 "HTTP/1.1 200 OK"

@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Julian Kobza QA-5be0e9fb-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Konstanty Plizga QA-5be0e9fb-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Blanka Żołądź QA-5be0e9fb-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Julian Kobza QA-5be0e9fb-1', 'city': 'Kraków', 'first-name': 'Julian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5be0e9fb 1', 'is-active': True, 'id': '8d8485b2-8c94-4213-86fc-5bdad084e3e1', 'version': 1, 'province': 'śląskie'}, {'entity-type': 'individual', 'name': 'Konstanty Plizga QA-5be0e9fb-2', 'city': 'Kraków', 'first-name': 'Konstanty', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5be0e9fb 1', 'is-active': True, 'id': '10336b21-0b4a-45f9-bc45-1af869ff529e', 'version': 1, 'province': 'małopolskie'}, {'entity-type': 'individual', 'name': 'Blanka Żołądź QA-5be0e9fb-3', 'city': 'Kraków', 'first-name': 'Blanka', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-5be0e9fb 1', 'is-active': True, 'id': '7558879e-0ca8-4490-9108-a3ea677585cf', 'version': 1, 'province': 'lubelskie'}] under 'Państwo QA-5be0e9fb'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 7558879e-0ca8-4490-9108-a3ea677585cf
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/7558879e-0ca8-4490-9108-a3ea677585cf/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 8d8485b2-8c94-4213-86fc-5bdad084e3e1 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/8d8485b2-8c94-4213-86fc-5bdad084e3e1/correspondence-group "HTTP/1.1 200 OK"

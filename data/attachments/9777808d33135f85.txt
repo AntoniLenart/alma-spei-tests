@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Elżbieta Wielgo QA-f708f7bb'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card a542d533-ee17-48d6-a7df-dde0f71a50fc
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/a542d533-ee17-48d6-a7df-dde0f71a50fc "HTTP/1.1 200 OK"

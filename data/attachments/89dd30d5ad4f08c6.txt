@@ -1,0 +1,4 @@
+10:24:01 INFO  step: STEP: Create donor 'Fryderyk Gryka QA-dd2a7db8-cel'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Merge donor not-a-uuid into another profile
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/not-a-uuid/merge "HTTP/1.1 404 Not Found"

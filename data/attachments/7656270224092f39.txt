@@ -1,0 +1,2 @@
+10:24:48 INFO  step: STEP: Run seed-demo with qa.admin as the audit actor
+10:24:48 INFO  orchestration: stack: seed-demo -> clojure -Srepro -M:seed-demo qa.admin

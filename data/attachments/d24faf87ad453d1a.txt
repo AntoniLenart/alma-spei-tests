@@ -1,0 +1,4 @@
+10:26:05 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:05 INFO  step: STEP: Open the import upload screen
+10:26:05 INFO  step: STEP: Choose 'QA-908816f7.csv' in the upload form
+10:26:05 INFO  step: STEP: Confirm the file's currency PLN and submit it

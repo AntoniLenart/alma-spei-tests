@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Emil Ligas QA-573054b4-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 058c9f3f-f351-4cb0-aef9-ce8c373c5c31 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/058c9f3f-f351-4cb0-aef9-ce8c373c5c31/merge "HTTP/1.1 404 Not Found"

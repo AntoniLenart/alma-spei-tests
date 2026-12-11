@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Mieszko Baka QA-5fe1528b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Igor Capała QA-5fe1528b-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor e94eb2b9-9364-477b-a4b7-c57f901368b6 into 7172e52a-a3d7-4b01-9f2d-ae86a6fcb376
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/e94eb2b9-9364-477b-a4b7-c57f901368b6/merge "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor e94eb2b9-9364-477b-a4b7-c57f901368b6
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/e94eb2b9-9364-477b-a4b7-c57f901368b6/history "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 7172e52a-a3d7-4b01-9f2d-ae86a6fcb376
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/7172e52a-a3d7-4b01-9f2d-ae86a6fcb376/history "HTTP/1.1 200 OK"

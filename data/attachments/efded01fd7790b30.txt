@@ -1,0 +1,7 @@
+10:24:04 INFO  step: STEP: Stage one row per sender for QA-9e9d9066
+10:24:04 INFO  step: STEP: Upload 'QA-9e9d9066.csv' and expect it to be staged
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Reconcile import 7c09c3a4-ab36-4cbf-9239-842da639c5a7 under {'currency': 'PLN', 'new-donor-type': None}
+10:24:04 INFO  step: STEP: Read the review versions of row 1 of import 7c09c3a4-ab36-4cbf-9239-842da639c5a7
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7c09c3a4-ab36-4cbf-9239-842da639c5a7/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7c09c3a4-ab36-4cbf-9239-842da639c5a7/reconciliation "HTTP/1.1 200 OK"

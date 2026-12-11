@@ -1,0 +1,4 @@
+10:24:25 INFO  step: STEP: Upload 'QA-8962867d.csv' and expect it to be staged
+10:24:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:25 INFO  step: STEP: Read preview 00000000-0000-4000-8000-000000000000 of import 4be3487d-d44a-4296-bb38-ce2c768a5e7a
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4be3487d-d44a-4296-bb38-ce2c768a5e7a/previews/00000000-0000-4000-8000-000000000000 "HTTP/1.1 404 Not Found"

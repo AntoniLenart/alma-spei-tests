@@ -1,0 +1,32 @@
+10:24:46 INFO  step: STEP: Upload 'QA-77d1c1b4.csv' and expect it to be staged
+10:24:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:46 INFO  step: STEP: Create donor 'Dominik Fiedorczuk QA-77d1c1b4'
+10:24:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:46 INFO  step: STEP: Decide every row of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Decide row 1 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923 ('existing-donor')
+10:24:46 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Read the review versions of row 1 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:46 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:46 INFO  step: STEP: Decide row 2 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923 ('existing-donor')
+10:24:46 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Read the review versions of row 2 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:46 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:46 INFO  step: STEP: Prepare, back up and approve import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Create a ready preview of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Prepare a preview of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Read the review versions of row 1 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:46 INFO  step: STEP: Request a preview of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923 at batch version 4
+10:24:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/preview "HTTP/1.1 201 Created"
+10:24:46 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:46 INFO  step: STEP: Request a backup receipt for preview 4f561a29-45b0-489a-944b-e6f82fd21ef5 of import 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/1dfaefce-8e4c-4a7a-be55-66b8a059e923/previews/4f561a29-45b0-489a-944b-e6f82fd21ef5/backup "HTTP/1.1 200 OK"
+10:24:46 INFO  step: STEP: Count the active donors and payments
+10:24:46 INFO  step: STEP: Read the events of import batch 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Submit an import commit
+10:24:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 409 Conflict"
+10:24:46 INFO  step: STEP: Count the active donors and payments
+10:24:46 INFO  step: STEP: Read the events of import batch 1dfaefce-8e4c-4a7a-be55-66b8a059e923
+10:24:46 INFO  step: STEP: Count the records attributed to import batch 1dfaefce-8e4c-4a7a-be55-66b8a059e923

@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Krystian Makosz QA-969f85eb'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 2db8ae58-7b92-4f07-9501-431cf6e44ce6
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/2db8ae58-7b92-4f07-9501-431cf6e44ce6 "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Open donor card 2db8ae58-7b92-4f07-9501-431cf6e44ce6
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/2db8ae58-7b92-4f07-9501-431cf6e44ce6 "HTTP/1.1 200 OK"

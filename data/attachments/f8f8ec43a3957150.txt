@@ -1,0 +1,6 @@
+10:24:01 INFO  step: STEP: Create donor 'Juliusz Uliasz QA-69b81c24'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Create donor 'Ksawery Piotrak QA-69b81c24-cel'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Merge donor 2db71de0-70ef-461e-9ed9-a54101ff28f9 into 1eee3da0-aab6-476e-9154-758aebd82de1
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/2db71de0-70ef-461e-9ed9-a54101ff28f9/merge "HTTP/1.1 200 OK"

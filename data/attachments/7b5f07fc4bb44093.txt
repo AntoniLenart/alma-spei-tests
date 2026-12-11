@@ -1,0 +1,4 @@
+10:24:16 INFO  step: STEP: Upload 'QA-23fc55f5.csv' and expect it to be staged
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Compare staged row 1/1 of import 933e6e5e-b473-4f6e-a614-d1cd837cb903 with donor 7cdc2592-52fc-46ed-9132-f6513bf3d70a
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/933e6e5e-b473-4f6e-a614-d1cd837cb903/rows/1/1/comparison?donor-id=7cdc2592-52fc-46ed-9132-f6513bf3d70a "HTTP/1.1 404 Not Found"

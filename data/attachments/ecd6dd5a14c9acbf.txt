@@ -1,0 +1,10 @@
+10:25:10 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:10 INFO  step: STEP: Create donor 'Sonia Karkut QA-c7cf8a20-1'
+10:25:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:10 INFO  step: STEP: Create donor 'Norbert Wykręt QA-c7cf8a20-2'
+10:25:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:10 INFO  step: STEP: Create donor 'Nataniel Czylok QA-c7cf8a20-3'
+10:25:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:10 INFO  step: STEP: Open the donor list
+10:25:10 INFO  step: STEP: Search donors for 'QA-c7cf8a20'
+10:25:10 INFO  step: STEP: Open the card of donor 'Sonia Karkut QA-c7cf8a20-1'

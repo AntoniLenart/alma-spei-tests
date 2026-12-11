@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6280c5e8.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import 3eaf33dd-1a36-4d42-a36a-bb17def3545f with {'confirmed': True}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/3eaf33dd-1a36-4d42-a36a-bb17def3545f/cancel "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Read import batch 3eaf33dd-1a36-4d42-a36a-bb17def3545f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/3eaf33dd-1a36-4d42-a36a-bb17def3545f "HTTP/1.1 200 OK"

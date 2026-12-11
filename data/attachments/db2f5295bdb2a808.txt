@@ -1,0 +1,23 @@
+10:24:34 INFO  step: STEP: Upload 'QA-d30f6753.csv' and expect it to be staged
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Create donor 'Patryk Przewoźna QA-d30f6753'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Decide every row of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  step: STEP: Decide row 1 of import a5585e1e-e876-49c1-b48b-cb787526968f ('existing-donor')
+10:24:34 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  step: STEP: Read the review versions of row 1 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Decide row 2 of import a5585e1e-e876-49c1-b48b-cb787526968f ('existing-donor')
+10:24:34 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  step: STEP: Read the review versions of row 2 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Create a ready preview of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  step: STEP: Prepare a preview of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  step: STEP: Read the review versions of row 1 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Request a preview of import a5585e1e-e876-49c1-b48b-cb787526968f at batch version 4
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/preview "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Request a backup receipt for preview f0959d12-bb26-4e10-be0f-5912baf14b36 of import a5585e1e-e876-49c1-b48b-cb787526968f
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a5585e1e-e876-49c1-b48b-cb787526968f/previews/f0959d12-bb26-4e10-be0f-5912baf14b36/backup "HTTP/1.1 200 OK"

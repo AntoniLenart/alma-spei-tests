@@ -1,0 +1,12 @@
+10:24:01 INFO  step: STEP: Create donor 'Olga Wiszowata QA-83c29767'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Create donor 'Ernest Kubiaczyk QA-83c29767-cel'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Merge donor e3a8f3c8-a79e-4756-865d-e87f424e1034 into another profile
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/e3a8f3c8-a79e-4756-865d-e87f424e1034/merge "HTTP/1.1 400 Bad Request"
+10:24:01 INFO  step: STEP: Merge donor e3a8f3c8-a79e-4756-865d-e87f424e1034 into another profile
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/e3a8f3c8-a79e-4756-865d-e87f424e1034/merge "HTTP/1.1 400 Bad Request"
+10:24:01 INFO  step: STEP: Open donor card e3a8f3c8-a79e-4756-865d-e87f424e1034
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e3a8f3c8-a79e-4756-865d-e87f424e1034 "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Open donor card bf214047-a335-4602-874e-02705992a67a
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/bf214047-a335-4602-874e-02705992a67a "HTTP/1.1 200 OK"

@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-0a6bb8f8.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Eliza Cylwik QA-0a6bb8f8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Snapshot import batch 9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d (version, progress, events, rows)
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Read the bank review queue {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/review "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read import batch 9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Compare staged row 1/1 of import 9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d with donor 98e7c150-56c5-4a40-a707-cb19f3865e93
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d/rows/1/1/comparison?donor-id=98e7c150-56c5-4a40-a707-cb19f3865e93 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Compare staged row 1/2 of import 9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d with donor 98e7c150-56c5-4a40-a707-cb19f3865e93
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d/rows/1/2/comparison?donor-id=98e7c150-56c5-4a40-a707-cb19f3865e93 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Snapshot import batch 9f78ae1d-4a05-4fe9-ba56-88cd0bc91f0d (version, progress, events, rows)
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables

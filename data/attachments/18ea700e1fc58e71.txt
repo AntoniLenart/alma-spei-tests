@@ -1,0 +1,6 @@
+10:24:06 INFO  step: STEP: Upload 'QA-6d870eda.csv' and expect it to be staged
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Cancel import e6acd137-8fc5-42c5-99d7-013751258dd8
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e6acd137-8fc5-42c5-99d7-013751258dd8/cancel "HTTP/1.1 200 OK"
+10:24:06 INFO  step: STEP: Cancel import e6acd137-8fc5-42c5-99d7-013751258dd8 with {'version': 3, 'confirmed': True}
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e6acd137-8fc5-42c5-99d7-013751258dd8/cancel "HTTP/1.1 409 Conflict"

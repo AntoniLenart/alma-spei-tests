@@ -1,0 +1,2 @@
+10:24:07 INFO  step: STEP: Cancel import nie-ma-takiego-importu with {'version': 1, 'confirmed': True}
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/nie-ma-takiego-importu/cancel "HTTP/1.1 404 Not Found"

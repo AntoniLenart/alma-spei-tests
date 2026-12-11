@@ -1,0 +1,36 @@
+10:24:20 INFO  step: STEP: Upload 'QA-1f02993d.csv' and expect it to be staged
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Create donor 'Szymon Buksa QA-1f02993d'
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Decide every row of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Decide row 1 of import 6cd35877-bc07-4800-baff-0ef856f493aa ('existing-donor')
+10:24:20 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Read the review versions of row 1 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Decide row 2 of import 6cd35877-bc07-4800-baff-0ef856f493aa ('existing-donor')
+10:24:20 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Read the review versions of row 2 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Commit import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Prepare, back up and approve import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Create a ready preview of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Prepare a preview of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  step: STEP: Read the review versions of row 1 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Request a preview of import 6cd35877-bc07-4800-baff-0ef856f493aa at batch version 4
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/preview "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:20 INFO  step: STEP: Request a backup receipt for preview 660803bd-0514-48b0-934f-1e0824eed8f9 of import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/previews/660803bd-0514-48b0-934f-1e0824eed8f9/backup "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Submit an import commit
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Undo committed import 6cd35877-bc07-4800-baff-0ef856f493aa
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6cd35877-bc07-4800-baff-0ef856f493aa/outcome "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Submit an undo of the latest import
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Retry failed import 6cd35877-bc07-4800-baff-0ef856f493aa (version 7) with 'QA-1f02993d.csv'
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Read the decision of row 1 of import 5956adf0-0866-4a7e-aa25-fda664168397
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5956adf0-0866-4a7e-aa25-fda664168397/rows/1/1/decision "HTTP/1.1 200 OK"

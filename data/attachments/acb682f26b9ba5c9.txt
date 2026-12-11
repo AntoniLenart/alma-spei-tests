@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Kajetan Fydrych QA-b5b2cb0f-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Anita Dzikiewicz QA-b5b2cb0f-zostaje'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 10109a6c-ad11-46d5-9b0a-eddb31a13344
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/10109a6c-ad11-46d5-9b0a-eddb31a13344/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Ask for household suggestions of donor 10109a6c-ad11-46d5-9b0a-eddb31a13344 with None
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/10109a6c-ad11-46d5-9b0a-eddb31a13344/household-suggestions "HTTP/1.1 409 Conflict"

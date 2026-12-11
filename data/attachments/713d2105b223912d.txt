@@ -1,0 +1,8 @@
+10:25:21 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:21 INFO  step: STEP: Create donor 'Sebastian Fojt QA-111be8c4'
+10:25:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:21 INFO  step: STEP: Open the donor list
+10:25:21 INFO  step: STEP: Search donors for 'QA-111be8c4'
+10:25:21 INFO  step: STEP: Open the card of donor 'Sebastian Fojt QA-111be8c4'
+10:25:22 INFO  step: STEP: Open donor card bd1dc6dc-0063-4d8c-b0d0-e72a4bfef2fe
+10:25:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/bd1dc6dc-0063-4d8c-b0d0-e72a4bfef2fe "HTTP/1.1 200 OK"

@@ -1,0 +1,5 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Eliza Pawlaczek QA-fff803fc'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read donor row d6b09653-c7bf-45f0-a9d3-3ffb112ca492
+INFO     step:_decorator.py:52 STEP: Read audit actions of donor d6b09653-c7bf-45f0-a9d3-3ffb112ca492

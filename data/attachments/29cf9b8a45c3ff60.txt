@@ -1,0 +1,12 @@
+10:26:24 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:24 INFO  step: STEP: Upload 'QA-cd36ef1c.csv' and expect it to be staged
+10:26:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:26:24 INFO  step: STEP: Create donor 'Tymon Łyczak QA-cd36ef1c'
+10:26:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:26:24 INFO  step: STEP: Archive donor 5c24bb34-72a3-476b-9e45-f9abb0bc71fb directly in the database
+10:26:24 INFO  step: STEP: Deep-link to the summary of import 61f2ba9a-ef96-4a94-a789-bcb3f8d49f75
+10:26:24 INFO  step: STEP: Wait for the import summary of 'QA-cd36ef1c.csv'
+10:26:25 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:26:25 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Nikodem Wasilewicz')
+10:26:25 INFO  step: STEP: Look up archived donors in the catalogue
+10:26:25 INFO  step: STEP: Search for 'QA-cd36ef1c' and compare with 'Tymon Łyczak QA-cd36ef1c'

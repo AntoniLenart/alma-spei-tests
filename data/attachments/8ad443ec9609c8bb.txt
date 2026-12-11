@@ -1,0 +1,33 @@
+10:24:09 INFO  step: STEP: Upload 'QA-62929e4a.csv' and expect it to be staged
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Create donor 'Oliwier Delikat QA-62929e4a'
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Decide every row of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Decide row 1 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d ('existing-donor')
+10:24:09 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Read the review versions of row 1 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Decide row 2 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d ('existing-donor')
+10:24:09 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Read the review versions of row 2 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Prepare, back up and approve import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Create a ready preview of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Prepare a preview of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  step: STEP: Read the review versions of row 1 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Request a preview of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d at batch version 4
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/preview "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:09 INFO  step: STEP: Request a backup receipt for preview b9b723b8-787b-4713-b63d-0564096e2768 of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/previews/b9b723b8-787b-4713-b63d-0564096e2768/backup "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Create donor 'Fryderyk Połom QA-62929e4a'
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:09 INFO  step: STEP: Submit an import commit
+10:24:09 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 409 Conflict"
+10:24:09 INFO  step: STEP: Read the outcome of import 01ed73f0-c8fa-4b42-ae6b-4fa822f4928d
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/01ed73f0-c8fa-4b42-ae6b-4fa822f4928d/outcome "HTTP/1.1 200 OK"
+10:24:09 INFO  step: STEP: Open donor card 0b2b9a02-466c-4e11-9750-82023733df97
+10:24:09 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0b2b9a02-466c-4e11-9750-82023733df97 "HTTP/1.1 200 OK"

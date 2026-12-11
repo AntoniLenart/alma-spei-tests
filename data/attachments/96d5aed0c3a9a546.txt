@@ -1,0 +1,17 @@
+10:25:15 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:15 INFO  step: STEP: Create donor 'Borys Gabara QA-b63362f9-1'
+10:25:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:15 INFO  step: STEP: Create donor 'Paweł Budner QA-b63362f9-2'
+10:25:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:15 INFO  step: STEP: Create donor 'Monika Koleśnik QA-b63362f9-3'
+10:25:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:15 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Borys Gabara QA-b63362f9-1', 'city': 'Kraków', 'first-name': 'Borys', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b63362f9 1', 'is-active': True, 'id': 'e3799d60-5bad-444c-b4b9-a784b8c959ce', 'version': 1, 'province': 'wielkopolskie'}, {'entity-type': 'individual', 'name': 'Paweł Budner QA-b63362f9-2', 'city': 'Kraków', 'first-name': 'Paweł', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b63362f9 1', 'is-active': True, 'id': 'abf98a8d-8402-4784-bd1e-05cb7cb1e7fe', 'version': 1, 'province': 'warmińsko-mazurskie'}] under 'Państwo QA-b63362f9'
+10:25:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:25:15 INFO  step: STEP: Open the donor list
+10:25:15 INFO  step: STEP: Search donors for 'QA-b63362f9'
+10:25:16 INFO  step: STEP: Open the card of donor 'Borys Gabara QA-b63362f9-1'
+10:25:16 INFO  step: STEP: Open the correspondence group dialog with 'Edytuj grupę'
+10:25:16 INFO  step: STEP: Untick 'Paweł Budner QA-b63362f9-2' in the correspondence group dialog
+10:25:16 INFO  step: STEP: Save the correspondence group and wait for the confirmation
+10:25:16 INFO  step: STEP: Read the correspondence group of donor abf98a8d-8402-4784-bd1e-05cb7cb1e7fe (must succeed)
+10:25:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/abf98a8d-8402-4784-bd1e-05cb7cb1e7fe/correspondence-group "HTTP/1.1 200 OK"

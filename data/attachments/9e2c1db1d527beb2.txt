@@ -1,0 +1,9 @@
+10:24:21 INFO  step: STEP: Upload 'QA-4127b4b7.csv' and expect it to be staged
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Create donor 'Monika Moroń QA-4127b4b7'
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Read user qa.admin with its local credential
+10:24:21 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import eb27d199-cda2-490a-a98d-a74fe069ac58
+10:24:21 INFO  step: STEP: Read the review versions of row 1 of import eb27d199-cda2-490a-a98d-a74fe069ac58
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/eb27d199-cda2-490a-a98d-a74fe069ac58/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/eb27d199-cda2-490a-a98d-a74fe069ac58/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Wiktor Kielczyk QA-5cde55f7'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-5cde55f7
+INFO     step:_decorator.py:52 STEP: Upload 'QA-5cde55f7.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import c32ae840-456b-47a7-acc3-163eba86f9c7 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c32ae840-456b-47a7-acc3-163eba86f9c7
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c32ae840-456b-47a7-acc3-163eba86f9c7/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c32ae840-456b-47a7-acc3-163eba86f9c7/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import c32ae840-456b-47a7-acc3-163eba86f9c7 {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c32ae840-456b-47a7-acc3-163eba86f9c7/reconciliation?queue=exact "HTTP/1.1 200 OK"

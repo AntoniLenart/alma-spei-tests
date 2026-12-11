@@ -1,0 +1,5 @@
+10:25:57 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:57 INFO  step: STEP: Open the import upload screen
+10:25:58 INFO  step: STEP: Choose 'QA-5bcd7642.csv' in the upload form
+10:25:58 INFO  step: STEP: Confirm the file's currency PLN and submit it
+10:25:58 INFO  step: STEP: Wait for the import summary of 'QA-5bcd7642.csv'

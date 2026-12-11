@@ -1,0 +1,6 @@
+10:24:22 INFO  step: STEP: Upload 'QA-2ec80ee3.csv' and expect it to be staged
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Read the review versions of row 1 of import 67b4799c-3ee2-41e1-9393-2eed4b279c02
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/67b4799c-3ee2-41e1-9393-2eed4b279c02/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:22 INFO  step: STEP: Submit a donor proposal for import 67b4799c-3ee2-41e1-9393-2eed4b279c02
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/67b4799c-3ee2-41e1-9393-2eed4b279c02/donor-proposals "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,10 @@
+10:23:56 INFO  step: STEP: Create donor 'Hubert Kapcia QA-0c873544-1'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Create donor 'Ksawery Janasik QA-0c873544-2'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Create donor 'Olgierd Drabczyk QA-0c873544-3'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Submit a new correspondence group
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 400 Bad Request"
+10:23:56 INFO  step: STEP: Read the correspondence group of donor f7a90636-f9c5-492e-bf89-02dc16d6675d (must succeed)
+10:23:56 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/f7a90636-f9c5-492e-bf89-02dc16d6675d/correspondence-group "HTTP/1.1 200 OK"

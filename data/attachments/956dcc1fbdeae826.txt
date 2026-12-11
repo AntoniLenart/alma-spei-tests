@@ -1,0 +1,8 @@
+10:24:00 INFO  step: STEP: Upload 'QA-8033a2a2.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Dominik Ułanowicz QA-8033a2a2'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 74a97f95-a0c6-4373-a839-64dc8a891ca5
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import 74a97f95-a0c6-4373-a839-64dc8a891ca5
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/74a97f95-a0c6-4373-a839-64dc8a891ca5/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/74a97f95-a0c6-4373-a839-64dc8a891ca5/rows/1/1/decision "HTTP/1.1 200 OK"

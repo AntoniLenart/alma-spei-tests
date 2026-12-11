@@ -1,0 +1,33 @@
+10:25:43 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:43 INFO  step: STEP: Upload 'QA-49940459.csv' and expect it to be staged
+10:25:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:43 INFO  step: STEP: Create donor 'Urszula Wojtiuk QA-49940459'
+10:25:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:43 INFO  step: STEP: Decide every row of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Decide row 1 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b ('existing-donor')
+10:25:43 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Read the review versions of row 1 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:43 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:43 INFO  step: STEP: Decide row 2 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b ('existing-donor')
+10:25:43 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Read the review versions of row 2 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:43 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:43 INFO  step: STEP: Commit import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Prepare, back up and approve import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Create a ready preview of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Prepare a preview of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Read the review versions of row 1 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:43 INFO  step: STEP: Request a preview of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b at batch version 4
+10:25:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/preview "HTTP/1.1 201 Created"
+10:25:43 INFO  step: STEP: Confirm a backup of the ready preview
+10:25:43 INFO  step: STEP: Request a backup receipt for preview 77764a90-7490-4b13-ab78-7b9290743367 of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/previews/77764a90-7490-4b13-ab78-7b9290743367/backup "HTTP/1.1 200 OK"
+10:25:43 INFO  step: STEP: Submit an import commit
+10:25:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:25:43 INFO  step: STEP: Open the outcome of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:43 INFO  step: STEP: Open the undo dialog
+10:25:44 INFO  step: STEP: Read the outcome of import ac356ed5-a4be-4c47-b61e-d5da1ea2e32b
+10:25:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ac356ed5-a4be-4c47-b61e-d5da1ea2e32b/outcome "HTTP/1.1 200 OK"

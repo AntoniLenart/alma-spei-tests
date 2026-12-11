@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Upload 'QA-a6e9ce16.csv' as a bank import
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import e33c35f5-1afa-438f-b844-cc13e1e24f2f {'limit': 100}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e33c35f5-1afa-438f-b844-cc13e1e24f2f/rows?limit=100 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables

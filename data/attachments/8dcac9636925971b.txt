@@ -1,0 +1,9 @@
+10:25:54 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:54 INFO  step: STEP: Upload 'QA-c76fe900.csv' and expect it to be staged
+10:25:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:54 INFO  step: STEP: Deep-link to the summary of import 5ea3e708-6e63-4b69-8b93-3b836c62c604
+10:25:54 INFO  step: STEP: Wait for the import summary of 'QA-c76fe900.csv'
+10:25:55 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:25:55 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Nicole Żyrek')
+10:25:55 INFO  step: STEP: Read the decision of row 2 of import 5ea3e708-6e63-4b69-8b93-3b836c62c604
+10:25:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5ea3e708-6e63-4b69-8b93-3b836c62c604/rows/1/2/decision "HTTP/1.1 200 OK"

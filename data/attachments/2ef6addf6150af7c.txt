@@ -1,0 +1,3 @@
+10:24:48 INFO  step: STEP: Check which of the tables ('source_observations', 'tax_identification_evidence') exist
+10:24:48 INFO  step: STEP: Read the columns of source_observations
+10:24:48 INFO  step: STEP: Read the columns of tax_identification_evidence

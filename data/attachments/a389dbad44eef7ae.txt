@@ -1,0 +1,6 @@
+10:24:06 INFO  step: STEP: Upload 'QA-b203eb1a.csv' as a tax import
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+10:24:06 INFO  step: STEP: Cancel import 34c75012-34db-4d4d-adbc-c809cb03001d
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/34c75012-34db-4d4d-adbc-c809cb03001d/cancel "HTTP/1.1 200 OK"
+10:24:06 INFO  step: STEP: Upload 'QA-b203eb1a.csv' as a master import
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"

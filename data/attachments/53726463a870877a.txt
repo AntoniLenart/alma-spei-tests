@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Oskar Lepa QA-e106a4cd'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 427e413d-ff18-4a5b-adba-7d600b27ad85
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/427e413d-ff18-4a5b-adba-7d600b27ad85 "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Open donor card 427e413d-ff18-4a5b-adba-7d600b27ad85
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/427e413d-ff18-4a5b-adba-7d600b27ad85 "HTTP/1.1 200 OK"

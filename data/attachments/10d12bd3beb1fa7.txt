@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Marianna Kołata QA-bf7c11bf'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-bf7c11bf'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Marianna Kołata QA-bf7c11bf'
+INFO     step:_decorator.py:52 STEP: Edit the donor's name to 'Marianna Kołata QA-bf7c11bf (zmieniony)' and save
+INFO     step:_decorator.py:52 STEP: Wait for the save confirmation
+INFO     step:_decorator.py:52 STEP: Open donor card 1c3c9ece-d91c-407a-a180-9e8b16ac8bc1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/1c3c9ece-d91c-407a-a180-9e8b16ac8bc1 "HTTP/1.1 200 OK"

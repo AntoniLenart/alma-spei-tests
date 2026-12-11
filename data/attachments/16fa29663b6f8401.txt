@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Stefan Judek QA-b1393aee-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Albert Budych QA-b1393aee-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Łukasz Strzelczak QA-b1393aee-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Submit a new correspondence group
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group 01d97d6f-eced-4e7e-a7c1-bb7834acc001
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/01d97d6f-eced-4e7e-a7c1-bb7834acc001 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group 01d97d6f-eced-4e7e-a7c1-bb7834acc001 at version 2
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/01d97d6f-eced-4e7e-a7c1-bb7834acc001/dissolve "HTTP/1.1 200 OK"

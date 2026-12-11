@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-c096d9d2.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import 37d15597-7f59-4420-a7b0-0f6ed3770267
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-c096d9d2.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency EUR and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Daniel Orman')
+INFO     step:_decorator.py:52 STEP: Prepare new donor 'Piotr Jezior QA-c096d9d2' for the transfer
+INFO     step:_decorator.py:52 STEP: Open the new donor form for the transfer
+INFO     step:_decorator.py:52 STEP: Fill in and save new donor 'Piotr Jezior QA-c096d9d2'

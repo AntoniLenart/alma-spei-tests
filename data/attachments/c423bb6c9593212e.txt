@@ -1,0 +1,12 @@
+10:23:57 INFO  step: STEP: Create donor 'Iwo Boś QA-92f2c3f8-1'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Dagmara Och QA-92f2c3f8-2'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Robert Sajewicz QA-92f2c3f8-3'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Iwo Boś QA-92f2c3f8-1', 'city': 'Kraków', 'first-name': 'Iwo', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-92f2c3f8 1', 'is-active': True, 'id': 'b1f917ac-a260-4c78-970e-46a221c9e9fe', 'version': 1, 'province': 'podkarpackie'}, {'entity-type': 'individual', 'name': 'Dagmara Och QA-92f2c3f8-2', 'city': 'Kraków', 'first-name': 'Dagmara', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-92f2c3f8 1', 'is-active': True, 'id': 'f44fdfbc-114a-4695-a4d4-a03ad0e62247', 'version': 1, 'province': 'świętokrzyskie'}] under 'Państwo QA-92f2c3f8'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Archive donor f44fdfbc-114a-4695-a4d4-a03ad0e62247
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/f44fdfbc-114a-4695-a4d4-a03ad0e62247/archive "HTTP/1.1 200 OK"
+10:23:57 INFO  step: STEP: Read the correspondence group of donor b1f917ac-a260-4c78-970e-46a221c9e9fe (must succeed)
+10:23:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/b1f917ac-a260-4c78-970e-46a221c9e9fe/correspondence-group "HTTP/1.1 200 OK"

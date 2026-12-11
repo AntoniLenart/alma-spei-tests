@@ -1,0 +1,5 @@
+10:24:30 INFO  step: STEP: Count rows in the canonical donor tables
+10:24:30 INFO  step: STEP: Upload 'QA-21bca8a3.csv' and expect it to be staged
+10:24:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:30 INFO  step: STEP: Read the staged rows of import batch cce290d3-79b7-4aa8-8ea8-9dbc4896fa2f
+10:24:30 INFO  step: STEP: Count rows in the canonical donor tables

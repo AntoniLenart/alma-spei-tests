@@ -1,0 +1,6 @@
+10:23:59 INFO  step: STEP: Upload 'QA-10c0d007.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Reconcile import b55f9c72-db52-4769-bfd1-471200e845d5 under {'currency': 'EUR', 'new-donor-type': None}
+10:23:59 INFO  step: STEP: Read the review versions of row 1 of import b55f9c72-db52-4769-bfd1-471200e845d5
+10:23:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b55f9c72-db52-4769-bfd1-471200e845d5/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b55f9c72-db52-4769-bfd1-471200e845d5/reconciliation "HTTP/1.1 200 OK"

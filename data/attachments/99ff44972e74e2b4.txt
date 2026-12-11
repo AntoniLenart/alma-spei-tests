@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Maks Bajko QA-2b20074d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 76d8dcb4-2372-4795-870c-289916b6658c
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/76d8dcb4-2372-4795-870c-289916b6658c "HTTP/1.1 200 OK"

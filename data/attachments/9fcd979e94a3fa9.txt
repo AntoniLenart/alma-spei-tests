@@ -1,0 +1,17 @@
+10:24:23 INFO  step: STEP: Upload 'QA-5508c452.csv' and expect it to be staged
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Create donor 'Wiktor Kuczak QA-5508c452'
+10:24:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:23 INFO  step: STEP: Decide every row of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f
+10:24:23 INFO  step: STEP: Decide row 1 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f ('existing-donor')
+10:24:23 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f
+10:24:23 INFO  step: STEP: Read the review versions of row 1 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b7f3a401-0b6e-4cad-a8e1-a9629a3e455f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/b7f3a401-0b6e-4cad-a8e1-a9629a3e455f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  step: STEP: Decide row 2 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f ('existing-donor')
+10:24:23 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f
+10:24:23 INFO  step: STEP: Read the review versions of row 2 of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b7f3a401-0b6e-4cad-a8e1-a9629a3e455f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/b7f3a401-0b6e-4cad-a8e1-a9629a3e455f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:23 INFO  step: STEP: Read the readiness blockers of import b7f3a401-0b6e-4cad-a8e1-a9629a3e455f {}
+10:24:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b7f3a401-0b6e-4cad-a8e1-a9629a3e455f/review-blockers "HTTP/1.1 200 OK"

@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Open the import upload screen
+INFO     step:_decorator.py:52 STEP: Choose 'QA-9650f050.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Confirm the file's currency EUR and submit it
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-9650f050.csv'
+INFO     step:_decorator.py:52 STEP: Read the import history {'limit': 50}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports?limit=50 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import efe34a45-8c19-4d98-a965-7f2f267275c0 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/efe34a45-8c19-4d98-a965-7f2f267275c0/reconciliation "HTTP/1.1 200 OK"

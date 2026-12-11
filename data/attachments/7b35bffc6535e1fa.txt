@@ -1,0 +1,6 @@
+10:24:30 INFO  step: STEP: Create donor '@SUM(A1:A9) QA-727fee0a'
+10:24:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:30 INFO  step: STEP: Open donor card d844f81a-c611-4972-94d7-125847b32145
+10:24:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/d844f81a-c611-4972-94d7-125847b32145 "HTTP/1.1 200 OK"
+10:24:30 INFO  step: STEP: List donors tagged QA-727fee0a
+10:24:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-727fee0a "HTTP/1.1 200 OK"

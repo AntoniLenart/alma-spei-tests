@@ -1,0 +1,37 @@
+10:24:18 INFO  step: STEP: Upload 'QA-0642c05f.csv' and expect it to be staged
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:18 INFO  step: STEP: Create donor proposal 'Wojciech Wołoszyk QA-0642c05f' for import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Propose donor 'Wojciech Wołoszyk QA-0642c05f' for import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Read the review versions of row 1 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/donor-proposals "HTTP/1.1 201 Created"
+10:24:18 INFO  step: STEP: Decide every row of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Decide row 1 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4 ('new-proposal')
+10:24:18 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Read the review versions of row 1 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Decide row 2 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4 ('new-proposal')
+10:24:18 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Read the review versions of row 2 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Commit import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Prepare, back up and approve import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Create a ready preview of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Prepare a preview of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  step: STEP: Read the review versions of row 1 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Request a preview of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4 at batch version 5
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/preview "HTTP/1.1 201 Created"
+10:24:18 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:18 INFO  step: STEP: Request a backup receipt for preview 83a25c17-4dac-4ddf-81f0-41a138060952 of import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/previews/83a25c17-4dac-4ddf-81f0-41a138060952/backup "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Submit an import commit
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Undo committed import 98f2ad9d-1c08-459e-a93f-20b29fbbd5c4
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98f2ad9d-1c08-459e-a93f-20b29fbbd5c4/outcome "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: Submit an undo of the latest import
+10:24:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+10:24:18 INFO  step: STEP: List donors tagged QA-0642c05f
+10:24:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-0642c05f "HTTP/1.1 200 OK"

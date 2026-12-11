@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Nicole Dworczak QA-7679242c-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Arkadiusz Krasa QA-7679242c-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Konstanty Kazubek QA-7679242c-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Nicole Dworczak QA-7679242c-1', 'city': 'Kraków', 'first-name': 'Nicole', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7679242c 1', 'is-active': True, 'id': '78db4e26-bd57-4cea-902e-143d25131763', 'version': 1, 'province': 'podkarpackie'}, {'entity-type': 'individual', 'name': 'Arkadiusz Krasa QA-7679242c-2', 'city': 'Kraków', 'first-name': 'Arkadiusz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7679242c 1', 'is-active': True, 'id': 'b2f41449-fcc7-4925-8260-3de87a7089a4', 'version': 1, 'province': 'podkarpackie'}] under 'Państwo QA-7679242c'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-7679242c'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Nicole Dworczak QA-7679242c-1'

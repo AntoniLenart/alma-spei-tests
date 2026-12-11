@@ -1,0 +1,8 @@
+10:24:22 INFO  step: STEP: Upload 'QA-6646969c.csv' and expect it to be staged
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Create donor 'Ernest Rej QA-6646969c'
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 224d4357-4d37-40e2-88dd-dc839e356100
+10:24:22 INFO  step: STEP: Read the review versions of row 1 of import 224d4357-4d37-40e2-88dd-dc839e356100
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/224d4357-4d37-40e2-88dd-dc839e356100/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:22 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/224d4357-4d37-40e2-88dd-dc839e356100/rows/1/1/decision "HTTP/1.1 400 Bad Request"

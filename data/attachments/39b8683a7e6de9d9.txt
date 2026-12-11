@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Stefan Młocek QA-cfc3982d-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Albert Sobuś QA-cfc3982d-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Tymon Golisz QA-cfc3982d-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor fca7dd69-9caf-4cf0-9783-2f72867f2420
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/fca7dd69-9caf-4cf0-9783-2f72867f2420/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-cfc3982d'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Stefan Młocek QA-cfc3982d-1'

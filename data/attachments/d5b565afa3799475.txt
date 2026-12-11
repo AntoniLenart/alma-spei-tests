@@ -1,0 +1,30 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Jeremi Sabak QA-e8ce378b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-e8ce378b.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 997d7a56-9a14-48b6-97e6-46bb5fc49a49 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/previews/997d7a56-9a14-48b6-97e6-46bb5fc49a49/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card e9d2de0c-93c7-4bba-94f0-0c06c9147bf1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/e9d2de0c-93c7-4bba-94f0-0c06c9147bf1 "HTTP/1.1 200 OK"

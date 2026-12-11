@@ -1,0 +1,40 @@
+10:24:19 INFO  step: STEP: Upload 'QA-7018f963.csv' and expect it to be staged
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:19 INFO  step: STEP: Create donor proposal 'Leonard Koloch QA-7018f963' for import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Propose donor 'Leonard Koloch QA-7018f963' for import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Read the review versions of row 1 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/donor-proposals "HTTP/1.1 201 Created"
+10:24:19 INFO  step: STEP: Decide every row of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Decide row 1 of import 08adbd93-f35a-4afb-9224-5e4198483da4 ('new-proposal')
+10:24:19 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Read the review versions of row 1 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Decide row 2 of import 08adbd93-f35a-4afb-9224-5e4198483da4 ('new-proposal')
+10:24:19 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Read the review versions of row 2 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Commit import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Prepare, back up and approve import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Create a ready preview of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Prepare a preview of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  step: STEP: Read the review versions of row 1 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Request a preview of import 08adbd93-f35a-4afb-9224-5e4198483da4 at batch version 5
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/preview "HTTP/1.1 201 Created"
+10:24:19 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:19 INFO  step: STEP: Request a backup receipt for preview 725846b5-eec2-4797-95cb-a23c529cd9a9 of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/previews/725846b5-eec2-4797-95cb-a23c529cd9a9/backup "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Submit an import commit
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: List donors tagged QA-7018f963
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-7018f963 "HTTP/1.1 200 OK"
+10:24:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/9574e59a-69f0-47e0-810d-e503380b85d2 "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Read the outcome of import 08adbd93-f35a-4afb-9224-5e4198483da4
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/08adbd93-f35a-4afb-9224-5e4198483da4/outcome "HTTP/1.1 200 OK"
+10:24:19 INFO  step: STEP: Submit an undo of the latest import
+10:24:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 409 Conflict"
+10:24:19 INFO  step: STEP: Open donor card 9574e59a-69f0-47e0-810d-e503380b85d2
+10:24:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/9574e59a-69f0-47e0-810d-e503380b85d2 "HTTP/1.1 200 OK"

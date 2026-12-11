@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Open the login form
+INFO     step:_decorator.py:52 STEP: Log in through the form as qa.qa-bb912ae3
+INFO     orchestration:stack.py:342 stack: tearing down
+INFO     orchestration:stack.py:108 stack: compose down -v -> docker compose -p alma-spei-tests -f /home/runner/work/alma-spei-tests/alma-spei-tests/alma-spei/infra/compose.yaml down -v --remove-orphans

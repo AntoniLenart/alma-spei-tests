@@ -1,0 +1,6 @@
+10:24:33 INFO  step: STEP: Upload 'QA-ba60bb6a.csv' and expect it to be staged
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Nela Obarzanek QA-ba60bb6a'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Look up existing payments for import f0731f56-110b-4be7-b1d4-43ab16cebc0b with [('donor-id', '009df71c-d59a-4e43-9911-5aa1315e7c77')]
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f0731f56-110b-4be7-b1d4-43ab16cebc0b/payments?donor-id=009df71c-d59a-4e43-9911-5aa1315e7c77 "HTTP/1.1 200 OK"

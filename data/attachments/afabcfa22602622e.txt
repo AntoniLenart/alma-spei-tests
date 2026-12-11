@@ -1,0 +1,8 @@
+10:24:00 INFO  step: STEP: Upload 'QA-18f26aa9.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Adrian Drela QA-18f26aa9'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 2735fda8-17cc-4fd8-80c0-5a2c2fac073f
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import 2735fda8-17cc-4fd8-80c0-5a2c2fac073f
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2735fda8-17cc-4fd8-80c0-5a2c2fac073f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/2735fda8-17cc-4fd8-80c0-5a2c2fac073f/rows/1/1/decision "HTTP/1.1 200 OK"

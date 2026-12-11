@@ -1,0 +1,4 @@
+10:24:31 INFO  step: STEP: Count rows in the canonical donor tables
+10:24:31 INFO  step: STEP: Upload 'QA-a82fb31b.csv' as a tax import
+10:24:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+10:24:31 INFO  step: STEP: Count rows in the canonical donor tables

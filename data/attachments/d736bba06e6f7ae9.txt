@@ -1,0 +1,21 @@
+10:24:06 INFO  step: STEP: Upload 'QA-cf930b87.csv' and expect it to be staged
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Create donor 'Ida Mieloch QA-cf930b87'
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Decide every row of import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  step: STEP: Decide row 1 of import 0024f095-9fc2-451a-9c20-7e1eb969185a ('existing-donor')
+10:24:06 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  step: STEP: Read the review versions of row 1 of import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0024f095-9fc2-451a-9c20-7e1eb969185a/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:06 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/0024f095-9fc2-451a-9c20-7e1eb969185a/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:06 INFO  step: STEP: Decide row 2 of import 0024f095-9fc2-451a-9c20-7e1eb969185a ('existing-donor')
+10:24:06 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  step: STEP: Read the review versions of row 2 of import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/0024f095-9fc2-451a-9c20-7e1eb969185a/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:06 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/0024f095-9fc2-451a-9c20-7e1eb969185a/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:06 INFO  step: STEP: Cancel import 0024f095-9fc2-451a-9c20-7e1eb969185a
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/0024f095-9fc2-451a-9c20-7e1eb969185a/cancel "HTTP/1.1 200 OK"
+10:24:06 INFO  step: STEP: Upload 'QA-cf930b87.csv' as a bank import
+10:24:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:06 INFO  step: STEP: Read the decision of row 1 of import 7ff2f5e4-3931-4c95-a254-7cee7e34b8ad
+10:24:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7ff2f5e4-3931-4c95-a254-7cee7e34b8ad/rows/1/1/decision "HTTP/1.1 200 OK"

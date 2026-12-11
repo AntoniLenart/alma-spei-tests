@@ -1,0 +1,2 @@
+10:24:47 INFO  step: STEP: Read the tables referenced by mailing_exports
+10:24:47 INFO  step: STEP: Read the triggers on mailing_exports

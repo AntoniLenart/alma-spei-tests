@@ -1,0 +1,11 @@
+10:23:53 INFO  step: STEP: Create donor 'Ewa Parkitny QA-f526a5d2'
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:53 INFO  step: STEP: Stage one row per sender for QA-f526a5d2
+10:23:53 INFO  step: STEP: Upload 'QA-f526a5d2.csv' and expect it to be staged
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:53 INFO  step: STEP: Reconcile import e3a58723-7dd5-4010-899c-6bfa7796f83d under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:53 INFO  step: STEP: Read the review versions of row 1 of import e3a58723-7dd5-4010-899c-6bfa7796f83d
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e3a58723-7dd5-4010-899c-6bfa7796f83d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e3a58723-7dd5-4010-899c-6bfa7796f83d/reconciliation "HTTP/1.1 200 OK"
+10:23:53 INFO  step: STEP: Read the decision of row 1 of import e3a58723-7dd5-4010-899c-6bfa7796f83d
+10:23:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e3a58723-7dd5-4010-899c-6bfa7796f83d/rows/1/1/decision "HTTP/1.1 200 OK"

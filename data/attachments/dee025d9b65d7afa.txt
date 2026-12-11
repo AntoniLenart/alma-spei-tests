@@ -1,0 +1,20 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Patryk Kucewicz QA-63086dcd-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Krystyna Jaszczyszyn QA-63086dcd-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Adrianna Maksym QA-63086dcd-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kajetan Jeszka QA-63086dcd-obok-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Przemysław Darul QA-63086dcd-obok-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Patryk Kucewicz QA-63086dcd-1', 'city': 'Kraków', 'first-name': 'Patryk', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-63086dcd 1', 'is-active': True, 'id': '7a10b93c-e9da-4521-820f-9ce863231b2d', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Krystyna Jaszczyszyn QA-63086dcd-2', 'city': 'Kraków', 'first-name': 'Krystyna', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-63086dcd 1', 'is-active': True, 'id': '6b2758f6-18a2-463d-bde1-21a3d2ddd4a0', 'version': 1, 'province': 'kujawsko-pomorskie'}] under 'Państwo QA-63086dcd'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Kajetan Jeszka QA-63086dcd-obok-1', 'city': 'Kraków', 'first-name': 'Kajetan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-63086dcd-obok 1', 'is-active': True, 'id': '3806d108-d122-4130-b9de-42f3736b847d', 'version': 1, 'province': 'zachodniopomorskie'}, {'entity-type': 'individual', 'name': 'Przemysław Darul QA-63086dcd-obok-2', 'city': 'Kraków', 'first-name': 'Przemysław', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-63086dcd-obok 1', 'is-active': True, 'id': 'ac18f482-25ae-4a78-b043-f432a6ff1e21', 'version': 1, 'province': 'kujawsko-pomorskie'}] under 'Sąsiedzi QA-63086dcd'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 6b2758f6-18a2-463d-bde1-21a3d2ddd4a0 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/6b2758f6-18a2-463d-bde1-21a3d2ddd4a0/merge "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 6b2758f6-18a2-463d-bde1-21a3d2ddd4a0 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/6b2758f6-18a2-463d-bde1-21a3d2ddd4a0/correspondence-group "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 3806d108-d122-4130-b9de-42f3736b847d (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/3806d108-d122-4130-b9de-42f3736b847d/correspondence-group "HTTP/1.1 200 OK"

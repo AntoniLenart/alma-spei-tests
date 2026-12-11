@@ -1,0 +1,6 @@
+10:23:59 INFO  step: STEP: Upload 'QA-95df7b93.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Reconcile import a02e3d72-207c-4c06-9c82-dd03928b7b2b under {'currency': 'XYZ', 'new-donor-type': None}
+10:23:59 INFO  step: STEP: Read the review versions of row 1 of import a02e3d72-207c-4c06-9c82-dd03928b7b2b
+10:23:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a02e3d72-207c-4c06-9c82-dd03928b7b2b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a02e3d72-207c-4c06-9c82-dd03928b7b2b/reconciliation "HTTP/1.1 400 Bad Request"

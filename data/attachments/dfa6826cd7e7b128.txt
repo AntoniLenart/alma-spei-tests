@@ -1,0 +1,30 @@
+10:24:07 INFO  step: STEP: Upload 'QA-cdf649bd.csv' and expect it to be staged
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:07 INFO  step: STEP: Create donor 'Szymon Opalach QA-cdf649bd'
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:07 INFO  step: STEP: Decide every row of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Decide row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924 ('existing-donor')
+10:24:07 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Read the review versions of row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  step: STEP: Decide row 2 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924 ('existing-donor')
+10:24:07 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Read the review versions of row 2 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  step: STEP: Create a ready preview of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Prepare a preview of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Read the review versions of row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  step: STEP: Request a preview of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924 at batch version 4
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/preview "HTTP/1.1 201 Created"
+10:24:07 INFO  step: STEP: Decide row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924 ('unresolved')
+10:24:07 INFO  step: STEP: Save a 'unresolved' decision for row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  step: STEP: Read the review versions of row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  step: STEP: Read the review versions of row 1 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:07 INFO  step: STEP: Request a backup receipt for preview a6a32a88-a3eb-4dfc-882f-4fe1dc9ae950 of import 02a308f3-fb0e-4b80-8229-7e9c60ae8924
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/02a308f3-fb0e-4b80-8229-7e9c60ae8924/previews/a6a32a88-a3eb-4dfc-882f-4fe1dc9ae950/backup "HTTP/1.1 409 Conflict"

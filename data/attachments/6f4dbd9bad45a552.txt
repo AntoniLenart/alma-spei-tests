@@ -1,0 +1,11 @@
+10:24:04 INFO  step: STEP: Create donor 'Krewny Odległy QA-a3772dd0'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Stage one row per sender for QA-a3772dd0
+10:24:04 INFO  step: STEP: Upload 'QA-a3772dd0.csv' and expect it to be staged
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Reconcile import a4eee5f1-71ed-412c-bf0b-bf608ae68549 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:24:04 INFO  step: STEP: Read the review versions of row 1 of import a4eee5f1-71ed-412c-bf0b-bf608ae68549
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4eee5f1-71ed-412c-bf0b-bf608ae68549/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a4eee5f1-71ed-412c-bf0b-bf608ae68549/reconciliation "HTTP/1.1 200 OK"
+10:24:04 INFO  step: STEP: List the donor proposals of import a4eee5f1-71ed-412c-bf0b-bf608ae68549 {}
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4eee5f1-71ed-412c-bf0b-bf608ae68549/donor-proposals "HTTP/1.1 200 OK"

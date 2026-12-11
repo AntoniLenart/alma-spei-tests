@@ -1,0 +1,13 @@
+10:23:52 INFO  step: STEP: Create donor 'Błażej Kazimierczuk QA-3e1c30c7'
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Create donor 'Błażej Kazimierczuk QA-3e1c30c7'
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Stage one row per sender for QA-3e1c30c7
+10:23:52 INFO  step: STEP: Upload 'QA-3e1c30c7.csv' and expect it to be staged
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Reconcile import f4403be2-bef0-46fc-91eb-3700794d1bea under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:52 INFO  step: STEP: Read the review versions of row 1 of import f4403be2-bef0-46fc-91eb-3700794d1bea
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f4403be2-bef0-46fc-91eb-3700794d1bea/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f4403be2-bef0-46fc-91eb-3700794d1bea/reconciliation "HTTP/1.1 200 OK"
+10:23:52 INFO  step: STEP: Read the decision of row 1 of import f4403be2-bef0-46fc-91eb-3700794d1bea
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f4403be2-bef0-46fc-91eb-3700794d1bea/rows/1/1/decision "HTTP/1.1 200 OK"

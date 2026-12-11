@@ -1,0 +1,14 @@
+10:25:22 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:22 INFO  step: STEP: Create donor 'Ewa Bachanek QA-3580b0b5'
+10:25:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:22 INFO  step: STEP: Create donor 'Janina Wocial QA-3580b0b5-cel'
+10:25:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:22 INFO  step: STEP: Open the donor list
+10:25:22 INFO  step: STEP: Search donors for 'QA-3580b0b5'
+10:25:23 INFO  step: STEP: Open the card of donor 'Ewa Bachanek QA-3580b0b5'
+10:25:23 INFO  step: STEP: Open the merge dialog and choose 'Janina Wocial QA-3580b0b5-cel' as the profile to keep
+10:25:23 INFO  step: STEP: Choose 'target' for every differing field
+10:25:23 INFO  step: STEP: Update donor f72c839a-1663-4068-8ea1-926051c4bd99
+10:25:23 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/f72c839a-1663-4068-8ea1-926051c4bd99 "HTTP/1.1 200 OK"
+10:25:23 INFO  step: STEP: Open donor card f72c839a-1663-4068-8ea1-926051c4bd99
+10:25:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/f72c839a-1663-4068-8ea1-926051c4bd99 "HTTP/1.1 200 OK"

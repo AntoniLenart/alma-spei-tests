@@ -1,0 +1,4 @@
+10:24:05 INFO  step: STEP: Create donor 'Paweł Masny QA-dd4aebe6-1'
+10:24:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:05 INFO  step: STEP: Ask for household suggestions of donor 9c351903-9d5a-4c05-9aec-046f4782ab27 with {'limit': 'dużo'}
+10:24:05 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/9c351903-9d5a-4c05-9aec-046f4782ab27/household-suggestions?limit=du%C5%BCo "HTTP/1.1 400 Bad Request"

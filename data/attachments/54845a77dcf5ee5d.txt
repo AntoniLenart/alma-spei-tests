@@ -1,0 +1,7 @@
+10:24:16 INFO  step: STEP: Upload 'QA-2a886e1c.csv' and expect it to be staged
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Create donor 'Sylwia Jonik QA-2a886e1c'
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Archive donor ace36c3f-cb5a-44c2-aa85-887c44297eb2 directly in the database
+10:24:16 INFO  step: STEP: Compare staged row 1/1 of import 01e6a107-ee6e-4250-b9e3-f323b13dc975 with donor ace36c3f-cb5a-44c2-aa85-887c44297eb2
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/01e6a107-ee6e-4250-b9e3-f323b13dc975/rows/1/1/comparison?donor-id=ace36c3f-cb5a-44c2-aa85-887c44297eb2 "HTTP/1.1 200 OK"

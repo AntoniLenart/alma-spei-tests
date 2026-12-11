@@ -1,0 +1,16 @@
+10:26:25 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:25 INFO  step: STEP: Upload 'QA-d8d029fd.csv' and expect it to be staged
+10:26:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:26:25 INFO  step: STEP: Create donor 'Kamila Osik QA-d8d029fd'
+10:26:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:26:25 INFO  step: STEP: Deep-link to the summary of import 6386fff9-e437-49ea-ad7b-9e5464389271
+10:26:26 INFO  step: STEP: Wait for the import summary of 'QA-d8d029fd.csv'
+10:26:26 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:26:26 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Wojciech Starek')
+10:26:26 INFO  step: STEP: Look up active donors in the catalogue
+10:26:26 INFO  step: STEP: Search for 'QA-d8d029fd' and compare with 'Kamila Osik QA-d8d029fd'
+10:26:27 INFO  step: STEP: Assign the transfer to the compared donor
+10:26:27 INFO  step: STEP: Answer the payment question (PLN, new)
+10:26:27 INFO  step: STEP: Wait for the import summary of 'QA-d8d029fd.csv'
+10:26:27 INFO  step: STEP: Read the decision of row 1 of import 6386fff9-e437-49ea-ad7b-9e5464389271
+10:26:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6386fff9-e437-49ea-ad7b-9e5464389271/rows/1/1/decision "HTTP/1.1 200 OK"

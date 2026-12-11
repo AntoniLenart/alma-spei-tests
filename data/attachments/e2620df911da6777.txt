@@ -1,0 +1,6 @@
+10:24:01 INFO  step: STEP: Create donor 'Franciszek Madzia QA-09b07da9'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Merge donor c6e34736-d947-4db3-b72a-459218f4267d into another profile
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/c6e34736-d947-4db3-b72a-459218f4267d/merge "HTTP/1.1 400 Bad Request"
+10:24:01 INFO  step: STEP: Open donor card c6e34736-d947-4db3-b72a-459218f4267d
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c6e34736-d947-4db3-b72a-459218f4267d "HTTP/1.1 200 OK"

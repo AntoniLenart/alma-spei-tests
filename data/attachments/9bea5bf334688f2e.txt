@@ -1,0 +1,2 @@
+10:24:48 INFO  step: STEP: Read the tables referenced by source_observations
+10:24:48 INFO  step: STEP: Read the triggers on source_observations

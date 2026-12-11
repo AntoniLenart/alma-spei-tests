@@ -1,0 +1,10 @@
+10:23:56 INFO  step: STEP: Create donor 'Alan Kamyk QA-a92b9660-1'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Create donor 'Jan Latek QA-a92b9660-2'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Create donor 'Ida Aleksa QA-a92b9660-3'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Alan Kamyk QA-a92b9660-1', 'city': 'Kraków', 'first-name': 'Alan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-a92b9660 1', 'is-active': True, 'id': '9e556f69-75cd-4b5e-b902-55399b59cf38', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Jan Latek QA-a92b9660-2', 'city': 'Kraków', 'first-name': 'Jan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-a92b9660 1', 'is-active': True, 'id': '1c811791-ef78-4bff-9b0e-c72981e81de8', 'version': 1, 'province': 'pomorskie'}] under 'Państwo QA-a92b9660'
+10:23:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:56 INFO  step: STEP: Update correspondence group 826a58f4-34ca-40ae-8604-36d670511617
+10:23:56 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/826a58f4-34ca-40ae-8604-36d670511617 "HTTP/1.1 400 Bad Request"

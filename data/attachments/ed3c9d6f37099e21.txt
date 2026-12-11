@@ -1,0 +1,4 @@
+10:24:05 INFO  step: STEP: Upload 'QA-d08158b0.csv' as a bank import
+10:24:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+10:24:05 INFO  step: STEP: Cancel import c24230f2-5632-462d-8100-6f7c10089f3e
+10:24:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c24230f2-5632-462d-8100-6f7c10089f3e/cancel "HTTP/1.1 200 OK"

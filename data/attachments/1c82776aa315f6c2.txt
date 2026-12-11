@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Franciszek Madzia QA-09b07da9'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor c6e34736-d947-4db3-b72a-459218f4267d into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/c6e34736-d947-4db3-b72a-459218f4267d/merge "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Open donor card c6e34736-d947-4db3-b72a-459218f4267d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/c6e34736-d947-4db3-b72a-459218f4267d "HTTP/1.1 200 OK"

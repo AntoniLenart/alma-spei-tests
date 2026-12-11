@@ -1,0 +1,5 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Open the import upload screen
+INFO     step:_decorator.py:52 STEP: Choose the document type 'master'
+INFO     step:_decorator.py:52 STEP: Choose 'QA-c3aa2fac.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Send the file for a format check and wait for its report

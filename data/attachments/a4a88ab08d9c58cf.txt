@@ -1,0 +1,9 @@
+10:24:22 INFO  step: STEP: Upload 'QA-05e1d7cb.csv' and expect it to be staged
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Create donor 'Kaja Wiekiera QA-05e1d7cb'
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Read user qa.admin with its local credential
+10:24:22 INFO  step: STEP: Read the review versions of row 1 of import dbbf52e6-1433-4715-976d-9c6190aaa5bc
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/dbbf52e6-1433-4715-976d-9c6190aaa5bc/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:22 INFO  step: STEP: Submit a decision payload for row 1 of import dbbf52e6-1433-4715-976d-9c6190aaa5bc
+10:24:22 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/dbbf52e6-1433-4715-976d-9c6190aaa5bc/rows/1/1/decision "HTTP/1.1 400 Bad Request"

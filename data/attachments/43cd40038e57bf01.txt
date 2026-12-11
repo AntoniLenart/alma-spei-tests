@@ -1,0 +1,2 @@
+10:24:03 INFO  step: STEP: Create donor 'Gabriel Gospodarek QA-2986849f'
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"

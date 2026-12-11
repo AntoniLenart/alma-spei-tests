@@ -1,0 +1,18 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Justyna Pałęga QA-5c1cf3a3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Elżbieta Osojca QA-5c1cf3a3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-5c1cf3a3
+INFO     step:_decorator.py:52 STEP: Upload 'QA-5c1cf3a3.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import fda81c7e-e939-4ddd-8cfa-227de83fa9ed ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import fda81c7e-e939-4ddd-8cfa-227de83fa9ed
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fda81c7e-e939-4ddd-8cfa-227de83fa9ed
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda81c7e-e939-4ddd-8cfa-227de83fa9ed/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/fda81c7e-e939-4ddd-8cfa-227de83fa9ed/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Reconcile import fda81c7e-e939-4ddd-8cfa-227de83fa9ed under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fda81c7e-e939-4ddd-8cfa-227de83fa9ed
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda81c7e-e939-4ddd-8cfa-227de83fa9ed/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fda81c7e-e939-4ddd-8cfa-227de83fa9ed/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import fda81c7e-e939-4ddd-8cfa-227de83fa9ed
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda81c7e-e939-4ddd-8cfa-227de83fa9ed/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,3 @@
+10:26:47 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:47 INFO  step: STEP: Create donor 'Tadeusz Oleszko QA-9bac5a22'
+10:26:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"

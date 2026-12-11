@@ -1,0 +1,11 @@
+10:23:51 INFO  step: STEP: Create donor 'Aleks Halama QA-e7167c69'
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Stage one row per sender for QA-e7167c69
+10:23:52 INFO  step: STEP: Upload 'QA-e7167c69.csv' and expect it to be staged
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:52 INFO  step: STEP: Reconcile import 659ad648-8be1-4ba2-8c8a-de55e9526560 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+10:23:52 INFO  step: STEP: Read the review versions of row 1 of import 659ad648-8be1-4ba2-8c8a-de55e9526560
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/659ad648-8be1-4ba2-8c8a-de55e9526560/rows/1/1/decision "HTTP/1.1 200 OK"
+10:23:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/659ad648-8be1-4ba2-8c8a-de55e9526560/reconciliation "HTTP/1.1 200 OK"
+10:23:52 INFO  step: STEP: Read the decision of row 1 of import 659ad648-8be1-4ba2-8c8a-de55e9526560
+10:23:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/659ad648-8be1-4ba2-8c8a-de55e9526560/rows/1/1/decision "HTTP/1.1 200 OK"

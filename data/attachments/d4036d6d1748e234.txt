@@ -1,0 +1,6 @@
+10:24:17 INFO  step: STEP: Create donor 'Elżbieta Majtczak QA-cb59866c'
+10:24:17 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:17 INFO  step: STEP: Upload 'QA-cb59866c.csv' as a bank import
+10:24:17 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+10:24:17 INFO  step: STEP: Compare staged row 1/1 of import 7c3b3d52-1551-4549-9395-4b7b6818c519 with donor 364e3d9f-8ba4-4312-a37f-848a4daa1001
+10:24:17 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7c3b3d52-1551-4549-9395-4b7b6818c519/rows/1/1/comparison?donor-id=364e3d9f-8ba4-4312-a37f-848a4daa1001 "HTTP/1.1 409 Conflict"

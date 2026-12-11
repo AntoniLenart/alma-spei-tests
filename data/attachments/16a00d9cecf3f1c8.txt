@@ -1,0 +1,12 @@
+10:25:05 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:05 INFO  step: STEP: Create account qa.7616af25776e
+10:25:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+10:25:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+10:25:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+10:25:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+10:25:06 INFO  step: STEP: Open the account management panel
+10:25:06 INFO  step: STEP: Reset the password of qa.7616af25776e through the panel
+10:25:06 INFO  step: STEP: Accept the next browser confirmation
+10:25:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+10:25:07 INFO  step: STEP: Deactivate account bc6c0f81-2a32-46fa-ae6d-16d9446265b7
+10:25:07 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/bc6c0f81-2a32-46fa-ae6d-16d9446265b7 "HTTP/1.1 200 OK"

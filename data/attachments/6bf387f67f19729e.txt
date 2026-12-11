@@ -1,0 +1,4 @@
+10:24:05 INFO  step: STEP: Create donor 'Ignacy Prasek QA-f608fb3d-1'
+10:24:05 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:05 INFO  step: STEP: Ask for household suggestions of donor 6b22bdba-3258-4655-92ae-522406bf83b0 with {'limit': -1}
+10:24:05 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/6b22bdba-3258-4655-92ae-522406bf83b0/household-suggestions?limit=-1 "HTTP/1.1 400 Bad Request"

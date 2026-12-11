@@ -1,0 +1,1 @@
+10:26:45 INFO  step: STEP: Hand the API session's cookies to the browser

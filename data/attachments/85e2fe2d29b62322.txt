@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Dominik Gryszkiewicz QA-7132a398-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Wiktor Gogol QA-7132a398-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Krystian Kandora QA-7132a398-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Dominik Gryszkiewicz QA-7132a398-1', 'city': 'Kraków', 'first-name': 'Dominik', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7132a398 1', 'is-active': True, 'id': '89b61df9-17fb-4e9d-b126-5df862035893', 'version': 1, 'province': 'śląskie'}, {'entity-type': 'individual', 'name': 'Wiktor Gogol QA-7132a398-2', 'city': 'Kraków', 'first-name': 'Wiktor', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7132a398 1', 'is-active': True, 'id': '2fd8bd7d-e7b8-4e40-b351-947e249cbc7a', 'version': 1, 'province': 'lubelskie'}] under 'Państwo QA-7132a398'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group 8ce46113-123f-42fc-9896-309d05ea5470
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/8ce46113-123f-42fc-9896-309d05ea5470 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Update correspondence group 8ce46113-123f-42fc-9896-309d05ea5470
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/8ce46113-123f-42fc-9896-309d05ea5470 "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group 8ce46113-123f-42fc-9896-309d05ea5470 at version 1
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/8ce46113-123f-42fc-9896-309d05ea5470/dissolve "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 89b61df9-17fb-4e9d-b126-5df862035893 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/89b61df9-17fb-4e9d-b126-5df862035893/correspondence-group "HTTP/1.1 200 OK"

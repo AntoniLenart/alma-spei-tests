@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-7c44516c.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import 204219ee-342b-4858-9194-81dc3dbb17f0 with {'version': 3, 'confirmed': True}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/204219ee-342b-4858-9194-81dc3dbb17f0/cancel "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Read import batch 204219ee-342b-4858-9194-81dc3dbb17f0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/204219ee-342b-4858-9194-81dc3dbb17f0 "HTTP/1.1 200 OK"

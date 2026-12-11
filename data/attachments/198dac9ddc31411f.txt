@@ -1,0 +1,10 @@
+10:24:00 INFO  step: STEP: Upload 'QA-55bca557.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Sandra Litewka QA-55bca557'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ff6dc86d-49a9-4550-867b-dfce928d947c
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import ff6dc86d-49a9-4550-867b-dfce928d947c
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ff6dc86d-49a9-4550-867b-dfce928d947c/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ff6dc86d-49a9-4550-867b-dfce928d947c/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+10:24:00 INFO  step: STEP: Read the decision of row 1 of import ff6dc86d-49a9-4550-867b-dfce928d947c
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ff6dc86d-49a9-4550-867b-dfce928d947c/rows/1/1/decision "HTTP/1.1 200 OK"

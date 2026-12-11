@@ -1,0 +1,38 @@
+10:25:19 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:19 INFO  step: STEP: Upload 'QA-ae97af72.csv' and expect it to be staged
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:19 INFO  step: STEP: Create donor 'Olga Lizoń QA-ae97af72'
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:19 INFO  step: STEP: Decide every row of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Decide row 1 of import f962a54e-b072-4d1a-860c-dc1223c0c52f ('existing-donor')
+10:25:19 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Read the review versions of row 1 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:19 INFO  step: STEP: Decide row 2 of import f962a54e-b072-4d1a-860c-dc1223c0c52f ('existing-donor')
+10:25:19 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Read the review versions of row 2 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:25:19 INFO  step: STEP: Commit import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Prepare, back up and approve import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Create a ready preview of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Prepare a preview of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  step: STEP: Read the review versions of row 1 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:25:19 INFO  step: STEP: Request a preview of import f962a54e-b072-4d1a-860c-dc1223c0c52f at batch version 4
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/preview "HTTP/1.1 201 Created"
+10:25:19 INFO  step: STEP: Confirm a backup of the ready preview
+10:25:19 INFO  step: STEP: Request a backup receipt for preview 9f646251-9434-439b-82c0-a28525748cc3 of import f962a54e-b072-4d1a-860c-dc1223c0c52f
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f962a54e-b072-4d1a-860c-dc1223c0c52f/previews/9f646251-9434-439b-82c0-a28525748cc3/backup "HTTP/1.1 200 OK"
+10:25:19 INFO  step: STEP: Submit an import commit
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:25:19 INFO  step: STEP: Create donor 'Aleksander Sieradzan QA-ae97af72-cel'
+10:25:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:19 INFO  step: STEP: Open the donor list
+10:25:20 INFO  step: STEP: Search donors for 'QA-ae97af72'
+10:25:20 INFO  step: STEP: Open the card of donor 'Olga Lizoń QA-ae97af72'
+10:25:20 INFO  step: STEP: Open the merge dialog and choose 'Aleksander Sieradzan QA-ae97af72-cel' as the profile to keep
+10:25:20 INFO  step: STEP: Choose 'target' for every differing field
+10:25:21 INFO  step: STEP: Open donor card 701209d9-b995-47a8-be20-100cda279fc4
+10:25:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/701209d9-b995-47a8-be20-100cda279fc4 "HTTP/1.1 200 OK"

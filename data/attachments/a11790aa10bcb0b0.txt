@@ -1,0 +1,2 @@
+10:24:47 INFO  step: STEP: Check which of the tables ['mailing_exports'] exist
+10:24:47 INFO  step: STEP: Read the columns of mailing_exports

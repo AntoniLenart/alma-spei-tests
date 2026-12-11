@@ -1,0 +1,10 @@
+10:24:00 INFO  step: STEP: Upload 'QA-c19b7a07.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Oliwier Idzi QA-c19b7a07'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 3bbea9c0-9032-4a94-87be-4a1ad664a1d6
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import 3bbea9c0-9032-4a94-87be-4a1ad664a1d6
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/3bbea9c0-9032-4a94-87be-4a1ad664a1d6/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/3bbea9c0-9032-4a94-87be-4a1ad664a1d6/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+10:24:00 INFO  step: STEP: Read the decision of row 1 of import 3bbea9c0-9032-4a94-87be-4a1ad664a1d6
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/3bbea9c0-9032-4a94-87be-4a1ad664a1d6/rows/1/1/decision "HTTP/1.1 200 OK"

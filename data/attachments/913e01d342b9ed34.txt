@@ -1,0 +1,10 @@
+10:23:57 INFO  step: STEP: Create donor 'Norbert Gogół QA-27bb9d09-1'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Kornel Klupś QA-27bb9d09-2'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Create donor 'Wojciech Kopiczko QA-27bb9d09-3'
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:57 INFO  step: STEP: Update correspondence group 00000000-0000-4000-8000-000000000000
+10:23:57 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/00000000-0000-4000-8000-000000000000 "HTTP/1.1 404 Not Found"
+10:23:57 INFO  step: STEP: Dissolve correspondence group 00000000-0000-4000-8000-000000000000 at version 1
+10:23:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/00000000-0000-4000-8000-000000000000/dissolve "HTTP/1.1 404 Not Found"

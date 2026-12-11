@@ -1,0 +1,5 @@
+10:26:39 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:39 INFO  step: STEP: Open the import upload screen
+10:26:39 INFO  step: STEP: Choose the document type 'master'
+10:26:39 INFO  step: STEP: Choose 'QA-c3aa2fac.csv' in the upload form
+10:26:39 INFO  step: STEP: Send the file for a format check and wait for its report

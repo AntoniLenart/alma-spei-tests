@@ -1,0 +1,6 @@
+10:24:29 INFO  step: STEP: Create donor '+48 600 100 200 QA-92419c0b'
+10:24:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:30 INFO  step: STEP: Open donor card 54d856b2-7d0d-44b4-ab90-3f725796d4f6
+10:24:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/54d856b2-7d0d-44b4-ab90-3f725796d4f6 "HTTP/1.1 200 OK"
+10:24:30 INFO  step: STEP: List donors tagged QA-92419c0b
+10:24:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-92419c0b "HTTP/1.1 200 OK"

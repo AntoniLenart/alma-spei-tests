@@ -1,0 +1,4 @@
+10:24:34 INFO  step: STEP: Create donor 'Radosław Piórek QA-88e4ea3c'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Archive donor bd07631d-ef64-48b7-a438-9c1c048b1c31
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/bd07631d-ef64-48b7-a438-9c1c048b1c31/archive "HTTP/1.1 200 OK"

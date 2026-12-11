@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Kornelia Karsznia QA-55b7a984-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kornel Prokopczuk QA-55b7a984-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Nataniel Goliszek QA-55b7a984-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Kornelia Karsznia QA-55b7a984-1', 'city': 'Kraków', 'first-name': 'Kornelia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-55b7a984 1', 'is-active': True, 'id': 'eab23957-ad75-44c0-a7f5-2fc10ab3d1ea', 'version': 1, 'province': 'łódzkie'}, {'entity-type': 'individual', 'name': 'Kornel Prokopczuk QA-55b7a984-2', 'city': 'Kraków', 'first-name': 'Kornel', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-55b7a984 1', 'is-active': True, 'id': 'c5d744a8-94d2-4f9f-ad7d-d8949e8017e6', 'version': 1, 'province': 'opolskie'}] under 'Państwo QA-55b7a984'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor eab23957-ad75-44c0-a7f5-2fc10ab3d1ea
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/eab23957-ad75-44c0-a7f5-2fc10ab3d1ea/history "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor c5d744a8-94d2-4f9f-ad7d-d8949e8017e6
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/c5d744a8-94d2-4f9f-ad7d-d8949e8017e6/history "HTTP/1.1 200 OK"

@@ -1,0 +1,17 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.2a311eaf674b
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Nataniel Gortat QA-209f7714-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Sara Gerlach QA-209f7714-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Ada Maślach QA-209f7714-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Submit a new correspondence group
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 4a07f99b-5723-443e-be22-b5035f95350c
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/4a07f99b-5723-443e-be22-b5035f95350c/correspondence-group "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Deactivate account fbaf6b88-663e-4743-aa4a-1d9acb7e6b8b
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/fbaf6b88-663e-4743-aa4a-1d9acb7e6b8b "HTTP/1.1 200 OK"

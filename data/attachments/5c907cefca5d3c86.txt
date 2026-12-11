@@ -1,0 +1,17 @@
+10:24:33 INFO  step: STEP: Upload 'QA-3eeb7a88.csv' and expect it to be staged
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Michał Fąferek QA-3eeb7a88'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Decide every row of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22
+10:24:33 INFO  step: STEP: Decide row 1 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22 ('existing-donor')
+10:24:33 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22
+10:24:33 INFO  step: STEP: Read the review versions of row 1 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Decide row 2 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22 ('existing-donor')
+10:24:34 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22
+10:24:34 INFO  step: STEP: Read the review versions of row 2 of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Read the review history of import ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22 {}
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ddc5aa4a-a1ec-4f7c-ab5f-ac531f771d22/review-events "HTTP/1.1 200 OK"

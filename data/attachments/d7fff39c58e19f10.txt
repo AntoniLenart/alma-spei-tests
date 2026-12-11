@@ -1,0 +1,2 @@
+10:25:57 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:57 INFO  step: STEP: Open the import upload screen

@@ -1,0 +1,16 @@
+10:24:33 INFO  step: STEP: Create donor 'Ryszard Fedorczyk QA-b10dbf8c-1'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Cyprian Młot QA-b10dbf8c-2'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Create donor 'Borys Musiolik QA-b10dbf8c-3'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Ryszard Fedorczyk QA-b10dbf8c-1', 'city': 'Kraków', 'first-name': 'Ryszard', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b10dbf8c 1', 'is-active': True, 'id': '8bc1bab9-bbf3-4eec-aa76-f7980ee5a236', 'version': 1, 'province': 'łódzkie'}, {'entity-type': 'individual', 'name': 'Cyprian Młot QA-b10dbf8c-2', 'city': 'Kraków', 'first-name': 'Cyprian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b10dbf8c 1', 'is-active': True, 'id': '8ec19989-d989-4740-9e71-2a81c010ccce', 'version': 1, 'province': 'świętokrzyskie'}] under 'Państwo QA-b10dbf8c'
+10:24:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:24:33 INFO  step: STEP: Read the correspondence group of donor 8bc1bab9-bbf3-4eec-aa76-f7980ee5a236
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/8bc1bab9-bbf3-4eec-aa76-f7980ee5a236/correspondence-group "HTTP/1.1 200 OK"
+10:24:33 INFO  step: STEP: Read the correspondence group of donor 361bcd21-05d0-45df-88b8-05814fa5a180
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/361bcd21-05d0-45df-88b8-05814fa5a180/correspondence-group "HTTP/1.1 200 OK"
+10:24:33 INFO  step: STEP: Ask for household suggestions of donor 361bcd21-05d0-45df-88b8-05814fa5a180 with None
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/361bcd21-05d0-45df-88b8-05814fa5a180/household-suggestions "HTTP/1.1 200 OK"
+10:24:33 INFO  step: STEP: Read the change history of donor 8bc1bab9-bbf3-4eec-aa76-f7980ee5a236
+10:24:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/8bc1bab9-bbf3-4eec-aa76-f7980ee5a236/history "HTTP/1.1 200 OK"

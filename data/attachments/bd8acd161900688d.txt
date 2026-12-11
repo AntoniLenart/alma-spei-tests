@@ -1,0 +1,30 @@
+10:24:08 INFO  step: STEP: Create donor 'Jeremi Sabak QA-e8ce378b'
+10:24:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:08 INFO  step: STEP: Upload 'QA-e8ce378b.csv' and expect it to be staged
+10:24:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:08 INFO  step: STEP: Decide every row of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Decide row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 ('existing-donor')
+10:24:08 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Read the review versions of row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:08 INFO  step: STEP: Decide row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 ('existing-donor')
+10:24:08 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Read the review versions of row 2 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:08 INFO  step: STEP: Commit import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Prepare, back up and approve import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Create a ready preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Prepare a preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  step: STEP: Read the review versions of row 1 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:08 INFO  step: STEP: Request a preview of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0 at batch version 4
+10:24:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/preview "HTTP/1.1 201 Created"
+10:24:08 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:08 INFO  step: STEP: Request a backup receipt for preview 997d7a56-9a14-48b6-97e6-46bb5fc49a49 of import 869ac494-c00a-4a62-a89a-0a5d229e1bd0
+10:24:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/869ac494-c00a-4a62-a89a-0a5d229e1bd0/previews/997d7a56-9a14-48b6-97e6-46bb5fc49a49/backup "HTTP/1.1 200 OK"
+10:24:08 INFO  step: STEP: Submit an import commit
+10:24:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:08 INFO  step: STEP: Open donor card e9d2de0c-93c7-4bba-94f0-0c06c9147bf1
+10:24:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e9d2de0c-93c7-4bba-94f0-0c06c9147bf1 "HTTP/1.1 200 OK"

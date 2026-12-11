@@ -1,0 +1,6 @@
+10:24:10 INFO  step: STEP: Count rows in the canonical donor tables
+10:24:10 INFO  step: STEP: Upload 'QA-6e928368-extra-column+flipped-byte.csv' as a bank import
+10:24:10 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:10 INFO  step: STEP: Read staged rows of import 9b4e7413-266e-450d-a193-2ddf20268b0a {'limit': 100, 'offset': 0}
+10:24:10 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/9b4e7413-266e-450d-a193-2ddf20268b0a/rows?limit=100&offset=0 "HTTP/1.1 200 OK"
+10:24:10 INFO  step: STEP: Count rows in the canonical donor tables

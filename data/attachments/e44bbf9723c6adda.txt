@@ -1,0 +1,6 @@
+10:24:29 INFO  step: STEP: Create donor '=HYPERLINK("http://example.invalid","kliknij") QA-690de1f7'
+10:24:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:29 INFO  step: STEP: Open donor card edd16163-5af7-4922-80dd-e4db683e3bc2
+10:24:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/edd16163-5af7-4922-80dd-e4db683e3bc2 "HTTP/1.1 200 OK"
+10:24:29 INFO  step: STEP: List donors tagged QA-690de1f7
+10:24:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-690de1f7 "HTTP/1.1 200 OK"

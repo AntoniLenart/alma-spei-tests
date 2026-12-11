@@ -1,0 +1,7 @@
+10:24:45 INFO  step: STEP: Create donor 'Olga Komisarczyk QA-c9b13fa0'
+10:24:45 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:45 INFO  step: STEP: Update donor 629fe7fb-46a6-4460-acf1-d0fe331d557c
+10:24:45 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/629fe7fb-46a6-4460-acf1-d0fe331d557c "HTTP/1.1 200 OK"
+10:24:45 INFO  step: STEP: Read donor row 629fe7fb-46a6-4460-acf1-d0fe331d557c
+10:24:45 INFO  step: STEP: Read audit actions of donor 629fe7fb-46a6-4460-acf1-d0fe331d557c
+10:24:45 INFO  step: STEP: Read fields changed by 'update' events of donor 629fe7fb-46a6-4460-acf1-d0fe331d557c

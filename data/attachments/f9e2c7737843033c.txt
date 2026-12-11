@@ -1,0 +1,11 @@
+10:25:55 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:55 INFO  step: STEP: Upload 'QA-bf54d439.csv' and expect it to be staged
+10:25:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:55 INFO  step: STEP: Create donor 'Natasza Cecot QA-bf54d439'
+10:25:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:55 INFO  step: STEP: Deep-link to the summary of import bb3784c3-6018-4b6d-845f-6868bb9f8f47
+10:25:55 INFO  step: STEP: Wait for the import summary of 'QA-bf54d439.csv'
+10:25:55 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:25:56 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Paweł Buś')
+10:25:56 INFO  step: STEP: Look up active donors in the catalogue
+10:25:56 INFO  step: STEP: Search for 'QA-bf54d439' and compare with 'Natasza Cecot QA-bf54d439'

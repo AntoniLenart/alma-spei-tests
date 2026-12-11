@@ -1,0 +1,2 @@
+10:24:45 INFO  step: STEP: Read the columns of correspondence_groups
+10:24:45 INFO  step: STEP: Read the tables referenced by correspondence_groups

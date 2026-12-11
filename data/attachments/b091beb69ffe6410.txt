@@ -1,0 +1,4 @@
+10:24:00 INFO  step: STEP: Create donor 'Olgierd Melcer QA-2df4f19c'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: List donors tagged QA-2DF4F19C
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-2DF4F19C "HTTP/1.1 200 OK"

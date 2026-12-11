@@ -1,0 +1,6 @@
+10:24:16 INFO  step: STEP: Upload 'QA-9fc51983.csv' and expect it to be staged
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Create donor 'Tymoteusz Smykla QA-9fc51983'
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:16 INFO  step: STEP: Compare staged row 1/1 of import 44500c2f-2cb0-40cd-9365-5dda9b798a04 with donor None
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/44500c2f-2cb0-40cd-9365-5dda9b798a04/rows/1/1/comparison "HTTP/1.1 400 Bad Request"

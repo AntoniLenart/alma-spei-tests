@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-38ca79af.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the bank review queue {'limit': 100}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/review?limit=100 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read import batch aaebbe2b-1a61-4da6-99c1-1ec98aa7b9a1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/aaebbe2b-1a61-4da6-99c1-1ec98aa7b9a1 "HTTP/1.1 404 Not Found"

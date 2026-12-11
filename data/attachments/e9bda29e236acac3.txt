@@ -1,0 +1,11 @@
+10:24:34 INFO  step: STEP: Create donor 'Szymon Glenc QA-231c0f15'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Stage one row per sender for QA-231c0f15
+10:24:34 INFO  step: STEP: Upload 'QA-231c0f15.csv' and expect it to be staged
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Reconcile import ae6926ca-93a2-4a47-8bc3-513f261fe6e8 under {'currency': 'PLN', 'new-donor-type': None}
+10:24:34 INFO  step: STEP: Read the review versions of row 1 of import ae6926ca-93a2-4a47-8bc3-513f261fe6e8
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ae6926ca-93a2-4a47-8bc3-513f261fe6e8/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/ae6926ca-93a2-4a47-8bc3-513f261fe6e8/reconciliation "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Read the reconciliation report of import ae6926ca-93a2-4a47-8bc3-513f261fe6e8 {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ae6926ca-93a2-4a47-8bc3-513f261fe6e8/reconciliation?queue=exact "HTTP/1.1 200 OK"

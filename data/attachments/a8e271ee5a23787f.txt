@@ -1,0 +1,4 @@
+10:24:16 INFO  step: STEP: Upload 'QA-5e2a0be9.csv' as a bank import
+10:24:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+10:24:16 INFO  step: STEP: Read the bank review queue {}
+10:24:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/review "HTTP/1.1 200 OK"

@@ -1,0 +1,2 @@
+10:26:15 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:15 INFO  step: STEP: Wait until signed in as QA Admin

@@ -1,0 +1,2 @@
+10:24:34 INFO  step: STEP: Create donor 'Janina Bojczuk QA-8e6a10b3'
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"

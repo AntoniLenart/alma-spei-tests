@@ -1,0 +1,11 @@
+10:24:42 INFO  step: STEP: Create account qa.1a3ac42812da
+10:24:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+10:24:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+10:24:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+10:24:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+10:24:43 INFO  step: STEP: Count live sessions of user 1d24d81f-eb46-486a-9e6a-248fd1b646b0
+10:24:43 INFO  step: STEP: Log out
+10:24:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/logout "HTTP/1.1 200 OK"
+10:24:43 INFO  step: STEP: Count live sessions of user 1d24d81f-eb46-486a-9e6a-248fd1b646b0
+10:24:43 INFO  step: STEP: Deactivate account 1d24d81f-eb46-486a-9e6a-248fd1b646b0
+10:24:43 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/1d24d81f-eb46-486a-9e6a-248fd1b646b0 "HTTP/1.1 200 OK"

@@ -1,0 +1,38 @@
+10:24:01 INFO  step: STEP: Upload 'QA-73749591.csv' and expect it to be staged
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Create donor 'Maurycy Dyja QA-73749591'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Decide every row of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Decide row 1 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d ('existing-donor')
+10:24:01 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Read the review versions of row 1 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:01 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Decide row 2 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d ('existing-donor')
+10:24:01 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Read the review versions of row 2 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:01 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Commit import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Prepare, back up and approve import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Create a ready preview of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Prepare a preview of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  step: STEP: Read the review versions of row 1 of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Request a preview of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d at batch version 4
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/preview "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:01 INFO  step: STEP: Request a backup receipt for preview 0ab87a35-8ce2-4641-92ff-c9f6f9dc369d of import 45c23b97-e2d6-4fb6-b7e7-56484344c37d
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/45c23b97-e2d6-4fb6-b7e7-56484344c37d/previews/0ab87a35-8ce2-4641-92ff-c9f6f9dc369d/backup "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Submit an import commit
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Create donor 'Natan Romankiewicz QA-73749591-cel'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Open donor card 742594bb-f4d0-4558-9fd2-254826bc9d54
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/742594bb-f4d0-4558-9fd2-254826bc9d54 "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Merge donor 742594bb-f4d0-4558-9fd2-254826bc9d54 into df1de7d8-d8bb-4719-bca3-5e2399eda9fe
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/742594bb-f4d0-4558-9fd2-254826bc9d54/merge "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Open donor card 742594bb-f4d0-4558-9fd2-254826bc9d54
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/742594bb-f4d0-4558-9fd2-254826bc9d54 "HTTP/1.1 200 OK"
+10:24:01 INFO  step: STEP: Open donor card df1de7d8-d8bb-4719-bca3-5e2399eda9fe
+10:24:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/df1de7d8-d8bb-4719-bca3-5e2399eda9fe "HTTP/1.1 200 OK"

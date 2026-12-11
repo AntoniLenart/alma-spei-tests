@@ -1,0 +1,8 @@
+10:24:02 INFO  step: STEP: Create donor 'Jeremi Wojciech QA-24999c92'
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:02 INFO  step: STEP: Update donor dbb9befe-df29-4ed7-afbe-0db83573a554
+10:24:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/dbb9befe-df29-4ed7-afbe-0db83573a554 "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Update donor dbb9befe-df29-4ed7-afbe-0db83573a554
+10:24:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/dbb9befe-df29-4ed7-afbe-0db83573a554 "HTTP/1.1 409 Conflict"
+10:24:02 INFO  step: STEP: Open donor card dbb9befe-df29-4ed7-afbe-0db83573a554
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/dbb9befe-df29-4ed7-afbe-0db83573a554 "HTTP/1.1 200 OK"

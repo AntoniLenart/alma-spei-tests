@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-c2e06598.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import 7d7235e5-74c8-4937-9715-05671d3285c7 with {'version': 2, 'confirmed': True}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/7d7235e5-74c8-4937-9715-05671d3285c7/cancel "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the import history {'limit': 50}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports?limit=50 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the bank review queue {'limit': 50}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/review?limit=50 "HTTP/1.1 200 OK"

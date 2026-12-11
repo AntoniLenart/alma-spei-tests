@@ -1,0 +1,10 @@
+10:24:04 INFO  step: STEP: Create donor 'Jędrzej Pietrewicz QA-41a95a1a-1'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Create donor 'Tymoteusz Świech QA-41a95a1a-brak'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Create donor 'Sonia Sado QA-41a95a1a-pelny'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Ask for household suggestions of donor e5c0523b-4fc5-435a-9dec-d82b624354dc with None
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e5c0523b-4fc5-435a-9dec-d82b624354dc/household-suggestions "HTTP/1.1 200 OK"
+10:24:04 INFO  step: STEP: Follow every page of household suggestions of donor 0a563dd8-cb24-46d3-95e6-194ba26e7347
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0a563dd8-cb24-46d3-95e6-194ba26e7347/household-suggestions "HTTP/1.1 200 OK"

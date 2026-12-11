@@ -1,0 +1,3 @@
+10:25:25 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:25 INFO  step: STEP: Open the donor list
+10:25:26 INFO  step: STEP: Search donors for 'QA-123acf72'

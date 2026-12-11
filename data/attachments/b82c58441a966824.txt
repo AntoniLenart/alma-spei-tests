@@ -1,0 +1,6 @@
+10:24:07 INFO  step: STEP: Upload 'QA-96c8f7ff.csv' and expect it to be staged
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:07 INFO  step: STEP: Cancel import c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2 with {'version': 2, 'confirmed': True, 'reason': 'pomyłka'}
+10:24:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2/cancel "HTTP/1.1 400 Bad Request"
+10:24:07 INFO  step: STEP: Read import batch c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2
+10:24:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2 "HTTP/1.1 200 OK"

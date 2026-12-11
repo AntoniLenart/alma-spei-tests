@@ -1,0 +1,13 @@
+10:24:47 INFO  step: STEP: Upload 'QA-98c2df61.csv' and expect it to be staged
+10:24:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:47 INFO  step: STEP: Create donor 'Jerzy Łodyga QA-98c2df61'
+10:24:48 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:48 INFO  step: STEP: Read user qa.admin with its local credential
+10:24:48 INFO  step: STEP: Decide row 1 of import 64311f14-911e-4033-bd04-020acf0a0592 ('existing-donor')
+10:24:48 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 64311f14-911e-4033-bd04-020acf0a0592
+10:24:48 INFO  step: STEP: Read the review versions of row 1 of import 64311f14-911e-4033-bd04-020acf0a0592
+10:24:48 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/64311f14-911e-4033-bd04-020acf0a0592/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:48 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/64311f14-911e-4033-bd04-020acf0a0592/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:48 INFO  step: STEP: Read the stored decision of row 1 of import batch 64311f14-911e-4033-bd04-020acf0a0592
+10:24:48 INFO  step: STEP: Read the review journal of import batch 64311f14-911e-4033-bd04-020acf0a0592
+10:24:48 INFO  step: STEP: Read the events of import batch 64311f14-911e-4033-bd04-020acf0a0592

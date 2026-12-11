@@ -1,0 +1,9 @@
+10:25:24 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:24 INFO  step: STEP: Create donor 'Ewa Honkisz QA-8ce70aa6'
+10:25:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:25:24 INFO  step: STEP: Open the donor list
+10:25:24 INFO  step: STEP: Search donors for 'QA-8ce70aa6'
+10:25:24 INFO  step: STEP: Open the card of donor 'Ewa Honkisz QA-8ce70aa6'
+10:25:24 INFO  step: STEP: Archive the open donor card through its dialog
+10:25:25 INFO  step: STEP: Open donor card 84595b3d-b404-4a90-9f50-3d266b3a63d7
+10:25:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/84595b3d-b404-4a90-9f50-3d266b3a63d7 "HTTP/1.1 200 OK"

@@ -1,0 +1,8 @@
+10:24:22 INFO  step: STEP: Upload 'QA-621650d3.csv' and expect it to be staged
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Propose donor 'Albert Burkiewicz QA-621650d3' for import 1c08a7da-efb7-441d-ad82-116dde508921
+10:24:22 INFO  step: STEP: Read the review versions of row 1 of import 1c08a7da-efb7-441d-ad82-116dde508921
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/1c08a7da-efb7-441d-ad82-116dde508921/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/1c08a7da-efb7-441d-ad82-116dde508921/donor-proposals "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: List donors tagged QA-621650d3
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-621650d3&status=all "HTTP/1.1 200 OK"

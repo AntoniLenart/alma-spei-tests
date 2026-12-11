@@ -1,0 +1,17 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-e0bad66d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import e32b84b0-c36a-4c63-9f70-ca986aee5008
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-e0bad66d.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Przemysław Opas')
+INFO     step:_decorator.py:52 STEP: Prepare new donor 'Dominik Zacharewicz QA-e0bad66d' for the transfer
+INFO     step:_decorator.py:52 STEP: Open the new donor form for the transfer
+INFO     step:_decorator.py:52 STEP: Fill in and save new donor 'Dominik Zacharewicz QA-e0bad66d'
+INFO     step:_decorator.py:52 STEP: Settle the payment as new and return to the summary
+INFO     step:_decorator.py:52 STEP: Answer the payment question (PLN, new)
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-e0bad66d.csv'
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import e32b84b0-c36a-4c63-9f70-ca986aee5008
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e32b84b0-c36a-4c63-9f70-ca986aee5008/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import e32b84b0-c36a-4c63-9f70-ca986aee5008 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e32b84b0-c36a-4c63-9f70-ca986aee5008/donor-proposals "HTTP/1.1 200 OK"

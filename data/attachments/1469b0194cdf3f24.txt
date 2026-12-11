@@ -1,0 +1,8 @@
+10:26:31 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:31 INFO  step: STEP: Stage one row per sender for QA-2bc88443
+10:26:31 INFO  step: STEP: Upload 'QA-2bc88443.csv' and expect it to be staged
+10:26:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:26:31 INFO  step: STEP: Deep-link to the summary of import 530ceaca-d3d5-461b-8943-35f5d48ee721
+10:26:31 INFO  step: STEP: Wait for the import summary of 'QA-2bc88443.csv'
+10:26:31 INFO  step: STEP: Confirm the source currency PLN and run the matching
+10:26:31 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Konrad Dyja QA-2bc88443, plac Brzechwy 76/70, 06-203 Żagań')

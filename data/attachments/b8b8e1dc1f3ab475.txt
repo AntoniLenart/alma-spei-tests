@@ -1,0 +1,14 @@
+10:23:54 INFO  step: STEP: Create donor 'Jacek Przekop QA-47249a83-1'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Create donor 'Natasza Zadworny QA-47249a83-2'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Create donor 'Juliusz Fidler QA-47249a83-3'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Jacek Przekop QA-47249a83-1', 'city': 'Kraków', 'first-name': 'Jacek', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-47249a83 1', 'is-active': True, 'id': 'b3d795de-6995-4a77-b5a5-5b585d096295', 'version': 1, 'province': 'lubelskie'}, {'entity-type': 'individual', 'name': 'Natasza Zadworny QA-47249a83-2', 'city': 'Kraków', 'first-name': 'Natasza', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-47249a83 1', 'is-active': True, 'id': '3ed42a00-9162-46c5-a839-88db86fc59e8', 'version': 1, 'province': 'lubelskie'}] under 'Państwo QA-47249a83'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Read the correspondence group of donor b3d795de-6995-4a77-b5a5-5b585d096295 (must succeed)
+10:23:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/b3d795de-6995-4a77-b5a5-5b585d096295/correspondence-group "HTTP/1.1 200 OK"
+10:23:54 INFO  step: STEP: Read the correspondence group of donor 3ed42a00-9162-46c5-a839-88db86fc59e8 (must succeed)
+10:23:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/3ed42a00-9162-46c5-a839-88db86fc59e8/correspondence-group "HTTP/1.1 200 OK"
+10:23:54 INFO  step: STEP: Read the correspondence group of donor 39bfb25c-bf02-47dd-a987-3900e4430013 (must succeed)
+10:23:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/39bfb25c-bf02-47dd-a987-3900e4430013/correspondence-group "HTTP/1.1 200 OK"

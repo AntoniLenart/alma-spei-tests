@@ -1,0 +1,23 @@
+10:24:24 INFO  step: STEP: Upload 'QA-9a21eaaf.csv' and expect it to be staged
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Create donor 'Rozalia Lejk QA-9a21eaaf'
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Decide every row of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  step: STEP: Decide row 1 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b ('existing-donor')
+10:24:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  step: STEP: Read the review versions of row 1 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Decide row 2 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b ('existing-donor')
+10:24:24 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  step: STEP: Read the review versions of row 2 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Create a ready preview of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  step: STEP: Prepare a preview of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  step: STEP: Read the review versions of row 1 of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Request a preview of import 6ccb5552-45ad-46b8-a65b-aca0eab0f53b at batch version 4
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/preview "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Read the planned effects of preview d767db2d-e172-4402-89fd-494d417e8dc5 {}
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6ccb5552-45ad-46b8-a65b-aca0eab0f53b/previews/d767db2d-e172-4402-89fd-494d417e8dc5/items "HTTP/1.1 200 OK"

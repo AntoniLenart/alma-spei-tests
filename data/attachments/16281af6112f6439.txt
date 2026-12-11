@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-c9770e40.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Propose donor 'Kajetan Kaczka QA-c9770e40' for import 0aae3cf8-3494-44de-99eb-9a303855469c
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0aae3cf8-3494-44de-99eb-9a303855469c
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0aae3cf8-3494-44de-99eb-9a303855469c/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0aae3cf8-3494-44de-99eb-9a303855469c/donor-proposals "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import 0aae3cf8-3494-44de-99eb-9a303855469c {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0aae3cf8-3494-44de-99eb-9a303855469c/donor-proposals "HTTP/1.1 200 OK"

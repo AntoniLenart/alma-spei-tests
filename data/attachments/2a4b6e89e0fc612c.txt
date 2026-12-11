@@ -1,0 +1,10 @@
+10:24:00 INFO  step: STEP: Upload 'QA-3d332fd4.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Adam Gozdur QA-3d332fd4'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e6347864-7025-4efb-8e40-e03c0d399d54
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import e6347864-7025-4efb-8e40-e03c0d399d54
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e6347864-7025-4efb-8e40-e03c0d399d54/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e6347864-7025-4efb-8e40-e03c0d399d54/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+10:24:00 INFO  step: STEP: Read the decision of row 1 of import e6347864-7025-4efb-8e40-e03c0d399d54
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e6347864-7025-4efb-8e40-e03c0d399d54/rows/1/1/decision "HTTP/1.1 200 OK"

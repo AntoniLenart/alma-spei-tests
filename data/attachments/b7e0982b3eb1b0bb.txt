@@ -1,0 +1,26 @@
+10:24:25 INFO  step: STEP: Upload 'QA-ddc42e69.csv' and expect it to be staged
+10:24:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:25 INFO  step: STEP: Create donor proposal 'Inga Macias QA-ddc42e69' for import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Propose donor 'Inga Macias QA-ddc42e69' for import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Read the review versions of row 1 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/donor-proposals "HTTP/1.1 201 Created"
+10:24:25 INFO  step: STEP: Decide every row of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Decide row 1 of import d17df97a-96d4-4c9b-873a-bec7aee21981 ('new-proposal')
+10:24:25 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Read the review versions of row 1 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  step: STEP: Decide row 2 of import d17df97a-96d4-4c9b-873a-bec7aee21981 ('new-proposal')
+10:24:25 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Read the review versions of row 2 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  step: STEP: Create a ready preview of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Prepare a preview of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  step: STEP: Read the review versions of row 1 of import d17df97a-96d4-4c9b-873a-bec7aee21981
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:25 INFO  step: STEP: Request a preview of import d17df97a-96d4-4c9b-873a-bec7aee21981 at batch version 5
+10:24:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/preview "HTTP/1.1 201 Created"
+10:24:25 INFO  step: STEP: Read the review history of import d17df97a-96d4-4c9b-873a-bec7aee21981 {}
+10:24:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d17df97a-96d4-4c9b-873a-bec7aee21981/review-events "HTTP/1.1 200 OK"

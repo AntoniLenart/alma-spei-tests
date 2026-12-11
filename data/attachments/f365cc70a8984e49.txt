@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Radosław Piórek QA-88e4ea3c'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor bd07631d-ef64-48b7-a438-9c1c048b1c31
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/bd07631d-ef64-48b7-a438-9c1c048b1c31/archive "HTTP/1.1 200 OK"

@@ -1,0 +1,9 @@
+10:25:31 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:31 INFO  step: STEP: Upload 'QA-471c2fd7.csv' and expect it to be staged
+10:25:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:31 INFO  step: STEP: Cancel import 09192b36-5c0b-4331-b025-bde01a412f80
+10:25:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/09192b36-5c0b-4331-b025-bde01a412f80/cancel "HTTP/1.1 200 OK"
+10:25:31 INFO  step: STEP: Open the import history from the navigation
+10:25:31 INFO  step: STEP: Choose 'QA-471c2fd7.csv' in the upload form
+10:25:31 INFO  step: STEP: Confirm and retry the analysis of 'QA-471c2fd7.csv' in PLN
+10:25:31 INFO  step: STEP: Wait for the import summary of 'QA-471c2fd7.csv'

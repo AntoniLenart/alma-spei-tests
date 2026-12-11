@@ -1,0 +1,23 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-5822306a.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Olga Lewko QA-5822306a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import a5a17cfe-5cf4-4e0e-adb9-3350f885b110 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the planned effects of preview 807fed19-af95-4f5d-b549-242ff5f5a872 {'limit': 2, 'offset': 2}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/a5a17cfe-5cf4-4e0e-adb9-3350f885b110/previews/807fed19-af95-4f5d-b549-242ff5f5a872/items?limit=2&offset=2 "HTTP/1.1 200 OK"

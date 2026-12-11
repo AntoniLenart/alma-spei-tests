@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f2060022.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Propose donor 'Róża Orawiec QA-f2060022' for import 7cee8f5e-b60c-4d51-903f-b3c3bc21dbba
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 7cee8f5e-b60c-4d51-903f-b3c3bc21dbba
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/7cee8f5e-b60c-4d51-903f-b3c3bc21dbba/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/7cee8f5e-b60c-4d51-903f-b3c3bc21dbba/donor-proposals "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import 7cee8f5e-b60c-4d51-903f-b3c3bc21dbba {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/7cee8f5e-b60c-4d51-903f-b3c3bc21dbba/donor-proposals "HTTP/1.1 200 OK"

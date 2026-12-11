@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Upload 'synthetic-master.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 23ef19d7-0bcd-4ac9-ba7a-8670e2e4fbbf {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/23ef19d7-0bcd-4ac9-ba7a-8670e2e4fbbf/rows "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Upload 'synthetic-master.xlsx' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 5f68566f-7716-4a87-923f-c7c23c2dc729 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/5f68566f-7716-4a87-923f-c7c23c2dc729/rows "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Upload 'synthetic-tax.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import ebedfdf2-862d-4666-b23c-a5006f5466ac {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/ebedfdf2-862d-4666-b23c-a5006f5466ac/rows "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Upload 'synthetic-tax.xlsx' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 6a44b284-83b7-40a3-be01-d19c331304fa {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6a44b284-83b7-40a3-be01-d19c331304fa/rows "HTTP/1.1 200 OK"

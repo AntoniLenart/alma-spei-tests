@@ -1,0 +1,10 @@
+10:24:00 INFO  step: STEP: Upload 'QA-7636ebfc.csv' and expect it to be staged
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Create donor 'Sandra Pieczyrak QA-7636ebfc'
+10:24:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 236aa004-e2f8-4890-8e2d-4d35b9f8f500
+10:24:00 INFO  step: STEP: Read the review versions of row 1 of import 236aa004-e2f8-4890-8e2d-4d35b9f8f500
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/236aa004-e2f8-4890-8e2d-4d35b9f8f500/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/236aa004-e2f8-4890-8e2d-4d35b9f8f500/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+10:24:00 INFO  step: STEP: Read the decision of row 1 of import 236aa004-e2f8-4890-8e2d-4d35b9f8f500
+10:24:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/236aa004-e2f8-4890-8e2d-4d35b9f8f500/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,8 @@
+10:24:34 INFO  step: STEP: Upload 'QA-4e1e815b.csv' and expect it to be staged
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:34 INFO  step: STEP: Reconcile import 2eed3b55-ebba-45f4-bb7f-35f0e9187085 under {'currency': 'PLN', 'new-donor-type': None}
+10:24:34 INFO  step: STEP: Read the review versions of row 1 of import 2eed3b55-ebba-45f4-bb7f-35f0e9187085
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2eed3b55-ebba-45f4-bb7f-35f0e9187085/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/2eed3b55-ebba-45f4-bb7f-35f0e9187085/reconciliation "HTTP/1.1 200 OK"
+10:24:34 INFO  step: STEP: Read the reconciliation report of import 2eed3b55-ebba-45f4-bb7f-35f0e9187085 {}
+10:24:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2eed3b55-ebba-45f4-bb7f-35f0e9187085/reconciliation "HTTP/1.1 200 OK"

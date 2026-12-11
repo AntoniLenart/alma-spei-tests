@@ -1,0 +1,10 @@
+10:24:04 INFO  step: STEP: Create donor 'Agnieszka Pachuta QA-8caa06c1-1'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Create donor 'Ernest Tomys QA-8caa06c1-sugestia'
+10:24:04 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:04 INFO  step: STEP: Follow every page of household suggestions of donor 17d62be5-057b-41ec-bdac-07b3cae1bd8b
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/17d62be5-057b-41ec-bdac-07b3cae1bd8b/household-suggestions "HTTP/1.1 200 OK"
+10:24:04 INFO  step: STEP: Read the correspondence group of donor 17d62be5-057b-41ec-bdac-07b3cae1bd8b (must succeed)
+10:24:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/17d62be5-057b-41ec-bdac-07b3cae1bd8b/correspondence-group "HTTP/1.1 200 OK"
+10:24:04 INFO  step: STEP: Read the correspondence group of donor d03dce3b-f0b0-4ed0-bb1c-a3b8fe2a1b27 (must succeed)
+10:24:05 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/d03dce3b-f0b0-4ed0-bb1c-a3b8fe2a1b27/correspondence-group "HTTP/1.1 200 OK"

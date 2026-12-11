@@ -1,0 +1,1 @@
+10:24:47 INFO  step: STEP: Read the app role's (<Privilege.UPDATE: 'UPDATE'>,) privileges on staged_rows

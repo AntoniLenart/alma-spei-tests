@@ -1,0 +1,4 @@
+10:24:19 INFO  step: STEP: Upload 'QA-74c2d0f0.csv' and expect it to be staged
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Read the undo eligibility of import f7f3d4b6-c5f0-4011-a9cc-99ec3375b047
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f7f3d4b6-c5f0-4011-a9cc-99ec3375b047/undo-eligibility "HTTP/1.1 200 OK"

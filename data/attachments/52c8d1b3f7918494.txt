@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-96c8f7ff.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2 with {'version': 2, 'confirmed': True, 'reason': 'pomyłka'}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2/cancel "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Read import batch c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c35c8fa6-bb5c-440d-acd6-9e1b1d9581b2 "HTTP/1.1 200 OK"

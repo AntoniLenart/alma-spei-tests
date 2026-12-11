@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Sonia Chmielak QA-902e55a8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Daniel Siejak QA-902e55a8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 5757a0c2-216a-4990-bc21-b8bd3f32cb9a directly in the database
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-902e55a8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-902e55a8 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-902e55a8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-902e55a8&status=archived "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-902e55a8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-902e55a8&status=all "HTTP/1.1 200 OK"

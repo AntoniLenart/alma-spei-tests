@@ -1,0 +1,8 @@
+10:24:22 INFO  step: STEP: Upload 'QA-4e88a108.csv' and expect it to be staged
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Create donor 'Ada Kochman QA-4e88a108'
+10:24:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:22 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a06c97c9-6bc1-45ba-a059-a3480925ffd6
+10:24:22 INFO  step: STEP: Read the review versions of row 1 of import a06c97c9-6bc1-45ba-a059-a3480925ffd6
+10:24:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a06c97c9-6bc1-45ba-a059-a3480925ffd6/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:22 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a06c97c9-6bc1-45ba-a059-a3480925ffd6/rows/1/1/decision "HTTP/1.1 400 Bad Request"

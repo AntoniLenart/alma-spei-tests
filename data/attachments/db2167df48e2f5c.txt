@@ -1,0 +1,6 @@
+10:24:03 INFO  step: STEP: Upload 'QA-3d8860b7.csv' and expect it to be staged
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:03 INFO  step: STEP: Propose donor 'Albert Piszcz QA-3d8860b7' for import b53c3185-9cba-4e64-9b90-369cd8fb0869
+10:24:03 INFO  step: STEP: Read the review versions of row 1 of import b53c3185-9cba-4e64-9b90-369cd8fb0869
+10:24:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b53c3185-9cba-4e64-9b90-369cd8fb0869/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b53c3185-9cba-4e64-9b90-369cd8fb0869/donor-proposals "HTTP/1.1 201 Created"

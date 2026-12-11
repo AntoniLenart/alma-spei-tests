@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Ewa Bachanek QA-3580b0b5'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Janina Wocial QA-3580b0b5-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-3580b0b5'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Ewa Bachanek QA-3580b0b5'
+INFO     step:_decorator.py:52 STEP: Open the merge dialog and choose 'Janina Wocial QA-3580b0b5-cel' as the profile to keep
+INFO     step:_decorator.py:52 STEP: Choose 'target' for every differing field
+INFO     step:_decorator.py:52 STEP: Update donor f72c839a-1663-4068-8ea1-926051c4bd99
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/f72c839a-1663-4068-8ea1-926051c4bd99 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card f72c839a-1663-4068-8ea1-926051c4bd99
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/f72c839a-1663-4068-8ea1-926051c4bd99 "HTTP/1.1 200 OK"

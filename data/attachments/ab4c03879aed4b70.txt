@@ -1,0 +1,34 @@
+10:24:01 INFO  step: STEP: Upload 'QA-ad7977d8.csv' and expect it to be staged
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Create donor 'Olaf Turoń QA-ad7977d8'
+10:24:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:01 INFO  step: STEP: Decide every row of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:01 INFO  step: STEP: Decide row 1 of import 8dec5368-525e-44fb-99fa-924010885fa5 ('existing-donor')
+10:24:01 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:01 INFO  step: STEP: Read the review versions of row 1 of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Decide row 2 of import 8dec5368-525e-44fb-99fa-924010885fa5 ('existing-donor')
+10:24:02 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  step: STEP: Read the review versions of row 2 of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Commit import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  step: STEP: Prepare, back up and approve import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  step: STEP: Create a ready preview of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  step: STEP: Prepare a preview of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  step: STEP: Read the review versions of row 1 of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Request a preview of import 8dec5368-525e-44fb-99fa-924010885fa5 at batch version 4
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/preview "HTTP/1.1 201 Created"
+10:24:02 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:02 INFO  step: STEP: Request a backup receipt for preview 069c5316-c3a5-4d2c-acf9-63fe3c0ed9ad of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/previews/069c5316-c3a5-4d2c-acf9-63fe3c0ed9ad/backup "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Submit an import commit
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Create donor 'Damian Doruch QA-ad7977d8-cel'
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:02 INFO  step: STEP: Merge donor 426c5061-61f2-48c4-9c4e-4266a7166a63 into deff5ae1-9992-4dfd-a6e2-35eaec01ebc2
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/426c5061-61f2-48c4-9c4e-4266a7166a63/merge "HTTP/1.1 200 OK"
+10:24:02 INFO  step: STEP: Read the undo eligibility of import 8dec5368-525e-44fb-99fa-924010885fa5
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8dec5368-525e-44fb-99fa-924010885fa5/undo-eligibility "HTTP/1.1 200 OK"

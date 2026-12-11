@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcin Przeniosło QA-f921bb9b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Urszula Słyk QA-f921bb9b-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Mikołaj Zagrodnik QA-f921bb9b-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Marcin Przeniosło QA-f921bb9b-1', 'city': 'Kraków', 'first-name': 'Marcin', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-f921bb9b 1', 'is-active': True, 'id': '31f536d2-36b0-4abd-a5ce-aa6bc71611b9', 'version': 1, 'province': 'łódzkie'}, {'entity-type': 'individual', 'name': 'Urszula Słyk QA-f921bb9b-2', 'city': 'Kraków', 'first-name': 'Urszula', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-f921bb9b 1', 'is-active': True, 'id': '24400a21-b5a5-4ae9-87fa-878c45c2e238', 'version': 1, 'province': 'podlaskie'}] under 'Państwo QA-f921bb9b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group c8080a1a-3447-4db6-acaf-dec2db45d4dd
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/c8080a1a-3447-4db6-acaf-dec2db45d4dd "HTTP/1.1 200 OK"

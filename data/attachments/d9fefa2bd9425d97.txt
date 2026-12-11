@@ -1,0 +1,3 @@
+10:25:59 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:59 INFO  step: STEP: Open the import upload screen
+10:25:59 INFO  step: STEP: Choose 'QA-6a0f013e.csv' in the upload form

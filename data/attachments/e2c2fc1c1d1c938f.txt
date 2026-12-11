@@ -1,0 +1,10 @@
+10:26:19 INFO  step: STEP: Hand the API session's cookies to the browser
+10:26:19 INFO  step: STEP: Create donor 'Cyprian Strzyż QA-3398abde'
+10:26:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:26:19 INFO  step: STEP: Open the donor list
+10:26:19 INFO  step: STEP: Search donors for 'QA-3398abde'
+10:26:19 INFO  step: STEP: Open the card of donor 'Cyprian Strzyż QA-3398abde'
+10:26:19 INFO  step: STEP: Edit the donor's province: choose '' and save
+10:26:19 INFO  step: STEP: Wait for the save confirmation
+10:26:19 INFO  step: STEP: Open donor card 37c2444b-d55d-48ce-9223-e39799fca1e0
+10:26:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/37c2444b-d55d-48ce-9223-e39799fca1e0 "HTTP/1.1 200 OK"

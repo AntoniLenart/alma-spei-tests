@@ -1,0 +1,10 @@
+10:25:18 INFO  step: STEP: Hand the API session's cookies to the browser
+10:25:18 INFO  step: STEP: Upload 'QA-c096d9d2.csv' and expect it to be staged
+10:25:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:25:18 INFO  step: STEP: Deep-link to the summary of import 37d15597-7f59-4420-a7b0-0f6ed3770267
+10:25:18 INFO  step: STEP: Wait for the import summary of 'QA-c096d9d2.csv'
+10:25:18 INFO  step: STEP: Confirm the source currency EUR and run the matching
+10:25:18 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Daniel Orman')
+10:25:18 INFO  step: STEP: Prepare new donor 'Piotr Jezior QA-c096d9d2' for the transfer
+10:25:18 INFO  step: STEP: Open the new donor form for the transfer
+10:25:19 INFO  step: STEP: Fill in and save new donor 'Piotr Jezior QA-c096d9d2'

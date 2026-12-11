@@ -1,0 +1,30 @@
+10:24:20 INFO  step: STEP: Upload 'QA-e295996f.csv' and expect it to be staged
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Create donor 'Bianka Jakubaszek QA-e295996f'
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Decide every row of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Decide row 1 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902 ('existing-donor')
+10:24:20 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Read the review versions of row 1 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Decide row 2 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902 ('existing-donor')
+10:24:20 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Read the review versions of row 2 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Commit import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Prepare, back up and approve import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Create a ready preview of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Prepare a preview of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  step: STEP: Read the review versions of row 1 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Request a preview of import 399c9fdc-cebc-4f6e-91b8-880e31faf902 at batch version 4
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/preview "HTTP/1.1 201 Created"
+10:24:20 INFO  step: STEP: Confirm a backup of the ready preview
+10:24:20 INFO  step: STEP: Request a backup receipt for preview 396d8b4d-2a86-4a78-a7ed-39041992c259 of import 399c9fdc-cebc-4f6e-91b8-880e31faf902
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/399c9fdc-cebc-4f6e-91b8-880e31faf902/previews/396d8b4d-2a86-4a78-a7ed-39041992c259/backup "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Submit an import commit
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+10:24:20 INFO  step: STEP: Retry failed import 399c9fdc-cebc-4f6e-91b8-880e31faf902 (version 6) with 'QA-e295996f.csv'
+10:24:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

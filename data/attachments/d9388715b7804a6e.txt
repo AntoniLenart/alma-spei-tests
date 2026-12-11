@@ -1,0 +1,6 @@
+10:24:02 INFO  step: STEP: Create donor 'Monika Juszczuk QA-a201bde8'
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:02 INFO  step: STEP: Archive donor fdb9744d-c1f7-497a-a9c3-b1879ea4d548
+10:24:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/fdb9744d-c1f7-497a-a9c3-b1879ea4d548/archive "HTTP/1.1 409 Conflict"
+10:24:02 INFO  step: STEP: Open donor card fdb9744d-c1f7-497a-a9c3-b1879ea4d548
+10:24:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/fdb9744d-c1f7-497a-a9c3-b1879ea4d548 "HTTP/1.1 200 OK"

@@ -1,0 +1,8 @@
+10:23:54 INFO  step: STEP: Create donor 'Olaf Groń QA-c3e98152-1'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Create donor 'Roksana Berdzik QA-c3e98152-2'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Create donor 'Kajetan Witka QA-c3e98152-3'
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:23:54 INFO  step: STEP: Submit a new correspondence group
+10:23:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"

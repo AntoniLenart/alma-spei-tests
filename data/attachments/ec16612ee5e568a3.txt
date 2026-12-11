@@ -1,0 +1,9 @@
+10:24:21 INFO  step: STEP: Upload 'QA-e4612ad7.csv' and expect it to be staged
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Create donor 'Tomasz Majorek QA-e4612ad7'
+10:24:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:21 INFO  step: STEP: Decide row 1 of import 9b16153e-8f4e-4d1b-b76c-74b2474f83a2 ('existing-donor')
+10:24:21 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 9b16153e-8f4e-4d1b-b76c-74b2474f83a2
+10:24:21 INFO  step: STEP: Read the review versions of row 1 of import 9b16153e-8f4e-4d1b-b76c-74b2474f83a2
+10:24:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/9b16153e-8f4e-4d1b-b76c-74b2474f83a2/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:21 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/9b16153e-8f4e-4d1b-b76c-74b2474f83a2/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+10:23:59 INFO  step: STEP: Upload 'QA-238c40d5.csv' and expect it to be staged
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:23:59 INFO  step: STEP: Cancel import 938e52ed-d8d2-4663-8c66-69d1bdf4c213
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/938e52ed-d8d2-4663-8c66-69d1bdf4c213/cancel "HTTP/1.1 200 OK"
+10:23:59 INFO  step: STEP: Upload 'QA-238c40d5.csv' as a bank import
+10:23:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 500 Server Error"

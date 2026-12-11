@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Aleks Sroga QA-8909f82e-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Rozalia Komperda QA-8909f82e-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kamila Jerzyk QA-8909f82e-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Aleks Sroga QA-8909f82e-1', 'city': 'Kraków', 'first-name': 'Aleks', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8909f82e 1', 'is-active': True, 'id': '77a76812-1db1-44b6-b5c6-620377d47d52', 'version': 1, 'province': 'małopolskie'}, {'entity-type': 'individual', 'name': 'Rozalia Komperda QA-8909f82e-2', 'city': 'Kraków', 'first-name': 'Rozalia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-8909f82e 1', 'is-active': True, 'id': 'f4b4267f-d886-4876-863f-dc4c4d1f4020', 'version': 1, 'province': 'wielkopolskie'}] under 'Państwo QA-8909f82e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group c737dbbd-8dcf-4841-af9a-8d875f4dd846 at version 1
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/c737dbbd-8dcf-4841-af9a-8d875f4dd846/dissolve "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 77a76812-1db1-44b6-b5c6-620377d47d52
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/77a76812-1db1-44b6-b5c6-620377d47d52/history "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor f4b4267f-d886-4876-863f-dc4c4d1f4020
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/f4b4267f-d886-4876-863f-dc4c4d1f4020/history "HTTP/1.1 200 OK"

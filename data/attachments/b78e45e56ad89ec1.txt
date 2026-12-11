@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Monika Juszczuk QA-a201bde8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor fdb9744d-c1f7-497a-a9c3-b1879ea4d548
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/fdb9744d-c1f7-497a-a9c3-b1879ea4d548/archive "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Open donor card fdb9744d-c1f7-497a-a9c3-b1879ea4d548
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/fdb9744d-c1f7-497a-a9c3-b1879ea4d548 "HTTP/1.1 200 OK"

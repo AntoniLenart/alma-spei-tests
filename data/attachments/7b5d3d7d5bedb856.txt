@@ -1,0 +1,6 @@
+10:24:35 INFO  step: STEP: Upload 'QA-96f11563.csv' and expect it to be staged
+10:24:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:35 INFO  step: STEP: Create donor 'Albert Muskała QA-96f11563'
+10:24:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:35 INFO  step: STEP: Compare staged row 1/1 of import 7915ec15-f180-4c18-81aa-4cd610aeee2b with donor 34c06ff1-948a-434a-b789-5cfc4a67ec46
+10:24:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7915ec15-f180-4c18-81aa-4cd610aeee2b/rows/1/1/comparison?donor-id=34c06ff1-948a-434a-b789-5cfc4a67ec46 "HTTP/1.1 200 OK"

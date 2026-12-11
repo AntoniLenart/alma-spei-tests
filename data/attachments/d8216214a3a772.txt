@@ -1,0 +1,22 @@
+10:24:23 INFO  step: STEP: Upload 'QA-581c3234.csv' and expect it to be staged
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Create donor 'Kazimierz Snoch QA-581c3234'
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Decide every row of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  step: STEP: Decide row 1 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f ('existing-donor')
+10:24:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  step: STEP: Read the review versions of row 1 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Decide row 2 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f ('existing-donor')
+10:24:24 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  step: STEP: Read the review versions of row 2 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows/1/2/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Prepare a preview of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  step: STEP: Read the review versions of row 1 of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows/1/1/decision "HTTP/1.1 200 OK"
+10:24:24 INFO  step: STEP: Request a preview of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f at batch version 4
+10:24:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/preview "HTTP/1.1 201 Created"
+10:24:24 INFO  step: STEP: Read staged rows of import a49f5adc-a2da-42c6-9bf6-514ee7e5867f {}
+10:24:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a49f5adc-a2da-42c6-9bf6-514ee7e5867f/rows "HTTP/1.1 200 OK"

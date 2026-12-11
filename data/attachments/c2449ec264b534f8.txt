@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6ae45244.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Konstanty Tecław QA-6ae45244'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/f4f8f17c-8dc4-41f9-92b5-c5da2e0fda83/rows/1/1/decision "HTTP/1.1 200 OK"
