@@ -1,4 +1,4 @@
-"""API tests for the province list (#92).
+"""API tests for the province list.
 
 A donor's province is optional. When given, it must be one of the 16
 voivodeships, written exactly as the app lists them: lower case, with Polish

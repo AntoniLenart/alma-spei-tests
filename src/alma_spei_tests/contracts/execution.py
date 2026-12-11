@@ -4,7 +4,7 @@ Mirrors ``src/common/alma_spei/common/contracts/execution.cljc``: ``backup``,
 ``commit-receipt``, ``undo-receipt``, ``outcome``, ``history``, the undo
 ``eligibility`` with its ``conflict`` codes, and the applied ``items-response``.
 Task 40 adds ``capabilities``, the history's ``uploaders`` and the outcome's
-``uploaded-by-name`` (current display labels, never usernames). #94 adds the
+``uploaded-by-name`` (current display labels, never usernames). Cancellation adds the
 history's ``cancellations``: who cancelled which attempt, and when.
 """
 

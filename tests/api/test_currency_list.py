@@ -1,4 +1,4 @@
-"""API tests for the currency list (#93).
+"""API tests for the currency list.
 
 New bank imports and payment decisions accept the approved currencies only:
 PLN, EUR, USD, GBP and CHF. The upload may name the file's currency (``currency``,

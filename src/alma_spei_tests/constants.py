@@ -120,9 +120,9 @@ class ErrorCode(StrEnum):
     PARSE_FAILED = "parse-failed"
     RESOURCE_LIMIT = "resource-limit"
     DUPLICATE_FILE = "duplicate-file"
-    #: A currency outside the approved list (#93).
+    #: A currency outside the approved list.
     INVALID_CURRENCY = "invalid-currency"
-    #: An import that cannot be cancelled (#94).
+    #: An import that cannot be cancelled.
     INELIGIBLE_IMPORT = "ineligible-import"
     RETRY_FILE_MISMATCH = "retry-file-mismatch"
     INELIGIBLE_RETRY = "ineligible-retry"
@@ -489,7 +489,7 @@ class ReviewEventType(StrEnum):
 #: A reviewer-asserted currency (one of ``CURRENCIES``; there is no default).
 REVIEW_CURRENCY = "PLN"
 OTHER_CURRENCY = "EUR"
-#: The approved currencies of bank imports and payment decisions (#93), in the app's order.
+#: The approved currencies of bank imports and payment decisions, in the app's order.
 CURRENCIES = ("PLN", "EUR", "USD", "GBP", "CHF")
 #: Known app bug: the upload parser stops at 6 multipart parts, but a CSV retry that names
 #: its currency has 7 (file, source, separator, currency and the 3 retry fields).
@@ -498,7 +498,7 @@ RETRY_WITH_CURRENCY_BUG = (
     "also names its currency (7 parts) ends in a server error; the upload screen always "
     "sends the currency, so no CSV file can be retried from the UI"
 )
-#: The 16 voivodeships a donor's province is chosen from (#92), in the app's order.
+#: The 16 voivodeships a donor's province is chosen from, in the app's order.
 PROVINCES = (
     "dolnośląskie",
     "kujawsko-pomorskie",

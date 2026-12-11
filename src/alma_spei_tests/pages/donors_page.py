@@ -34,7 +34,7 @@ class DonorMessages:
     #: Profile field labels on the card (labels.cljs ``fields``).
     CITY_FIELD = "Miejscowość"
     PROVINCE_FIELD = "Województwo"
-    #: The first option of the province list: no province (#92).
+    #: The first option of the province list: no province.
     NO_PROVINCE = "— nie podano —"
     #: How the card shows an empty profile field.
     EMPTY_VALUE = "—"

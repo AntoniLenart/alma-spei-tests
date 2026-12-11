@@ -75,7 +75,7 @@ class ImportsClient(BaseClient):
         *,
         headers: HeaderOverrides | None = None,
     ) -> httpx.Response:
-        """Cancel an attempt that is not committed (#94); the history keeps it as cancelled."""
+        """Cancel an attempt that is not committed; the history keeps it as cancelled."""
         return self._session.post(
             f"{self.batch_path(batch_id)}/cancel", json=payload, headers=headers
         )

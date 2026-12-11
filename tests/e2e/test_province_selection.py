@@ -1,4 +1,4 @@
-"""E2E tests for choosing a province from the list (#92).
+"""E2E tests for choosing a province from the list.
 
 The province cannot be typed any more. The donor card's edit form and the new
 donor form of an import exception both offer a native list: "— nie podano —"

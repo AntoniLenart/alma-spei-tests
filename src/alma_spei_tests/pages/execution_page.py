@@ -49,7 +49,7 @@ class ExecutionMessages:
     UNDONE_HEADING = "Import został cofnięty"
     REIMPORT = "Wczytaj ten sam plik ponownie"
     REIMPORT_HEADING = "Nowa próba importu"
-    # cancellation (#94): the action says "delete", the state says "cancelled"
+    # cancellation: the action says "delete", the state says "cancelled"
     CANCEL_IMPORT = "Usuń import"
     CANCEL_QUESTION = (
         "Anulować import? Historia pozostanie zachowana, a dane darczyńców i wpłat nie zmienią się."

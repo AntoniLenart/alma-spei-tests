@@ -64,7 +64,7 @@ def retry(
 
 
 def cancel_payload(version: int) -> dict[str, object]:
-    """The confirmed cancellation of an attempt at its current version (#94)."""
+    """The confirmed cancellation of an attempt at its current version."""
     return {"version": version, "confirmed": True}
 
 

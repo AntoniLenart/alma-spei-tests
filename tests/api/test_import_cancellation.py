@@ -1,4 +1,4 @@
-"""API tests for cancelling an import and uploading its file again (#94).
+"""API tests for cancelling an import and uploading its file again.
 
 ``POST /api/imports/:id/cancel`` takes ``{version, confirmed: true}``. It cancels
 the latest attempt of a file while that attempt is under review, approved,

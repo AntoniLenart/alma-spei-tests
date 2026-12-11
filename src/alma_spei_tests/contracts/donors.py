@@ -22,7 +22,7 @@ from alma_spei_tests.contracts.schema import (
 
 IDENTIFIER = Regex(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 ENTITY_TYPE = Enum(*(t.value for t in EntityType))
-#: A donor's province: one of the 16 voivodeships (#92).
+#: A donor's province: one of the 16 voivodeships.
 PROVINCE = Enum(*PROVINCES)
 VERSION = Int(1, SAFE_MAXIMUM)
 TOTAL = Int(0, SAFE_MAXIMUM)

@@ -1,4 +1,4 @@
-"""E2E tests for cancelling an import from the screens (#94).
+"""E2E tests for cancelling an import from the screens.
 
 An import that is not committed offers "Usuń import" in the import history, on
 its summary and under a master or tax report. After a confirmation that the

@@ -8,7 +8,7 @@ workflow ignores them, and the byte-identical-file refusal spans all sources.
 * master: the full name stays one field; columns G-X are kept as source
   observations (G-K with their year), the summary column Y is never kept, and a
   filled Z flags the row because its meaning is unknown; the province is matched
-  to the 16 voivodeships whatever its case or Polish letters (#92), and any other
+  to the 16 voivodeships whatever its case or Polish letters, and any other
   province makes the row invalid;
 * tax: rows 1-2 are titles, row 3 the checked header, data from row 4; the
   taxpayer and the spouse are kept apart, the amount is an exact decimal text,

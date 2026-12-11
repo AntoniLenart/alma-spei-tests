@@ -18,7 +18,7 @@ from alma_spei_tests.db import DbQueries
 from alma_spei_tests.steps import db_steps
 from alma_spei_tests.testbase import BaseDbTest
 
-#: The rule that keeps a donor's province to the 16 voivodeships (#92).
+#: The rule that keeps a donor's province to the 16 voivodeships.
 PROVINCE_RULE = "donors_province_valid"
 #: Every privilege the grants tests look at.
 ALL_PRIVILEGES = tuple(Privilege)

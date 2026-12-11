@@ -1,4 +1,4 @@
-"""E2E tests for choosing a currency from the list (#93).
+"""E2E tests for choosing a currency from the list.
 
 The currency cannot be typed any more in any of its three places: the upload
 form ("Waluta przelewów"), the source settings of an import summary and the
