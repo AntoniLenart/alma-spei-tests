@@ -26,6 +26,7 @@ PROBE_DONOR: dict[str, object] = {
     "entity_type": "individual",
     "name": "QA schema probe",
     "city": "Testowo",
+    "province": None,
     "version": 1,
 }
 
@@ -100,6 +101,13 @@ class DbQueries:
             )
             for kind in kinds
         }
+
+    def unlisted_provinces(self, provinces: Sequence[str]) -> int:
+        """How many donors have a province that is neither empty nor one of ``provinces``."""
+        return self.client.scalar(
+            "SELECT count(*) FROM donors WHERE province IS NOT NULL AND NOT province = ANY(%s)",
+            (list(provinces),),
+        )
 
     def donor_violation(self, actor_id: str, **changes: object) -> str | None:
         """The constraint a donor insert violates; ``changes`` alter a valid row."""
@@ -508,6 +516,16 @@ class DbQueries:
         )
         return [(row[0], row[1]) for row in rows]
 
+    def import_batch_transitions(self, batch_id: str) -> list[tuple[str, str, str | None, str]]:
+        """``(event_type, actor_id, previous_state, new_state)`` of the batch, oldest first."""
+        rows = self.client.query(
+            "SELECT event_type, actor_id::text, previous_state, new_state"
+            " FROM import_batch_events WHERE batch_id = %s"
+            " ORDER BY occurred_at, batch_version, id",
+            (batch_id,),
+        )
+        return [(row[0], row[1], row[2], row[3]) for row in rows]
+
     def staged_rows(self, batch_id: str) -> list[dict[str, Any]]:
         """Staged rows of the batch in sheet order."""
         rows = self.client.query(
@@ -607,10 +625,10 @@ def _new_id() -> str:
 
 def _donor_insert(donor_id: str, actor_id: str, changes: Mapping[str, object]) -> Statement:
     row = {**PROBE_DONOR, "created_by": actor_id, "updated_by": actor_id, **changes}
-    columns = ("entity_type", "name", "city", "version", "created_by", "updated_by")
+    columns = ("entity_type", "name", "city", "province", "version", "created_by", "updated_by")
     return (
-        "INSERT INTO donors (id, entity_type, name, city, version, created_by, updated_by)"
-        " VALUES (%s, %s, %s, %s, %s, %s, %s)",
+        "INSERT INTO donors (id, entity_type, name, city, province, version, created_by,"
+        " updated_by) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
         (donor_id, *(row[column] for column in columns)),
     )
 

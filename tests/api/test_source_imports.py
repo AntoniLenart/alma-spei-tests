@@ -7,7 +7,9 @@ workflow ignores them, and the byte-identical-file refusal spans all sources.
 
 * master: the full name stays one field; columns G-X are kept as source
   observations (G-K with their year), the summary column Y is never kept, and a
-  filled Z flags the row because its meaning is unknown;
+  filled Z flags the row because its meaning is unknown; the province is matched
+  to the 16 voivodeships whatever its case or Polish letters, and any other
+  province makes the row invalid;
 * tax: rows 1-2 are titles, row 3 the checked header, data from row 4; the
   taxpayer and the spouse are kept apart, the amount is an exact decimal text,
   and an anonymous declaration (no personal data) is valid.
@@ -39,7 +41,7 @@ from alma_spei_tests.db import DbQueries
 from alma_spei_tests.steps import db_steps, imports_steps
 from alma_spei_tests.testbase import BaseApiTest
 
-MASTER_VERSIONS = ("master-parser-v1", "master-observations-v1")
+MASTER_VERSIONS = ("master-parser-v1", "master-observations-v2")
 TAX_VERSIONS = ("tax-parser-v1", "tax-designation-v1")
 
 #: Validation codes of the new sources (contracts/imports.cljc ``row-messages``).
@@ -141,6 +143,42 @@ class TestMasterWorkbook(BaseApiTest):
         assert_that([(r["row-number"], codes_of(r)) for r in body["rows"]]).described_as(
             f"the {kind} row should be flagged with its reason"
         ).is_equal_to([(2, [code])])
+
+    @pytest.mark.parametrize(
+        ("written", "listed"),
+        [
+            pytest.param("MAŁOPOLSKIE", "małopolskie", id="upper-case"),
+            pytest.param("Śląskie", "śląskie", id="capital-letter"),
+            pytest.param("swietokrzyskie", "świętokrzyskie", id="no-polish-letters"),
+            pytest.param("Lodzkie", "łódzkie", id="capital-without-polish-letters"),
+        ],
+    )
+    def test_a_master_province_is_matched_whatever_its_case_or_polish_letters(
+        self, api: AlmaSpeiApi, tag: str, written: str, listed: str
+    ):
+        # 1. Upload a master CSV whose donor's province is written another way
+        # 2. Verification: the row is valid and stages the province as the list writes it
+        row = MasterRow(name=f"Jan Wojewódzki {tag}", province=written)
+        body = imports_steps.upload_staged(
+            api, f"{tag}.csv", master_csv([row]), source=ImportSource.MASTER
+        )
+        assert_that(
+            [(r["validation-state"], r["payload"].get("province")) for r in body["rows"]]
+        ).described_as(f"{written!r} should be read as {listed!r}").is_equal_to([("valid", listed)])
+
+    @pytest.mark.parametrize("province", ["Bawaria", "małopolska"], ids=["foreign", "other-form"])
+    def test_an_unknown_master_province_makes_the_row_invalid(
+        self, api: AlmaSpeiApi, tag: str, province: str
+    ):
+        # 1. Upload a master CSV whose donor's province matches no voivodeship
+        # 2. Verification: the row is staged invalid with the profile reason
+        row = MasterRow(name=f"Jan Zagraniczny {tag}", province=province)
+        body = imports_steps.upload_staged(
+            api, f"{tag}.csv", master_csv([row]), source=ImportSource.MASTER
+        )
+        assert_that([(r["validation-state"], codes_of(r)) for r in body["rows"]]).described_as(
+            f"the province {province!r} should make the row invalid"
+        ).is_equal_to([("invalid", [INVALID_MASTER_PROFILE])])
 
     @pytest.mark.parametrize(
         "column", [0, 6, 11, 24], ids=["name-heading", "year-heading", "1.5-heading", "summary"]

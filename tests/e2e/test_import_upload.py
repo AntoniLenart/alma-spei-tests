@@ -11,10 +11,11 @@ import re
 from typing import Any
 
 import allure
+import pytest
 from assertpy import assert_that, soft_assertions
 from playwright.sync_api import Page, expect
 
-from alma_spei_tests.constants import REVIEW_CURRENCY, CsvSeparator
+from alma_spei_tests.constants import RETRY_WITH_CURRENCY_BUG, REVIEW_CURRENCY, CsvSeparator
 from alma_spei_tests.data import BankRow, BankStatement, blank_only_csv, new_bank_statement
 from alma_spei_tests.pages import ImportMessages, LoginPage, ReviewMessages, ReviewPage
 from alma_spei_tests.steps import ui_steps
@@ -97,7 +98,7 @@ class TestUploadScreen(BaseE2ETest):
         imports.upload_button.click()
         expect(imports.heading).to_be_visible()
         assert_that(
-            imports.currency_input.evaluate("input => input.validity.valueMissing")
+            imports.currency_select.evaluate("select => select.validity.valueMissing")
         ).described_as("the currency should be required before the file is sent").is_true()
 
     def test_unsupported_file_type_is_refused_in_the_browser(self, signed_in_page: Page, tag: str):
@@ -214,7 +215,7 @@ class TestUploadFailures(BaseE2ETest):
         ui_steps.choose_import_file(
             imports, corrected, bank_statement.to_csv(), CsvSeparator.SEMICOLON
         )
-        imports.currency_input.fill(REVIEW_CURRENCY)
+        imports.currency_select.select_option(REVIEW_CURRENCY)
         imports.new_import_button.click()
         ui_steps.wait_for_summary(ReviewPage(signed_in_page), corrected)
 
@@ -266,6 +267,7 @@ class TestUploadFailures(BaseE2ETest):
         expect(imports.alert_message).to_have_text(ImportMessages.DUPLICATE)
         expect(imports.history_link).to_be_visible()
 
+    @pytest.mark.xfail(strict=True, reason=RETRY_WITH_CURRENCY_BUG)
     def test_failed_analysis_offers_a_confirmed_retry(self, signed_in_page: Page, tag: str):
         # 1. Upload a CSV without rows
         # 2. Verify the failure alert and status, and that retry needs confirmation

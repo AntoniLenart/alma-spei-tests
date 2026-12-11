@@ -120,6 +120,10 @@ class ErrorCode(StrEnum):
     PARSE_FAILED = "parse-failed"
     RESOURCE_LIMIT = "resource-limit"
     DUPLICATE_FILE = "duplicate-file"
+    #: A currency outside the approved list.
+    INVALID_CURRENCY = "invalid-currency"
+    #: An import that cannot be cancelled.
+    INELIGIBLE_IMPORT = "ineligible-import"
     RETRY_FILE_MISMATCH = "retry-file-mismatch"
     INELIGIBLE_RETRY = "ineligible-retry"
     STALE_IMPORT = "stale-import"
@@ -274,6 +278,14 @@ class ImportErrorPayload:
     INELIGIBLE_RETRY = {
         "code": ErrorCode.INELIGIBLE_RETRY,
         "message": "Można ponowić tylko ostatni nieudany lub wycofany import tego pliku.",
+    }
+    INVALID_CURRENCY = {
+        "code": ErrorCode.INVALID_CURRENCY,
+        "message": "Wybierz prawidłową walutę z listy.",
+    }
+    INELIGIBLE_CANCELLATION = {
+        "code": ErrorCode.INELIGIBLE_IMPORT,
+        "message": "Nie można anulować tego importu. Odśwież historię.",
     }
     STALE_IMPORT = {
         "code": ErrorCode.STALE_IMPORT,
@@ -474,9 +486,37 @@ class ReviewEventType(StrEnum):
     PREVIEW_CREATED = "preview-created"
 
 
-#: A reviewer-asserted currency (three upper-case letters; there is no default).
+#: A reviewer-asserted currency (one of ``CURRENCIES``; there is no default).
 REVIEW_CURRENCY = "PLN"
 OTHER_CURRENCY = "EUR"
+#: The approved currencies of bank imports and payment decisions, in the app's order.
+CURRENCIES = ("PLN", "EUR", "USD", "GBP", "CHF")
+#: Known app bug: the upload parser stops at 6 multipart parts, but a CSV retry that names
+#: its currency has 7 (file, source, separator, currency and the 3 retry fields).
+RETRY_WITH_CURRENCY_BUG = (
+    "app bug: the upload parser accepts at most 6 multipart parts, so a CSV retry that "
+    "also names its currency (7 parts) ends in a server error; the upload screen always "
+    "sends the currency, so no CSV file can be retried from the UI"
+)
+#: The 16 voivodeships a donor's province is chosen from, in the app's order.
+PROVINCES = (
+    "dolnośląskie",
+    "kujawsko-pomorskie",
+    "lubelskie",
+    "lubuskie",
+    "łódzkie",
+    "małopolskie",
+    "mazowieckie",
+    "opolskie",
+    "podkarpackie",
+    "podlaskie",
+    "pomorskie",
+    "śląskie",
+    "świętokrzyskie",
+    "warmińsko-mazurskie",
+    "wielkopolskie",
+    "zachodniopomorskie",
+)
 
 #: The longest evidence note a decision may carry.
 EVIDENCE_MAX_LENGTH = 500
@@ -503,6 +543,7 @@ class DonorFieldMessage(StrEnum):
     NAME = "Podaj nazwę lub imię i nazwisko darczyńcy."
     CITY = "Podaj miejscowość."
     POSTAL_CODE = "Podaj kod pocztowy w formacie XX-XXX."
+    PROVINCE = "Wybierz województwo z listy albo pozostaw pole puste."
     UNKNOWN_FIELD = "Formularz zawiera nieobsługiwane pole."
 
 
@@ -558,6 +599,7 @@ class ImportState(StrEnum):
     APPROVED = "approved"
     COMMITTED = "committed"
     UNDONE = "undone"
+    CANCELLED = "cancelled"
 
 
 class ImportEvent(StrEnum):
@@ -571,6 +613,7 @@ class ImportEvent(StrEnum):
     APPROVED = "approved"
     COMMITTED = "committed"
     UNDONE = "undone"
+    CANCELLED = "cancelled"
 
 
 class RowState(StrEnum):

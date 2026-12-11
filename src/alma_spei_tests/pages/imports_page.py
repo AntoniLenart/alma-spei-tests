@@ -177,8 +177,8 @@ class ImportsPage(BasePage):
         return self.page.locator("#import-separator")
 
     @property
-    def currency_input(self) -> Locator:
-        """The file's currency, confirmed once for every transfer in it."""
+    def currency_select(self) -> Locator:
+        """The file's currency, chosen from the approved list once for every transfer in it."""
         return self.page.locator("#import-currency")
 
     @property
