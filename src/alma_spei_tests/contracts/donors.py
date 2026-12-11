@@ -5,7 +5,7 @@ Mirrors ``src/common/alma_spei/common/contracts/donors.cljc`` (``donor``,
 ``audit-change``, ``audit-event``, ``history-response``, ``group-audit-value``).
 """
 
-from alma_spei_tests.constants import EntityType
+from alma_spei_tests.constants import PROVINCES, EntityType
 from alma_spei_tests.contracts.schema import (
     BOOLEAN,
     NONBLANK_STRING,
@@ -22,6 +22,8 @@ from alma_spei_tests.contracts.schema import (
 
 IDENTIFIER = Regex(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 ENTITY_TYPE = Enum(*(t.value for t in EntityType))
+#: A donor's province: one of the 16 voivodeships (#92).
+PROVINCE = Enum(*PROVINCES)
 VERSION = Int(1, SAFE_MAXIMUM)
 TOTAL = Int(0, SAFE_MAXIMUM)
 
@@ -34,7 +36,7 @@ DONOR = ClosedMap(
         "street": Maybe(STRING),
         "postal-code": Maybe(STRING),
         "city": Maybe(STRING),
-        "province": Maybe(STRING),
+        "province": Maybe(PROVINCE),
         "is-active": BOOLEAN,
         "version": VERSION,
     }

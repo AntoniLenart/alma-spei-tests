@@ -154,7 +154,7 @@ class TestExceptionDecisionsUi(BaseE2ETest):
         ui_steps.compare_with_donor(review, tag, donor["name"], donor["city"])
         ui_steps.assign_compared_donor(review)
         save = review.editor_button(ReviewMessages.SAVE_EXPLANATION)
-        expect(review.currency_input).to_have_value(REVIEW_CURRENCY)
+        expect(review.currency_select).to_have_value(REVIEW_CURRENCY)
         expect(save).to_be_disabled()
         expect(review.missing_checks).to_have_text(
             [

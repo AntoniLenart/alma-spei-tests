@@ -4,7 +4,8 @@ Mirrors ``src/common/alma_spei/common/contracts/execution.cljc``: ``backup``,
 ``commit-receipt``, ``undo-receipt``, ``outcome``, ``history``, the undo
 ``eligibility`` with its ``conflict`` codes, and the applied ``items-response``.
 Task 40 adds ``capabilities``, the history's ``uploaders`` and the outcome's
-``uploaded-by-name`` (current display labels, never usernames).
+``uploaded-by-name`` (current display labels, never usernames). #94 adds the
+history's ``cancellations``: who cancelled which attempt, and when.
 """
 
 from alma_spei_tests.contracts.decisions import JSON_OBJECT, SHA256, SUMMARY
@@ -65,7 +66,11 @@ OUTCOME = ClosedMap(
     }
 )
 UPLOADER = ClosedMap({"id": IDENTIFIER, "display-name": STRING})
-IMPORT_HISTORY = ClosedMap({"uploaders": Vector(UPLOADER), "batches": Vector(BATCH), **_PAGE})
+CANCELLATION = ClosedMap({"batch-id": IDENTIFIER, "actor-name": STRING, "occurred-at": STRING})
+IMPORT_HISTORY = ClosedMap(
+    {"uploaders": Vector(UPLOADER), "batches": Vector(BATCH), **_PAGE},
+    optional={"cancellations": Vector(CANCELLATION)},
+)
 CAPABILITIES = ClosedMap({"commit-enabled": BOOLEAN, "mode": Enum("disabled", "synthetic-test-v1")})
 CONFLICT = ClosedMap(
     {

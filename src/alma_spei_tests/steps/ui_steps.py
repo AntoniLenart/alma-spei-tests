@@ -259,7 +259,7 @@ def choose_import_file(
 @step("Confirm the file's currency {currency} and submit it")
 def submit_upload(imports: ImportsPage, currency: str = REVIEW_CURRENCY) -> ImportsPage:
     """Confirm the source currency once for the file and send it for matching."""
-    imports.currency_input.fill(currency)
+    imports.currency_select.select_option(currency)
     imports.upload_button.click()
     return imports
 
@@ -298,7 +298,7 @@ def retry_upload(
     imports: ImportsPage, filename: str, content: bytes, currency: str = REVIEW_CURRENCY
 ) -> ImportsPage:
     imports.choose_file(filename, content)
-    imports.currency_input.fill(currency)
+    imports.currency_select.select_option(currency)
     tick(imports.retry_confirmation)
     imports.retry_button.click()
     return imports
@@ -329,7 +329,7 @@ def wait_for_summary(review: ReviewPage, filename: str) -> ReviewPage:
 
 @step("Confirm the source currency {currency} and run the matching")
 def run_matching(review: ReviewPage, currency: str = REVIEW_CURRENCY) -> ReviewPage:
-    review.settings_currency_input.fill(currency)
+    review.settings_currency_select.select_option(currency)
     review.summary_button(ReviewMessages.RUN_MATCHING).click()
     expect(review.counts).to_be_visible()
     expect(review.idle_summary).to_be_visible()
@@ -397,9 +397,9 @@ def propose_new_donor(review: ReviewPage, profile: DonorProfile) -> ReviewPage:
 
 @step("Answer the payment question ({financial.currency}, {financial.disposition})")
 def answer_payment_question(review: ReviewPage, financial: Financial) -> ReviewPage:
-    """Type the currency and evidence, choose the treatment and confirm the overlap check."""
+    """Choose the currency and treatment, type the evidence and confirm the overlap check."""
     expect(review.payment_form).to_be_visible()
-    review.currency_input.fill(financial.currency or "")
+    review.currency_select.select_option(financial.currency or "")
     review.evidence_input.fill(financial.evidence)
     review.disposition_select.select_option(financial.disposition.value)
     if financial.overlap_checked:

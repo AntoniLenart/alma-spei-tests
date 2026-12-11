@@ -39,7 +39,7 @@ from alma_spei_tests.db import DbQueries
 from alma_spei_tests.steps import db_steps, imports_steps
 from alma_spei_tests.testbase import BaseApiTest
 
-MASTER_VERSIONS = ("master-parser-v1", "master-observations-v1")
+MASTER_VERSIONS = ("master-parser-v1", "master-observations-v2")
 TAX_VERSIONS = ("tax-parser-v1", "tax-designation-v1")
 
 #: Validation codes of the new sources (contracts/imports.cljc ``row-messages``).
