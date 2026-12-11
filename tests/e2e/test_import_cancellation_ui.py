@@ -129,6 +129,34 @@ class TestCancellationInTheHistory(BaseE2ETest):
             "the file should come back as a fresh attempt awaiting review"
         ).is_equal_to((SECOND_ATTEMPT, ImportState.REVIEW))
 
+    def test_the_cancelled_file_is_accepted_again_by_the_new_import_form(
+        self,
+        signed_in_page: Page,
+        api: AlmaSpeiApi,
+        staged_upload: dict[str, Any],
+        bank_statement: BankStatement,
+        tag: str,
+    ):
+        # 1. Cancel a staged import through the API
+        # 2. Open "Nowy import", choose the same file and separator, confirm PLN and send it
+        # 3. Verification: no duplicate-file refusal - the summary of the file opens for a
+        #    new batch: attempt 2, awaiting review
+        filename = f"{tag}.csv"
+        imports_steps.cancel_import(api, staged_upload["batch"])
+        imports = ui_steps.open_imports(signed_in_page)
+        ui_steps.choose_import_file(
+            imports, filename, bank_statement.to_csv(), CsvSeparator.SEMICOLON
+        )
+        ui_steps.submit_upload(imports)
+        review = ui_steps.wait_for_summary(ReviewPage(signed_in_page), filename)
+        assert_that(review.batch_id).described_as(
+            "the file should come back as a new batch"
+        ).is_not_none().is_not_equal_to(staged_upload["batch"]["id"])
+        batch = execution_steps.read_outcome(api, str(review.batch_id)).json()["batch"]
+        assert_that((batch["attempt-number"], batch["state"])).described_as(
+            "the file should come back as a fresh attempt awaiting review"
+        ).is_equal_to((SECOND_ATTEMPT, ImportState.REVIEW))
+
 
 @allure.feature("Import cancellation UI")
 class TestCancellationElsewhere(BaseE2ETest):
