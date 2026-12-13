@@ -17,7 +17,6 @@ from playwright.sync_api import Page, expect
 from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.config import Settings
 from alma_spei_tests.constants import (
-    RETRY_WITH_CURRENCY_BUG,
     REVIEW_CURRENCY,
     CsvSeparator,
     ImportState,
@@ -186,7 +185,6 @@ class TestUndoUi(BaseE2ETest):
 
 @allure.feature("Import undo UI")
 class TestReimportUi(BaseE2ETest):
-    @pytest.mark.xfail(strict=True, reason=RETRY_WITH_CURRENCY_BUG)
     def test_the_undone_file_can_be_reimported_as_a_fresh_attempt(
         self,
         signed_in_page: Page,

@@ -19,6 +19,7 @@ from alma_spei_tests.constants import (
     BANK_MAPPING_VERSION,
     BANK_PARSE_VERSION,
     IMPORT_FILE_LIMIT_BYTES,
+    REVIEW_CURRENCY,
     ROW_ERROR_MESSAGES,
     STAGED_BATCH_VERSION,
     ApiErrorPayload,
@@ -42,6 +43,15 @@ UNKNOWN_SOURCE = "payroll"
 
 #: An extension the bank adapter does not support.
 UNSUPPORTED_FILENAME_SUFFIX = ".xls"
+
+#: Every optional field of the upload form at once (a retry that names its currency). With
+#: the file, source and separator that is the whole form: one more part must be refused.
+EVERY_OPTIONAL_FIELD = {
+    "currency": REVIEW_CURRENCY,
+    "retry-batch-id": "00000000-0000-4000-8000-000000000000",
+    "version": "1",
+    "confirmed": "true",
+}
 
 
 @allure.feature("Bank import")
@@ -202,6 +212,12 @@ class TestUploadRejections(BaseApiTest):
             pytest.param(UNKNOWN_SOURCE, CsvSeparator.SEMICOLON, None, id="unknown-source"),
             pytest.param(
                 ImportSource.BANK, CsvSeparator.SEMICOLON, {"extra": "value"}, id="unknown-field"
+            ),
+            pytest.param(
+                ImportSource.BANK,
+                CsvSeparator.SEMICOLON,
+                {**EVERY_OPTIONAL_FIELD, "extra": "value"},
+                id="one-part-more-than-the-form-has",
             ),
         ],
     )

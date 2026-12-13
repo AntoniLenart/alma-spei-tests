@@ -13,14 +13,12 @@ The browser borrows the administrator's API session (``signed_in_page``).
 from typing import Any
 
 import allure
-import pytest
 from assertpy import assert_that, soft_assertions
 from playwright.sync_api import Dialog, Locator, Page, expect
 
 from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.config import Settings
 from alma_spei_tests.constants import (
-    RETRY_WITH_CURRENCY_BUG,
     CsvSeparator,
     ImportSource,
     ImportState,
@@ -96,7 +94,6 @@ class TestCancellationInTheHistory(BaseE2ETest):
         expect(execution.state_badge(entry)).to_have_text(ExecutionMessages.STATE_COMMITTED)
         expect(execution.cancel_button(entry)).to_have_count(0)
 
-    @pytest.mark.xfail(strict=True, reason=RETRY_WITH_CURRENCY_BUG)
     def test_the_cancelled_file_is_uploaded_again_from_its_history_entry(
         self,
         signed_in_page: Page,
