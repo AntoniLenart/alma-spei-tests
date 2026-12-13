@@ -30,14 +30,15 @@ class TestApplicationShell(BaseE2ETest):
     @pytest.mark.smoke
     def test_shell_shows_title_and_header(self, page: Page):
         # 1. Open the application shell
-        # 2. Verification: Polish document title and the Alma Spei / Baza darczyńców header
+        # 2. Verification: Polish document title, the Alma Spei logo (named for screen
+        #    readers) and the "Baza darczyńców" caption
         app = ui_steps.open_application(page)
         with soft_assertions():
             assert_that(app.title()).described_as(
                 "document title should be the Polish application title"
             ).is_equal_to(AppPage.EXPECTED_TITLE)
-            assert_that(app.heading.is_visible()).described_as(
-                "the 'Alma Spei' header should be visible"
+            assert_that(app.logo.is_visible()).described_as(
+                "the Alma Spei logo should be visible"
             ).is_true()
             assert_that(app.subtitle.is_visible()).described_as(
                 "the 'Baza darczyńców' subtitle should be visible"

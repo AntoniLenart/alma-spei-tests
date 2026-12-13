@@ -23,7 +23,8 @@ class ShellMessages:
 class AppPage(BasePage):
     path = "/"
 
-    HEADING = "Alma Spei"
+    #: The brand logo (sign-in screen and sidebar) and its text alternative.
+    LOGO_ALT = "Alma Spei — Hospicjum dla Dzieci"
     SUBTITLE = "Baza darczyńców"
     RECHECK_LABEL = "Sprawdź ponownie"
     SKIP_LINK = "Przejdź do treści"
@@ -31,8 +32,8 @@ class AppPage(BasePage):
 
     # --- locators -------------------------------------------------------------
     @property
-    def heading(self) -> Locator:
-        return self.page.get_by_role("heading", name=self.HEADING, exact=True)
+    def logo(self) -> Locator:
+        return self.page.get_by_role("img", name=self.LOGO_ALT, exact=True)
 
     @property
     def subtitle(self) -> Locator:
