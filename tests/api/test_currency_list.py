@@ -20,7 +20,6 @@ from alma_spei_tests.assertions import assert_error, assert_error_includes, asse
 from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.constants import (
     CURRENCIES,
-    RETRY_WITH_CURRENCY_BUG,
     REVIEW_CURRENCY,
     ImportErrorPayload,
     ImportSource,
@@ -78,7 +77,6 @@ class TestUploadCurrency(BaseApiTest):
         response = upload_in(api, f"{tag}.csv", content, REVIEW_CURRENCY, source=source)
         assert_error(response, HTTPStatus.BAD_REQUEST, ImportErrorPayload.INVALID_CURRENCY)
 
-    @pytest.mark.xfail(strict=True, reason=RETRY_WITH_CURRENCY_BUG)
     def test_a_retry_may_name_the_currency(
         self,
         api: AlmaSpeiApi,
