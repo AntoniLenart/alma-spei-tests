@@ -32,9 +32,11 @@ from alma_spei_tests.constants import (
     EvidenceKind,
     FieldErrorCode,
     ImportSource,
+    ObservationValueType,
     ReportErrorPayload,
     ReportFieldMessage,
     SubjectPresence,
+    TaxSubjectRole,
 )
 from alma_spei_tests.data.sources import (
     TAX_FIRST_DATA_ROW,
@@ -56,6 +58,7 @@ TAXPAYER_ROW, ANONYMOUS_ROW, COUPLE_ROW, INVALID_ROW = range(
     TAX_FIRST_DATA_ROW, TAX_FIRST_DATA_ROW + 4
 )
 PRESENT, ABSENT = SubjectPresence.PRESENT, SubjectPresence.ABSENT
+TAXPAYER, SPOUSE = TaxSubjectRole.TAXPAYER, TaxSubjectRole.SPOUSE
 EMPTY_PAGE = {"rows": [], "has-more": False}
 TAX_SOURCE_KEYS = {"kind", "provenance", "source-amount", "taxpayer-presence", "spouse-presence"}
 
@@ -165,9 +168,9 @@ class TestTaxEvidence(BaseApiTest):
             "each identification should be listed with its donor and tax year"
         ).is_equal_to(
             [
-                (locator(batch_id, TAXPAYER_ROW), "taxpayer", donor["id"], 2024),
-                (locator(batch_id, COUPLE_ROW), "spouse", None, None),
-                (locator(batch_id, COUPLE_ROW), "taxpayer", None, 2023),
+                (locator(batch_id, TAXPAYER_ROW), TAXPAYER, donor["id"], 2024),
+                (locator(batch_id, COUPLE_ROW), SPOUSE, None, None),
+                (locator(batch_id, COUPLE_ROW), TAXPAYER, None, 2023),
             ]
         )
 
@@ -249,7 +252,7 @@ class TestHistoricalObservations(BaseApiTest):
                     "row_number": MASTER_DATA_ROW,
                     "column_index": 7,
                     "observed_value": "120",
-                    "source_value_type": "number",
+                    "source_value_type": ObservationValueType.NUMBER,
                     "observed_year": 2021,
                     "observed_month": 3,
                 }
@@ -261,7 +264,14 @@ class TestHistoricalObservations(BaseApiTest):
             "the persisted observation should replace the staged cell, not repeat it"
         ).is_equal_to(
             [
-                (locator(batch_id, MASTER_DATA_ROW), 7, "120", "number", 2021, 3),
+                (
+                    locator(batch_id, MASTER_DATA_ROW),
+                    7,
+                    "120",
+                    ObservationValueType.NUMBER,
+                    2021,
+                    3,
+                ),
                 *(
                     (
                         locator(batch_id, MASTER_DATA_ROW),
@@ -427,7 +437,7 @@ def record_couple_and_taxpayer(db: DbQueries, batch_id: str, donor_id: str):
         batch_id,
         [
             {"row_number": TAXPAYER_ROW, "donor_id": donor_id, "tax_year": 2024},
-            {"row_number": COUPLE_ROW, "subject_role": "spouse", "tax_year": None},
+            {"row_number": COUPLE_ROW, "subject_role": SPOUSE, "tax_year": None},
             {"row_number": COUPLE_ROW, "tax_year": 2023},
         ],
     )

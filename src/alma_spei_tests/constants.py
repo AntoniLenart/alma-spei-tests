@@ -839,6 +839,20 @@ class SubjectPresence(StrEnum):
     UNKNOWN = "unknown"
 
 
+class TaxSubjectRole(StrEnum):
+    """Whom a tax identification names: the taxpayer or the spouse."""
+
+    TAXPAYER = "taxpayer"
+    SPOUSE = "spouse"
+
+
+class ObservationValueType(StrEnum):
+    """How a master cell was stored: the source-value-type of an observation."""
+
+    TEXT = "text"
+    NUMBER = "number"
+
+
 class ExportFormat(StrEnum):
     CSV = "csv"
     XLSX = "xlsx"
