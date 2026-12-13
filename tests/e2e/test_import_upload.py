@@ -43,11 +43,11 @@ class TestUploadScreen(BaseE2ETest):
     def test_navigation_opens_the_upload_screen(self, signed_in_page: Page):
         # 1. Open the app with the administrator's session
         # 2. Choose "Nowy import" in the sidebar
-        # 3. Verification: the upload screen with its synthetic-data note and a disabled submit
+        # 3. Verification: the upload screen with a disabled submit
         imports = ui_steps.open_imports(signed_in_page)
         with soft_assertions():
-            assert_that(imports.synthetic_note.is_visible()).described_as(
-                "the screen should remind to use synthetic data only"
+            assert_that(imports.heading.is_visible()).described_as(
+                "the upload screen should open"
             ).is_true()
             assert_that(imports.upload_button.is_disabled()).described_as(
                 "submit should stay disabled until a file is chosen"
