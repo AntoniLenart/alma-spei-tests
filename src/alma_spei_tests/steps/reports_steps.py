@@ -94,13 +94,34 @@ def commit_payments(
     ``currencies[i]``, PLN by default) and commit the import."""
     statement = payments_statement(tag, payments)
     batch_id = imports_steps.upload_staged(api, f"{tag}.csv", statement.to_csv())["batch"]["id"]
-    current = expect_status(api.donors.get(donor["id"]), HTTPStatus.OK, "Read donor").json()
+    current = _current_donor(api, donor)
     decisions = [
-        existing_donor(current["donor"], Financial(currency=currency))
+        existing_donor(current, Financial(currency=currency))
         for currency in (currencies or [REVIEW_CURRENCY] * len(payments))
     ]
     review_steps.decide_rows(api, batch_id, decisions)
     return execution_steps.commit_import(api, batch_id)
+
+
+@step("Commit the payments of {tag}, one donor per line")
+def commit_donor_payments(
+    api: AlmaSpeiApi, tag: str, payments: Sequence[tuple[Mapping[str, Any], dt.date, str]]
+) -> CommittedImport:
+    """Setup step: one statement line per ``(donor, date, amount)``, each linked to its
+    donor as a new PLN payment, and commit the import."""
+    statement = payments_statement(tag, [(day, amount) for _, day, amount in payments])
+    batch_id = imports_steps.upload_staged(api, f"{tag}.csv", statement.to_csv())["batch"]["id"]
+    current = {donor["id"]: _current_donor(api, donor) for donor, _, _ in payments}
+    decisions = [
+        existing_donor(current[donor["id"]], Financial(currency=REVIEW_CURRENCY))
+        for donor, _, _ in payments
+    ]
+    review_steps.decide_rows(api, batch_id, decisions)
+    return execution_steps.commit_import(api, batch_id)
+
+
+def _current_donor(api: AlmaSpeiApi, donor: Mapping[str, Any]) -> dict[str, Any]:
+    return expect_status(api.donors.get(donor["id"]), HTTPStatus.OK, "Read donor").json()["donor"]
 
 
 # --- source evidence ------------------------------------------------------------------

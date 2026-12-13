@@ -167,9 +167,11 @@ class TestValidationReport(BaseE2ETest):
         # 1. Choose the master database or the 1.5% tax list and a one-row CSV
         # 2. Send it for a format check, without clicking anything else
         # 3. Verification: the report row is visible straight away, and there is no
-        #    collapsed "Szczegóły odczytu pliku" section to open
+        #    collapsed "Szczegóły odczytu pliku" section to open; one region only is
+        #    named "Raport wierszy importu", so a screen reader does not announce it twice
         imports = open_with_file(signed_in_page, source, f"{tag}.csv", one_row_file(source, tag))
         ui_steps.submit_source_check(imports)
+        expect(imports.report).to_have_count(1)
         expect(imports.report_rows).to_have_count(1)
         expect(imports.report_rows).to_be_visible()
         expect(imports.report_details).to_have_count(0)

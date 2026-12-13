@@ -111,6 +111,9 @@ ROUTES = (
     Route("GET", "/api/reports/bank"),
     Route("GET", "/api/reports/sources/{id}"),
     Route("POST", "/api/reports/bank/export"),
+    Route("GET", "/api/mailings/preview"),
+    Route("GET", "/api/mailings/history"),
+    Route("POST", "/api/mailings/export"),
 )
 
 PROTECTED = tuple(route for route in ROUTES if not route.public)

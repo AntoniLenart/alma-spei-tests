@@ -79,6 +79,9 @@ class ApiPath(StrEnum):
     REPORTS_BANK = "/api/reports/bank"
     REPORTS_BANK_EXPORT = "/api/reports/bank/export"
     REPORTS_SOURCES = "/api/reports/sources"
+    MAILINGS_PREVIEW = "/api/mailings/preview"
+    MAILINGS_EXPORT = "/api/mailings/export"
+    MAILINGS_HISTORY = "/api/mailings/history"
     UNKNOWN = "/api/does-not-exist"
 
 
@@ -913,3 +916,58 @@ class ReportExport:
 #: Report pages: the default size and the allowed range.
 REPORT_DEFAULT_LIMIT = 25
 REPORT_MAX_LIMIT = 100
+
+
+# --- mailing lists ------------------------------------------------------------------
+class RecipientKind(StrEnum):
+    """A mailing-list row: one donor, or a correspondence group's single envelope."""
+
+    DONOR = "donor"
+    GROUP = "group"
+
+
+class MailingErrorPayload:
+    """``{code, message}`` of mailing-list refusals (validation bodies add ``errors``)."""
+
+    VALIDATION = {"code": ErrorCode.VALIDATION, "message": "Sprawdź kryteria listy wysyłkowej."}
+    EXPORT_QUERY = {
+        "code": ErrorCode.VALIDATION,
+        "message": "Parametry eksportu podaj w formularzu.",
+    }
+    PREVIEW_EXPIRED = {
+        "code": "mailing-preview-stale",
+        "message": "Podgląd wygasł. Wczytaj go ponownie.",
+    }
+    SELECTION_CHANGED = {
+        "code": "mailing-preview-stale",
+        "message": "Lista odbiorców zmieniła się. Wczytaj podgląd ponownie.",
+    }
+
+
+class MailingFieldMessage(StrEnum):
+    """Per-field ``errors[].message`` of a mailing-list validation response."""
+
+    BANK_YEAR = "Podaj prawidłowy rok wpłaty."
+    TAX_YEAR = "Podaj prawidłowy rok podatkowy."
+    FORMAT = "Wybierz format CSV albo XLSX."
+    PREVIEW_TOKEN = "Odśwież podgląd listy wysyłkowej."
+    GENERIC = "Nieprawidłowe dane formularza."
+    UNKNOWN_FIELD = "Formularz zawiera nieobsługiwane pole."
+
+
+class MailingExport:
+    """The mailing-list download: file, sheet and Polish headings."""
+
+    FILENAME = "lista-wysylkowa"
+    SHEET = "Lista wysyłkowa"
+    HEADINGS = ("Adresat", "Ulica", "Kod pocztowy", "Miejscowość")
+    #: The version of the stored year filters of an export.
+    FILTER_SCHEMA_VERSION = 1
+
+
+#: A preview token: an expiry in epoch seconds, a dot and a 43-character signature.
+PREVIEW_TOKEN_PATTERN = r"[0-9]{1,12}\.[A-Za-z0-9_-]{43}"
+#: How long a preview token stays valid, in seconds.
+PREVIEW_TOKEN_SECONDS = 600
+#: Mailing preview and history pages: the default size.
+MAILING_DEFAULT_LIMIT = 25

@@ -19,6 +19,7 @@ from alma_spei_tests.clients.correspondence import CorrespondenceClient
 from alma_spei_tests.clients.donors import DonorsClient
 from alma_spei_tests.clients.health import HealthClient
 from alma_spei_tests.clients.imports import ImportsClient
+from alma_spei_tests.clients.mailings import MailingsClient
 from alma_spei_tests.clients.reports import ReportsClient
 from alma_spei_tests.http import AuthSession
 
@@ -33,6 +34,7 @@ class AlmaSpeiApi:
         self.correspondence = CorrespondenceClient(session)
         self.imports = ImportsClient(session)
         self.reports = ReportsClient(session)
+        self.mailings = MailingsClient(session)
 
     @classmethod
     def connect(cls, base_url: str, *, timeout: float) -> "AlmaSpeiApi":
