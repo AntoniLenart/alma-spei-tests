@@ -48,6 +48,10 @@ from alma_spei_tests.contracts.imports import (
     SOURCE_UPLOAD_RESPONSE,
     UPLOAD_RESPONSE,
 )
+from alma_spei_tests.contracts.mailings import (
+    MAILING_HISTORY_RESPONSE,
+    MAILING_PREVIEW_RESPONSE,
+)
 from alma_spei_tests.contracts.reconciliation import RECONCILIATION_RESPONSE
 from alma_spei_tests.contracts.reports import BANK_REPORT_RESPONSE, EVIDENCE_RESPONSE
 from alma_spei_tests.contracts.schema import Schema
@@ -85,6 +89,8 @@ __all__ = [
     "RECONCILIATION_RESPONSE",
     "BANK_REPORT_RESPONSE",
     "EVIDENCE_RESPONSE",
+    "MAILING_HISTORY_RESPONSE",
+    "MAILING_PREVIEW_RESPONSE",
     "QUEUE_RESPONSE",
     "ROWS_RESPONSE",
     "SOURCE_ROWS_RESPONSE",
