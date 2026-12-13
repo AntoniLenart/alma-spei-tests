@@ -454,6 +454,19 @@ class DbQueries:
     def archive_donor(self, donor_id: str):
         self.client.execute("UPDATE donors SET is_active = false WHERE id = %s", (donor_id,))
 
+    # --- source evidence (no app path writes it yet; seeded for the report reads) -----
+    def record_tax_roles(self, batch_id: str, roles: Sequence[Mapping[str, object]]):
+        """Store tax identification evidence for staged rows of tax batch ``batch_id``;
+        each role changes the probe role (row 1/1, taxpayer, no donor, 2024)."""
+        for changes in roles:
+            self.client.execute(*_tax_role_insert(batch_id, {**PROBE_TAX_ROLE, **changes}))
+
+    def record_observations(self, batch_id: str, observations: Sequence[Mapping[str, object]]):
+        """Persist observations for staged rows of master batch ``batch_id``; each one
+        changes the probe observation (row 1/1, column 7, "120", number, 2024)."""
+        for changes in observations:
+            self.client.execute(*_observation_insert(batch_id, changes))
+
     # --- synthetic demo data ---------------------------------------------------
     def donors_with_ids(self, ids: list[str]) -> list[dict[str, Any]]:
         """The donors with these ids, by name then id."""
