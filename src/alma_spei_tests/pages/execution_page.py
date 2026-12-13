@@ -48,7 +48,13 @@ class ExecutionMessages:
     CONFIRM_UNDO = "Potwierdzam cofnięcie importu"
     UNDONE_HEADING = "Import został cofnięty"
     REIMPORT = "Wczytaj ten sam plik ponownie"
-    REIMPORT_HEADING = "Nowa próba po cofnięciu importu"
+    REIMPORT_HEADING = "Nowa próba importu"
+    # cancellation: the action says "delete", the state says "cancelled"
+    CANCEL_IMPORT = "Usuń import"
+    CANCEL_QUESTION = (
+        "Anulować import? Historia pozostanie zachowana, a dane darczyńców i wpłat nie zmienią się."
+    )
+    CANCELLED_BY = "Anulowano: "
     NOT_LATEST = "Można wycofać wyłącznie ostatni zatwierdzony import."
 
     # batch context <dt> labels and state labels
@@ -59,6 +65,7 @@ class ExecutionMessages:
     STATE_COMMITTED = "Zapisany"
     STATE_REVIEW = "Oczekuje na weryfikację"
     STATE_UNDONE = "Cofnięty"
+    STATE_CANCELLED = "Anulowany"
 
     @staticmethod
     def summary(new_donors: int, new_payments: int, duplicates: int) -> str:
@@ -150,6 +157,16 @@ class ExecutionPage(BasePage):
 
     def state_badge(self, entry: Locator) -> Locator:
         return entry.locator("span.state-badge")
+
+    def cancel_button(self, entry: Locator) -> Locator:
+        return entry.get_by_role("button", name=ExecutionMessages.CANCEL_IMPORT, exact=True)
+
+    def reimport_link(self, entry: Locator) -> Locator:
+        return entry.get_by_role("link", name=ExecutionMessages.REIMPORT, exact=True)
+
+    def cancellation_note(self, entry: Locator) -> Locator:
+        """``Anulowano: <who> · <when>`` under a cancelled attempt."""
+        return entry.locator("p", has_text=ExecutionMessages.CANCELLED_BY)
 
     def open_entry_details(self, entry: Locator):
         entry.locator("summary", has_text=ExecutionMessages.ENTRY_DETAILS).click()

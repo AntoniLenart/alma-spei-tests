@@ -219,7 +219,7 @@ class ReviewPage(BasePage):
         return self.page.locator("section.automatic-summary[aria-busy='false']")
 
     @property
-    def settings_currency_input(self) -> Locator:
+    def settings_currency_select(self) -> Locator:
         return self.page.locator("#automatic-currency")
 
     @property
@@ -374,7 +374,7 @@ class ReviewPage(BasePage):
         )
 
     @property
-    def currency_input(self) -> Locator:
+    def currency_select(self) -> Locator:
         return self.page.locator("#decision-currency")
 
     @property

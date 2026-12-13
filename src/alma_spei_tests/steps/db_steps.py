@@ -94,6 +94,11 @@ def probe_donor(db: DbQueries, actor_id: str, **changes: object) -> str | None:
     return db.donor_violation(actor_id, **changes)
 
 
+@step("Count donors whose province is not one of the listed voivodeships")
+def count_unlisted_provinces(db: DbQueries, provinces: Sequence[str]) -> int:
+    return db.unlisted_provinces(provinces)
+
+
 @step("Probe a donation with {changes} (rolled back)")
 def probe_donation(db: DbQueries, actor_id: str, **changes: object) -> str | None:
     return db.donation_violation(actor_id, **changes)
@@ -203,6 +208,11 @@ def count_import_attempts(db: DbQueries, sha256: str) -> int:
 @step("Read the events of import batch {batch_id}")
 def read_import_events(db: DbQueries, batch_id: str) -> list[tuple[str, str | None]]:
     return db.import_batch_events(batch_id)
+
+
+@step("Read who moved import {batch_id} between which states")
+def read_import_transitions(db: DbQueries, batch_id: str) -> list[tuple[str, str, str | None, str]]:
+    return db.import_batch_transitions(batch_id)
 
 
 @step("Read the staged rows of import batch {batch_id}")

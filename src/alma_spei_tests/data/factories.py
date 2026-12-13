@@ -18,7 +18,7 @@ from typing import Any
 
 from faker import Faker
 
-from alma_spei_tests.constants import EntityType
+from alma_spei_tests.constants import PROVINCES, EntityType
 
 _LOCALE = "pl_PL"
 
@@ -124,7 +124,7 @@ def new_donor_profile(
         street=fake.street_address(),
         postal_code=fake.postcode(),
         city=fake.city(),
-        province=fake.administrative_unit(),
+        province=fake.random_element(PROVINCES),
     )
 
 

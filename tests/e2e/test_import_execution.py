@@ -16,7 +16,11 @@ from playwright.sync_api import Page, expect
 
 from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.config import Settings
-from alma_spei_tests.constants import REVIEW_CURRENCY, CsvSeparator, ImportState
+from alma_spei_tests.constants import (
+    REVIEW_CURRENCY,
+    CsvSeparator,
+    ImportState,
+)
 from alma_spei_tests.data import (
     BankStatement,
     DonorFactory,

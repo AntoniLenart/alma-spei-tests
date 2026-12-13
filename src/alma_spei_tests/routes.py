@@ -84,6 +84,7 @@ ROUTES = (
     Route("GET", "/api/imports"),
     Route("POST", "/api/imports/commit"),
     Route("POST", "/api/imports/undo-last"),
+    Route("POST", "/api/imports/{id}/cancel"),
     Route("POST", "/api/imports/{id}/previews/{preview}/backup"),
     Route("GET", "/api/imports/{id}/outcome"),
     Route("GET", "/api/imports/{id}/commit-items"),

@@ -42,11 +42,11 @@ class TestUploadScreen(BaseE2ETest):
     def test_navigation_opens_the_upload_screen(self, signed_in_page: Page):
         # 1. Open the app with the administrator's session
         # 2. Choose "Nowy import" in the sidebar
-        # 3. Verification: the upload screen with its synthetic-data note and a disabled submit
+        # 3. Verification: the upload screen with a disabled submit
         imports = ui_steps.open_imports(signed_in_page)
         with soft_assertions():
-            assert_that(imports.synthetic_note.is_visible()).described_as(
-                "the screen should remind to use synthetic data only"
+            assert_that(imports.heading.is_visible()).described_as(
+                "the upload screen should open"
             ).is_true()
             assert_that(imports.upload_button.is_disabled()).described_as(
                 "submit should stay disabled until a file is chosen"
@@ -97,7 +97,7 @@ class TestUploadScreen(BaseE2ETest):
         imports.upload_button.click()
         expect(imports.heading).to_be_visible()
         assert_that(
-            imports.currency_input.evaluate("input => input.validity.valueMissing")
+            imports.currency_select.evaluate("select => select.validity.valueMissing")
         ).described_as("the currency should be required before the file is sent").is_true()
 
     def test_unsupported_file_type_is_refused_in_the_browser(self, signed_in_page: Page, tag: str):
@@ -214,7 +214,7 @@ class TestUploadFailures(BaseE2ETest):
         ui_steps.choose_import_file(
             imports, corrected, bank_statement.to_csv(), CsvSeparator.SEMICOLON
         )
-        imports.currency_input.fill(REVIEW_CURRENCY)
+        imports.currency_select.select_option(REVIEW_CURRENCY)
         imports.new_import_button.click()
         ui_steps.wait_for_summary(ReviewPage(signed_in_page), corrected)
 

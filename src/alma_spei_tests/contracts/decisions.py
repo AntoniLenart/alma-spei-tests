@@ -7,7 +7,7 @@ reports the current ``catalog-version``, complete decisions keep the revision
 they were accepted under, and previews bind it (rule ``review-preview-v2``).
 """
 
-from alma_spei_tests.contracts.donors import ENTITY_TYPE
+from alma_spei_tests.contracts.donors import ENTITY_TYPE, PROVINCE
 from alma_spei_tests.contracts.imports import BATCH, IDENTIFIER, POSITIVE, ROW_COUNT, STAGED_ROW
 from alma_spei_tests.contracts.schema import (
     BOOLEAN,
@@ -35,7 +35,7 @@ PROFILE = ClosedMap(
         "first-name": Maybe(STRING),
         "street": Maybe(STRING),
         "postal-code": Maybe(STRING),
-        "province": Maybe(STRING),
+        "province": Maybe(PROVINCE),
     }
 )
 FINANCIAL = ClosedMap(

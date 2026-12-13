@@ -13,6 +13,7 @@ import pytest
 from playwright.sync_api import Locator, Page, ViewportSize, expect
 
 from alma_spei_tests.pages import (
+    AppPage,
     AuthMessages,
     DonorListPage,
     ExecutionMessages,
@@ -70,11 +71,11 @@ class TestStartScreen(BaseE2ETest):
 
 @allure.feature("Workspace UI")
 class TestSidebar(BaseE2ETest):
-    def test_the_sidebar_labels_the_data_as_fictional(self, signed_in_page: Page):
+    def test_the_sidebar_shows_the_alma_spei_logo(self, signed_in_page: Page):
         # 1. Open the app with the administrator's session
-        # 2. Verification: the account panel says this is a test version with invented data
-        login = LoginPage(signed_in_page).open()
-        expect(login.demo_label).to_be_visible()
+        # 2. Verification: the sidebar shows the Alma Spei logo, named for screen readers
+        LoginPage(signed_in_page).open()
+        expect(AppPage(signed_in_page).logo).to_be_visible()
 
     def test_the_current_screen_is_marked_in_the_navigation(self, signed_in_page: Page):
         # 1. Open the app with the administrator's session

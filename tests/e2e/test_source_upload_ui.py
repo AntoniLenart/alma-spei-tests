@@ -72,7 +72,7 @@ class TestDocumentType(BaseE2ETest):
         )
         expect(imports.chosen_source).to_have_text(ImportMessages.SOURCES[ImportSource.BANK])
         expect(imports.format_help).to_have_text(ImportMessages.FORMAT_HELP[ImportSource.BANK])
-        expect(imports.currency_input).to_be_visible()
+        expect(imports.currency_select).to_be_visible()
         expect(imports.step_labels).to_have_text(list(ImportMessages.STEPS))
 
     @pytest.mark.parametrize("source", SOURCE_TYPES)
@@ -85,7 +85,7 @@ class TestDocumentType(BaseE2ETest):
         #    settings, a "check the file" button and only the two steps up to the report
         imports = ui_steps.choose_import_source(ui_steps.open_imports(signed_in_page), source)
         expect(imports.format_help).to_have_text(ImportMessages.FORMAT_HELP[source])
-        expect(imports.currency_input).to_have_count(0)
+        expect(imports.currency_select).to_have_count(0)
         expect(imports.donor_type_select).to_have_count(0)
         expect(imports.check_button).to_be_visible()
         expect(imports.step_labels).to_have_text(list(ImportMessages.SOURCE_STEPS))

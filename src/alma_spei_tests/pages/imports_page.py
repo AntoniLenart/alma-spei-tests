@@ -29,7 +29,6 @@ class ImportMessages:
 
     NAV = "Nowy import"
     HEADING = "Import danych"
-    SYNTHETIC_NOTE = "Wersja testowa. Używaj wyłącznie danych syntetycznych."
     #: The import steps of a bank statement, in order; the current one is marked
     #: ``aria-current="step"``.
     STEPS = ("Plik", "Sprawdzenie danych", "Weryfikacja", "Podsumowanie", "Zatwierdzenie")
@@ -150,10 +149,6 @@ class ImportsPage(BasePage):
         return self.page.get_by_role("heading", name=ImportMessages.HEADING, exact=True)
 
     @property
-    def synthetic_note(self) -> Locator:
-        return self.page.get_by_text(ImportMessages.SYNTHETIC_NOTE, exact=True)
-
-    @property
     def source_select(self) -> Locator:
         """The document type: bank statement, master database or 1.5% tax list."""
         return self.page.get_by_role("combobox", name=ImportMessages.SOURCE_LABEL)
@@ -177,8 +172,8 @@ class ImportsPage(BasePage):
         return self.page.locator("#import-separator")
 
     @property
-    def currency_input(self) -> Locator:
-        """The file's currency, confirmed once for every transfer in it."""
+    def currency_select(self) -> Locator:
+        """The file's currency, chosen from the approved list once for every transfer in it."""
         return self.page.locator("#import-currency")
 
     @property

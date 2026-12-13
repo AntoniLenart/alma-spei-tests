@@ -68,6 +68,18 @@ class ImportsClient(BaseClient):
             headers=headers,
         )
 
+    def cancel(
+        self,
+        batch_id: str,
+        payload: Mapping[str, object],
+        *,
+        headers: HeaderOverrides | None = None,
+    ) -> httpx.Response:
+        """Cancel an attempt that is not committed; the history keeps it as cancelled."""
+        return self._session.post(
+            f"{self.batch_path(batch_id)}/cancel", json=payload, headers=headers
+        )
+
     def rows(self, batch_id: str, **page: int | str) -> httpx.Response:
         """A page of the batch's staged rows (``limit``/``offset``)."""
         return self._session.get(f"{self.batch_path(batch_id)}/rows", params=page)
