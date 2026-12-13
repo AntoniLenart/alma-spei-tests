@@ -29,7 +29,6 @@ class ImportMessages:
 
     NAV = "Nowy import"
     HEADING = "Import danych"
-    SYNTHETIC_NOTE = "Wersja testowa. Używaj wyłącznie danych syntetycznych."
     #: The import steps of a bank statement, in order; the current one is marked
     #: ``aria-current="step"``.
     STEPS = ("Plik", "Sprawdzenie danych", "Weryfikacja", "Podsumowanie", "Zatwierdzenie")
@@ -148,10 +147,6 @@ class ImportsPage(BasePage):
     @property
     def heading(self) -> Locator:
         return self.page.get_by_role("heading", name=ImportMessages.HEADING, exact=True)
-
-    @property
-    def synthetic_note(self) -> Locator:
-        return self.page.get_by_text(ImportMessages.SYNTHETIC_NOTE, exact=True)
 
     @property
     def source_select(self) -> Locator:
