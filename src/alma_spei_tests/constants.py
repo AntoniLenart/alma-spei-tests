@@ -76,6 +76,9 @@ class ApiPath(StrEnum):
     IMPORT_CAPABILITIES = "/api/imports/capabilities"
     IMPORT_COMMIT = "/api/imports/commit"
     IMPORT_UNDO_LAST = "/api/imports/undo-last"
+    REPORTS_BANK = "/api/reports/bank"
+    REPORTS_BANK_EXPORT = "/api/reports/bank/export"
+    REPORTS_SOURCES = "/api/reports/sources"
     UNKNOWN = "/api/does-not-exist"
 
 
@@ -795,3 +798,118 @@ class GroupMessages:
     #: Suggestions per page: the default and the allowed range.
     DEFAULT_LIMIT = 25
     MAX_LIMIT = 100
+
+
+# --- financial reports ------------------------------------------------------------
+class ReportGrain(StrEnum):
+    """How the bank report groups its totals: by receipt month or year."""
+
+    MONTH = "month"
+    YEAR = "year"
+
+
+class ReportDonorStatus(StrEnum):
+    """The bank report's filter on the current donor record."""
+
+    ALL = "all"
+    ACTIVE = "active"
+    ARCHIVED = "archived"
+
+
+class EvidenceKind(StrEnum):
+    """The sections of an import's source evidence (``kind``)."""
+
+    TAX_SOURCE = "tax-source"
+    TAX_EVIDENCE = "tax-evidence"
+    HISTORICAL = "historical-observation"
+
+
+class SubjectPresence(StrEnum):
+    """Whether a tax row names its taxpayer or spouse."""
+
+    PRESENT = "present"
+    ABSENT = "absent"
+    UNKNOWN = "unknown"
+
+
+class TaxSubjectRole(StrEnum):
+    """Whom a tax identification names: the taxpayer or the spouse."""
+
+    TAXPAYER = "taxpayer"
+    SPOUSE = "spouse"
+
+
+class ObservationValueType(StrEnum):
+    """How a master cell was stored: the source-value-type of an observation."""
+
+    TEXT = "text"
+    NUMBER = "number"
+
+
+class ExportFormat(StrEnum):
+    CSV = "csv"
+    XLSX = "xlsx"
+
+
+class ReportErrorPayload:
+    """``{code, message}`` of report refusals (validation bodies add ``errors``)."""
+
+    VALIDATION = {"code": ErrorCode.VALIDATION, "message": "Sprawdź parametry zestawienia."}
+    BAD_IMPORT_ID = {
+        "code": ErrorCode.VALIDATION,
+        "message": "Nieprawidłowy identyfikator importu.",
+    }
+    EXPORT_QUERY = {
+        "code": ErrorCode.VALIDATION,
+        "message": "Parametry eksportu podaj w formularzu.",
+    }
+    EXPORT_LIMIT = {
+        "code": "report-export-limit",
+        "message": "Raport zawiera ponad 5000 wpłat. Zawęź kryteria i spróbuj ponownie.",
+    }
+
+
+class ReportFieldMessage(StrEnum):
+    """Polish per-field messages of report validation (contracts/reports.cljc)."""
+
+    PERIOD = "Wybierz prawidłowy okres lub rok podatkowy."
+    FORMAT = "Wybierz format CSV albo XLSX."
+    MINIMUM_AMOUNT = (
+        "Podaj kwotę jako liczbę dziesiętną z kropką, z maksymalnie czterema miejscami po"
+        " przecinku."
+    )
+    DONOR_STATUS = "Wybierz prawidłowy status darczyńcy."
+    #: Any field without its own message (grain, limit, offset, kind, tax-year).
+    GENERIC = "Nieprawidłowe dane formularza."
+    UNKNOWN_FIELD = "Formularz zawiera nieobsługiwane pole."
+
+
+class ReportExport:
+    """The bank report download: file, Polish headings and row kinds."""
+
+    CSV_CONTENT_TYPE = "text/csv; charset=utf-8"
+    XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    FILENAME = "zestawienie-wplat"
+    SHEET = "Zestawienie wpłat"
+    HEADINGS = (
+        "Rodzaj pozycji",
+        "Początek okresu",
+        "Data wpłaty",
+        "Waluta",
+        "Kwota",
+        "Liczba wpłat",
+        "Identyfikator wpłaty",
+        "Identyfikator darczyńcy",
+        "Identyfikator importu",
+        "Arkusz",
+        "Wiersz",
+    )
+    TOTAL_ROW = "Suma okresu"
+    PAYMENT_ROW = "Wpłata"
+    #: The most payments one download may hold.
+    PAYMENT_LIMIT = 5000
+
+
+#: Report pages: the default size and the allowed range.
+REPORT_DEFAULT_LIMIT = 25
+REPORT_MAX_LIMIT = 100

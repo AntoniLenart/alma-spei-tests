@@ -16,6 +16,8 @@ cleanup always runs, independent of whether the test passed:
   batch, the same batch with both rows decided, and then committed (no
   teardown: imports have no delete endpoint, review decisions write nothing
   canonical, and a commit is permanent, undoable-once history).
+* ``report_year`` - an early year with no bank payments, so a report test's
+  committed payments are the only ones in that year.
 
 Logins are throttled per client address (30 per 15 minutes), so e2e tests that
 are not about logging in borrow an API session via ``signed_in_page`` instead of
@@ -50,6 +52,7 @@ from alma_spei_tests.steps import (
     donors_steps,
     execution_steps,
     imports_steps,
+    reports_steps,
     review_steps,
     ui_steps,
 )
@@ -133,6 +136,12 @@ def committed_import(api: AlmaSpeiApi, decided_upload: dict[str, Any]) -> Commit
     usual; its imported payments stay attributed to this batch.
     """
     return execution_steps.commit_import(api, decided_upload["batch"]["id"])
+
+
+@pytest.fixture
+def report_year(api: AlmaSpeiApi) -> int:
+    """A year with no bank payments; dates in it belong to this test only."""
+    return reports_steps.unused_year(api)
 
 
 # --- accounts -----------------------------------------------------------------
