@@ -13,6 +13,7 @@ from alma_spei_tests.pages.execution_page import ExecutionMessages, ExecutionPag
 from alma_spei_tests.pages.imports_page import ImportMessages, ImportsPage
 from alma_spei_tests.pages.login_page import AuthMessages, LoginPage
 from alma_spei_tests.pages.mailings_page import MailingMessages, MailingsPage
+from alma_spei_tests.pages.reports_page import ReportMessages, ReportsPage
 from alma_spei_tests.pages.review_page import ReviewMessages, ReviewPage
 
 __all__ = [
@@ -32,6 +33,8 @@ __all__ = [
     "LoginPage",
     "MailingMessages",
     "MailingsPage",
+    "ReportMessages",
+    "ReportsPage",
     "ReviewMessages",
     "ReviewPage",
     "ShellMessages",
