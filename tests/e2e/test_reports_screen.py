@@ -46,8 +46,8 @@ class TestBankReportScreen(BaseE2ETest):
         )
         expect(reports.field(ReportMessages.FROM)).to_have_value(f"{year}-01-01")
         expect(reports.field(ReportMessages.TO)).to_have_value(f"{year}-12-31")
-        expect(reports.field(ReportMessages.GRAIN)).to_have_value("month")
-        expect(reports.field(ReportMessages.DONOR_STATUS)).to_have_value("all")
+        expect(reports.select(ReportMessages.GRAIN)).to_have_value("month")
+        expect(reports.select(ReportMessages.DONOR_STATUS)).to_have_value("all")
 
     def test_the_report_shows_the_totals_and_the_payments(
         self, signed_in_page: Page, api: AlmaSpeiApi, donor: Donor, report_year: int, tag: str

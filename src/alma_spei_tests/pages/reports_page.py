@@ -64,7 +64,13 @@ class ReportsPage(BasePage):
 
     # --- bank payments --------------------------------------------------------------
     def field(self, label: str) -> Locator:
+        """A text or date input by its label."""
         return self.page.get_by_label(label, exact=True)
+
+    def select(self, label: str) -> Locator:
+        """A select by its accessible name. Its label element also holds the option texts,
+        so a label lookup would not match it exactly."""
+        return self.page.get_by_role("combobox", name=label, exact=True)
 
     @property
     def show_report(self) -> Locator:
@@ -104,7 +110,7 @@ class ReportsPage(BasePage):
 
     @property
     def source_file(self) -> Locator:
-        return self.field(ReportMessages.SOURCE_FILE)
+        return self.select(ReportMessages.SOURCE_FILE)
 
     def source_option(self, filename: str) -> Locator:
         """The picker option of the import uploaded as ``filename``."""
