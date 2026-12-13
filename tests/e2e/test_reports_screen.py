@@ -25,7 +25,7 @@ from alma_spei_tests.constants import (
     ReportFieldMessage,
 )
 from alma_spei_tests.data.sources import TAX_FIRST_DATA_ROW, TaxRow, TaxSubject, tax_csv
-from alma_spei_tests.pages import ReportMessages, ReportsPage
+from alma_spei_tests.pages import LoginPage, ReportMessages, ReportsPage
 from alma_spei_tests.steps import imports_steps, reports_steps
 from alma_spei_tests.testbase import BaseE2ETest
 
@@ -137,6 +137,25 @@ class TestBankReportScreen(BaseE2ETest):
                     ReportExport.PAYMENT_ROW,
                 ]
             )
+
+    def test_the_report_works_from_the_keyboard(
+        self, signed_in_page: Page, api: AlmaSpeiApi, donor: Donor, report_year: int, tag: str
+    ):
+        # 1. Commit a payment in the report year
+        # 2. Focus "Zestawienia finansowe" in the sidebar and press Enter; set the dates, then
+        #    press Enter in the minimum amount field
+        # 3. Verification: the screen opens with its heading focused and the report of the
+        #    year is shown
+        reports_steps.commit_payments(api, tag, [(dt.date(report_year, 4, 1), "3,00")], donor)
+        LoginPage(signed_in_page).open().nav_button(ReportMessages.NAV).press("Enter")
+        reports = ReportsPage(signed_in_page)
+        expect(reports.heading).to_be_focused()
+        reports.field(ReportMessages.FROM).fill(f"{report_year:04d}-01-01")
+        reports.field(ReportMessages.TO).fill(f"{report_year:04d}-12-31")
+        reports.field(ReportMessages.MINIMUM).press("Enter")
+        expect(reports.table_rows(ReportMessages.TOTALS_TABLE)).to_have_text(
+            [f"04.{report_year}{REVIEW_CURRENCY}3,001"]
+        )
 
     def test_a_reversed_range_shows_the_polish_message(self, signed_in_page: Page):
         # 1. Show the report from 31 December to 1 January of the same year
