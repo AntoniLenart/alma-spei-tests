@@ -20,7 +20,7 @@ from playwright.sync_api import Page, expect
 from alma_spei_tests.clients import AlmaSpeiApi
 from alma_spei_tests.constants import MailingExport, MailingFieldMessage
 from alma_spei_tests.data import DonorFactory, new_donor_profile
-from alma_spei_tests.pages import MailingMessages, MailingsPage
+from alma_spei_tests.pages import LoginPage, MailingMessages, MailingsPage
 from alma_spei_tests.steps import correspondence_steps, reports_steps
 from alma_spei_tests.testbase import BaseE2ETest
 
@@ -108,6 +108,26 @@ class TestMailingScreen(BaseE2ETest):
         expect(newest).to_contain_text("CSV")
         expect(newest).to_contain_text(MailingMessages.BANK_YEAR_CRITERIA.format(year=report_year))
         check_file(download.suggested_filename, rows)
+
+    def test_the_screen_works_from_the_keyboard(
+        self,
+        signed_in_page: Page,
+        api: AlmaSpeiApi,
+        donor_factory: DonorFactory,
+        report_year: int,
+        tag: str,
+    ):
+        # 1. Pay a donor and a group member in the report year
+        # 2. Focus "Listy wysyłkowe" in the sidebar and press Enter; type the bank year and
+        #    press Enter
+        # 3. Verification: the screen opens and the preview shows two envelopes
+        paid_single_and_group(api, donor_factory, report_year, tag)
+        LoginPage(signed_in_page).open().nav_button(MailingMessages.NAV).press("Enter")
+        mailings = MailingsPage(signed_in_page)
+        expect(mailings.heading).to_be_focused()
+        mailings.bank_year.fill(str(report_year))
+        mailings.bank_year.press("Enter")
+        expect(mailings.summary_value(MailingMessages.ENVELOPES)).to_have_text("2")
 
     def test_an_invalid_year_shows_the_polish_message(self, signed_in_page: Page):
         # 1. Open the mailing screen and preview the bank year "20x4"
