@@ -1,0 +1,1 @@
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/7521e940-6fc9-483d-b813-9fdf6bc31d6a/cancel "HTTP/1.1 403 Forbidden"

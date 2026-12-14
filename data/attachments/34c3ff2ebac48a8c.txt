@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Ksawery Martin QA-168a6b81-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Ada Mydlak QA-168a6b81-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Robert Dawidczyk QA-168a6b81-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Ksawery Martin QA-168a6b81-1', 'city': 'Kraków', 'first-name': 'Ksawery', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-168a6b81 1', 'is-active': True, 'id': '58569fde-a3e1-451e-b238-51ef1f98f50f', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Ada Mydlak QA-168a6b81-2', 'city': 'Kraków', 'first-name': 'Ada', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-168a6b81 1', 'is-active': True, 'id': 'ea2c4f49-011c-45ac-8bb0-810d23e60b1f', 'version': 1, 'province': 'kujawsko-pomorskie'}] under 'Państwo QA-168a6b81'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 58569fde-a3e1-451e-b238-51ef1f98f50f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/58569fde-a3e1-451e-b238-51ef1f98f50f/correspondence-group "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 068f41ca-ebc1-4c2e-8063-11dfbeb42fda
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/068f41ca-ebc1-4c2e-8063-11dfbeb42fda/correspondence-group "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Ask for household suggestions of donor 068f41ca-ebc1-4c2e-8063-11dfbeb42fda with None
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/068f41ca-ebc1-4c2e-8063-11dfbeb42fda/household-suggestions "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 58569fde-a3e1-451e-b238-51ef1f98f50f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/58569fde-a3e1-451e-b238-51ef1f98f50f/history "HTTP/1.1 200 OK"

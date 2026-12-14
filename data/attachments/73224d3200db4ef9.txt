@@ -1,0 +1,8 @@
+08:13:52 INFO  step: STEP: Create donor 'Mikołaj Parafiniuk QA-870d82ec'
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:52 INFO  step: STEP: Update donor 0f9fe495-b096-44b9-90ba-8eec506d9bc2
+08:13:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/0f9fe495-b096-44b9-90ba-8eec506d9bc2 "HTTP/1.1 200 OK"
+08:13:52 INFO  step: STEP: Update donor 0f9fe495-b096-44b9-90ba-8eec506d9bc2
+08:13:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/0f9fe495-b096-44b9-90ba-8eec506d9bc2 "HTTP/1.1 200 OK"
+08:13:52 INFO  step: STEP: Open donor card 0f9fe495-b096-44b9-90ba-8eec506d9bc2
+08:13:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0f9fe495-b096-44b9-90ba-8eec506d9bc2 "HTTP/1.1 200 OK"

@@ -1,0 +1,36 @@
+08:14:16 INFO  step: STEP: Upload 'QA-e3d7ade7.csv' and expect it to be staged
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:16 INFO  step: STEP: Create donor 'Dagmara Klorek QA-e3d7ade7'
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:16 INFO  step: STEP: Decide every row of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Decide row 1 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5 ('existing-donor')
+08:14:16 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Read the review versions of row 1 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:16 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Decide row 2 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5 ('existing-donor')
+08:14:16 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Read the review versions of row 2 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:16 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Commit import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Prepare, back up and approve import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Create a ready preview of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Prepare a preview of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  step: STEP: Read the review versions of row 1 of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Request a preview of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5 at batch version 4
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/preview "HTTP/1.1 201 Created"
+08:14:16 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:16 INFO  step: STEP: Request a backup receipt for preview 9ecc5d25-b5a8-4165-b5ec-38500f88d22f of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/previews/9ecc5d25-b5a8-4165-b5ec-38500f88d22f/backup "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Submit an import commit
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Read the undo eligibility of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/undo-eligibility "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Undo committed import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/outcome "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Submit an undo of the latest import
+08:14:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+08:14:16 INFO  step: STEP: Read the undo eligibility of import bacb99e6-7424-4b4f-ba9d-f30e2810fcf5
+08:14:16 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/bacb99e6-7424-4b4f-ba9d-f30e2810fcf5/undo-eligibility "HTTP/1.1 200 OK"

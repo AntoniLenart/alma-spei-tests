@@ -1,0 +1,14 @@
+08:13:44 INFO  step: STEP: Create donor 'Kajetan Neugebauer QA-c1ef7412-1'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Create donor 'Maksymilian Sommerfeld QA-c1ef7412-2'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Create donor 'Anastazja Ruszel QA-c1ef7412-3'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Kajetan Neugebauer QA-c1ef7412-1', 'city': 'Kraków', 'first-name': 'Kajetan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1ef7412 1', 'is-active': True, 'id': '49e8d264-4d74-40da-b982-030bc2b3fadf', 'version': 1, 'province': 'śląskie'}, {'entity-type': 'individual', 'name': 'Maksymilian Sommerfeld QA-c1ef7412-2', 'city': 'Kraków', 'first-name': 'Maksymilian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1ef7412 1', 'is-active': True, 'id': '38cc1809-bf61-45d4-a8f1-ae2b81c65051', 'version': 1, 'province': 'podlaskie'}] under 'Państwo QA-c1ef7412'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Dissolve correspondence group 1c4e0745-908c-4ae7-b686-3d6f58813ada at version 1
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/1c4e0745-908c-4ae7-b686-3d6f58813ada/dissolve "HTTP/1.1 200 OK"
+08:13:44 INFO  step: STEP: Read the change history of donor 49e8d264-4d74-40da-b982-030bc2b3fadf
+08:13:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/49e8d264-4d74-40da-b982-030bc2b3fadf/history "HTTP/1.1 200 OK"
+08:13:44 INFO  step: STEP: Read the change history of donor 38cc1809-bf61-45d4-a8f1-ae2b81c65051
+08:13:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/38cc1809-bf61-45d4-a8f1-ae2b81c65051/history "HTTP/1.1 200 OK"

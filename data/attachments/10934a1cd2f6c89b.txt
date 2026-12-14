@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-9f1c33fb.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read preview 00000000-0000-4000-8000-000000000000 of import 57e7b257-7f6c-4156-a4b4-ada990a5ec10
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/57e7b257-7f6c-4156-a4b4-ada990a5ec10/previews/00000000-0000-4000-8000-000000000000 "HTTP/1.1 404 Not Found"

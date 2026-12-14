@@ -1,0 +1,6 @@
+08:13:50 INFO  step: STEP: Create donor 'Bruno Giersz QA-a6b2a5f6'
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:50 INFO  step: STEP: Archive donor 710175ca-b53b-488f-8851-f7186f4cf50f
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/710175ca-b53b-488f-8851-f7186f4cf50f/archive "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Read the change history of donor 710175ca-b53b-488f-8851-f7186f4cf50f
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/710175ca-b53b-488f-8851-f7186f4cf50f/history "HTTP/1.1 200 OK"

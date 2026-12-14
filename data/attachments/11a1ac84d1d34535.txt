@@ -1,0 +1,14 @@
+08:16:11 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:11 INFO  step: STEP: Create donor 'Emil Strządała QA-dd17e768'
+08:16:11 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:11 INFO  step: STEP: Create donor 'Konstanty Cichowlas QA-dd17e768-cel'
+08:16:11 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:11 INFO  step: STEP: Open the donor list
+08:16:11 INFO  step: STEP: Search donors for 'QA-dd17e768'
+08:16:11 INFO  step: STEP: Open the card of donor 'Emil Strządała QA-dd17e768'
+08:16:11 INFO  step: STEP: Open the merge dialog and choose 'Konstanty Cichowlas QA-dd17e768-cel' as the profile to keep
+08:16:12 INFO  step: STEP: Choose 'target' for every differing field
+08:16:12 INFO  step: STEP: Update donor 45499f8b-0eb9-416a-a5a0-04eb31bc0ff6
+08:16:12 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/45499f8b-0eb9-416a-a5a0-04eb31bc0ff6 "HTTP/1.1 200 OK"
+08:16:12 INFO  step: STEP: Open donor card 45499f8b-0eb9-416a-a5a0-04eb31bc0ff6
+08:16:12 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/45499f8b-0eb9-416a-a5a0-04eb31bc0ff6 "HTTP/1.1 200 OK"

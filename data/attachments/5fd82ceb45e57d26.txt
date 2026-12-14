@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Marek Turoń QA-c03dc497-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Bianka Iwańczyk QA-c03dc497-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Jerzy Osipowicz QA-c03dc497-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the canonical catalogue revision
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Marek Turoń QA-c03dc497-1', 'city': 'Kraków', 'first-name': 'Marek', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c03dc497 1', 'is-active': True, 'id': 'c48cbf5e-861e-4264-b4fb-3d0ddb4d802b', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Bianka Iwańczyk QA-c03dc497-2', 'city': 'Kraków', 'first-name': 'Bianka', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c03dc497 1', 'is-active': True, 'id': '3f65f7e5-5fff-4964-894c-28ea00cd48dd', 'version': 1, 'province': 'lubuskie'}] under 'Państwo QA-c03dc497'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the canonical catalogue revision
+INFO     step:_decorator.py:52 STEP: Update correspondence group 6977dd97-ca02-4db5-90a8-fde8a430db28
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/6977dd97-ca02-4db5-90a8-fde8a430db28 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the canonical catalogue revision
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group 6977dd97-ca02-4db5-90a8-fde8a430db28 at version 2
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/6977dd97-ca02-4db5-90a8-fde8a430db28/dissolve "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the canonical catalogue revision

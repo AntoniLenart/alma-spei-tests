@@ -1,0 +1,4 @@
+08:14:53 INFO  step: STEP: Create donor 'Maksymilian Woszczak QA-feb73280'
+08:14:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:53 INFO  step: STEP: List donors {'search': 'QA-feb7328_'}
+08:14:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-feb7328_ "HTTP/1.1 200 OK"

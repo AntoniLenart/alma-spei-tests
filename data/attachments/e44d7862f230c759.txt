@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-fbcbb29b.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import 5f9b3370-c21e-423f-821a-95cb189b7f50
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/5f9b3370-c21e-423f-821a-95cb189b7f50/cancel "HTTP/1.1 200 OK"

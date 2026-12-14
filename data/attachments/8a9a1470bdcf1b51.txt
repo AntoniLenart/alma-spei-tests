@@ -1,0 +1,4 @@
+08:13:51 INFO  step: STEP: Open donor card ec3a1868-c566-4c57-b8ae-3bd0a360f09b
+08:13:51 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/ec3a1868-c566-4c57-b8ae-3bd0a360f09b "HTTP/1.1 404 Not Found"
+08:13:51 INFO  step: STEP: Read the change history of donor ec3a1868-c566-4c57-b8ae-3bd0a360f09b
+08:13:51 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/ec3a1868-c566-4c57-b8ae-3bd0a360f09b/history "HTTP/1.1 404 Not Found"

@@ -1,0 +1,1 @@
+08:15:20 INFO  step: STEP: Count donors whose province is not one of the listed voivodeships

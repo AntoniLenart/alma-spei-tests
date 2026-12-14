@@ -1,0 +1,15 @@
+08:14:40 INFO  step: STEP: Upload 'QA-405117e5.csv' and expect it to be staged
+08:14:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:40 INFO  step: STEP: Create donor 'Szymon Mironiuk QA-405117e5'
+08:14:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:40 INFO  step: STEP: Decide row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d ('existing-donor')
+08:14:40 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d
+08:14:40 INFO  step: STEP: Read the review versions of row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d
+08:14:40 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/90f23c81-8658-4e62-9964-6b83cb319c5d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/90f23c81-8658-4e62-9964-6b83cb319c5d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  step: STEP: Read the review versions of row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d
+08:14:40 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/90f23c81-8658-4e62-9964-6b83cb319c5d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  step: STEP: Submit a decision payload for row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d
+08:14:40 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/90f23c81-8658-4e62-9964-6b83cb319c5d/rows/1/1/decision "HTTP/1.1 409 Conflict"
+08:14:40 INFO  step: STEP: Read the decision of row 1 of import 90f23c81-8658-4e62-9964-6b83cb319c5d
+08:14:40 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/90f23c81-8658-4e62-9964-6b83cb319c5d/rows/1/1/decision "HTTP/1.1 200 OK"

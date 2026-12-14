@@ -1,0 +1,38 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-effcf8ed.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kajetan Klaus QA-effcf8ed'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 7c38f619-b0d7-400a-91c2-3268e768a314 of import b12dcdf9-5370-457d-94f7-e1b2ed633d2d
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b12dcdf9-5370-457d-94f7-e1b2ed633d2d/previews/7c38f619-b0d7-400a-91c2-3268e768a314/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Grzegorz Brudny QA-effcf8ed-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 6254ac6b-340b-4e80-8e34-ff5009a8de50
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/6254ac6b-340b-4e80-8e34-ff5009a8de50 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Merge donor 6254ac6b-340b-4e80-8e34-ff5009a8de50 into 9264e615-55f5-4ea5-b179-af80fbdbdb83
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/6254ac6b-340b-4e80-8e34-ff5009a8de50/merge "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 6254ac6b-340b-4e80-8e34-ff5009a8de50
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/6254ac6b-340b-4e80-8e34-ff5009a8de50 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 9264e615-55f5-4ea5-b179-af80fbdbdb83
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/9264e615-55f5-4ea5-b179-af80fbdbdb83 "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor '@SUM(A1:A9) QA-bbd0199b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 9c51aab2-47aa-4db3-bb13-3e1b2219c01a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/9c51aab2-47aa-4db3-bb13-3e1b2219c01a "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-bbd0199b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-bbd0199b "HTTP/1.1 200 OK"

@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Oskar Suszko QA-95402f64'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-95402f64
+INFO     step:_decorator.py:52 STEP: Upload 'QA-95402f64.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import d260aab2-8025-4cfb-9b18-fc2ce31080a1 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d260aab2-8025-4cfb-9b18-fc2ce31080a1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d260aab2-8025-4cfb-9b18-fc2ce31080a1/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d260aab2-8025-4cfb-9b18-fc2ce31080a1/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import d260aab2-8025-4cfb-9b18-fc2ce31080a1
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d260aab2-8025-4cfb-9b18-fc2ce31080a1/rows/1/1/decision "HTTP/1.1 200 OK"

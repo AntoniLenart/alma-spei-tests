@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Stanisław Śmieszek QA-749f41fe'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-749f41fe
+INFO     step:_decorator.py:52 STEP: Upload 'QA-749f41fe.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 5e9483d8-2a14-425f-ad72-dc364717871a under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 5e9483d8-2a14-425f-ad72-dc364717871a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/5e9483d8-2a14-425f-ad72-dc364717871a/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/5e9483d8-2a14-425f-ad72-dc364717871a/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the review history of import 5e9483d8-2a14-425f-ad72-dc364717871a {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/5e9483d8-2a14-425f-ad72-dc364717871a/review-events "HTTP/1.1 200 OK"

@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Kornel Karaśkiewicz QA-629abc8a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-629abc8a.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the readiness blockers of import 5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/5c5b1ae7-aba7-47a0-856d-f5c9c06a7a7a/review-blockers "HTTP/1.1 200 OK"

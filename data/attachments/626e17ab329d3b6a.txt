@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Mateusz Dorobisz QA-8d4306d8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Blanka Baranowicz QA-8d4306d8-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17/merge "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Merge donor bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17/merge "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Open donor card bdd945b4-d9df-49b9-b6c7-429d2f4d6c17
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 78a4d6e8-c174-4764-81e4-07a8552249a0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/78a4d6e8-c174-4764-81e4-07a8552249a0 "HTTP/1.1 200 OK"

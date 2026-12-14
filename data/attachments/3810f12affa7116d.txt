@@ -1,0 +1,2 @@
+08:14:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+08:14:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/180be57e-0b8b-45f7-a4cc-3d48fc1e0460/dissolve "HTTP/1.1 401 Unauthorized"

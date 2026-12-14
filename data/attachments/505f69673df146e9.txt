@@ -1,0 +1,23 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-abd4d804.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Mateusz Szlachcic QA-abd4d804'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 4a6c0f93-559a-410c-b700-ed727b24a36e ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 4a6c0f93-559a-410c-b700-ed727b24a36e ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 4a6c0f93-559a-410c-b700-ed727b24a36e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 4a6c0f93-559a-410c-b700-ed727b24a36e at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the planned effects of preview d754b933-e0d8-418b-99e9-f6c87dacb93d {'limit': 2, 'offset': 2}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4a6c0f93-559a-410c-b700-ed727b24a36e/previews/d754b933-e0d8-418b-99e9-f6c87dacb93d/items?limit=2&offset=2 "HTTP/1.1 200 OK"

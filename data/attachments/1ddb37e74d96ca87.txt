@@ -1,0 +1,6 @@
+08:14:43 INFO  step: STEP: Upload 'QA-d3f902d7.csv' and expect it to be staged
+08:14:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:43 INFO  step: STEP: Create donor 'Blanka Dziurla QA-d3f902d7'
+08:14:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:43 INFO  step: STEP: Look up existing payments for import 8e0ebc9b-f627-4ccf-a9e5-d708636d4ac3 with [('donor-id', 'e08ca29a-f4f7-413e-9668-eea7686f26cd')]
+08:14:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8e0ebc9b-f627-4ccf-a9e5-d708636d4ac3/payments?donor-id=e08ca29a-f4f7-413e-9668-eea7686f26cd "HTTP/1.1 200 OK"

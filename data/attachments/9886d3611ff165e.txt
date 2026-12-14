@@ -1,0 +1,9 @@
+08:13:18 INFO  step: STEP: Create account qa.8b020ab200a6
+08:13:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:13:18 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+08:13:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+08:13:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+08:13:19 INFO  step: STEP: Change the password
+08:13:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 422 Unprocessable Entity"
+08:13:19 INFO  step: STEP: Deactivate account 17277933-4d3d-4c77-b3da-85b037a7293b
+08:13:19 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/17277933-4d3d-4c77-b3da-85b037a7293b "HTTP/1.1 200 OK"

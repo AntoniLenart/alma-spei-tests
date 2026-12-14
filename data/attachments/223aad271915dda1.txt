@@ -1,0 +1,18 @@
+08:13:54 INFO  step: STEP: Create donor 'Malwina Rup QA-b99b7271'
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Create donor 'Jędrzej Bracha QA-b99b7271'
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Stage one row per sender for QA-b99b7271
+08:13:54 INFO  step: STEP: Upload 'QA-b99b7271.csv' and expect it to be staged
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Decide row 1 of import 27cf2650-5fdb-4151-bd2b-4c37b141b389 ('existing-donor')
+08:13:54 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 27cf2650-5fdb-4151-bd2b-4c37b141b389
+08:13:54 INFO  step: STEP: Read the review versions of row 1 of import 27cf2650-5fdb-4151-bd2b-4c37b141b389
+08:13:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/27cf2650-5fdb-4151-bd2b-4c37b141b389/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:54 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/27cf2650-5fdb-4151-bd2b-4c37b141b389/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:54 INFO  step: STEP: Reconcile import 27cf2650-5fdb-4151-bd2b-4c37b141b389 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:54 INFO  step: STEP: Read the review versions of row 1 of import 27cf2650-5fdb-4151-bd2b-4c37b141b389
+08:13:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/27cf2650-5fdb-4151-bd2b-4c37b141b389/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/27cf2650-5fdb-4151-bd2b-4c37b141b389/reconciliation "HTTP/1.1 200 OK"
+08:13:54 INFO  step: STEP: Read the decision of row 1 of import 27cf2650-5fdb-4151-bd2b-4c37b141b389
+08:13:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/27cf2650-5fdb-4151-bd2b-4c37b141b389/rows/1/1/decision "HTTP/1.1 200 OK"

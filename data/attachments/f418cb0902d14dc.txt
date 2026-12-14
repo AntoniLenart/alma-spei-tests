@@ -1,0 +1,6 @@
+08:13:15 INFO  step: STEP: Create account qa.a66b0c4deb90
+08:13:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:13:15 INFO  step: STEP: Edit account b4111675-88ce-47cc-8342-53539a084228 with header overrides {<Header.CSRF_TOKEN: 'X-CSRF-Token'>: None}
+08:13:15 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/b4111675-88ce-47cc-8342-53539a084228 "HTTP/1.1 403 Forbidden"
+08:13:15 INFO  step: STEP: Deactivate account b4111675-88ce-47cc-8342-53539a084228
+08:13:15 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/b4111675-88ce-47cc-8342-53539a084228 "HTTP/1.1 200 OK"

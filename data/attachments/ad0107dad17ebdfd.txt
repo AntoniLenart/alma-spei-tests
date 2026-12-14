@@ -1,0 +1,11 @@
+08:16:21 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:21 INFO  step: STEP: Upload 'QA-37ce087b.csv' and expect it to be staged
+08:16:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:21 INFO  step: STEP: Cancel import cf4f3946-32d3-4f54-bce3-41bcc14806a1
+08:16:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cf4f3946-32d3-4f54-bce3-41bcc14806a1/cancel "HTTP/1.1 200 OK"
+08:16:21 INFO  step: STEP: Open the import upload screen
+08:16:22 INFO  step: STEP: Choose 'QA-37ce087b.csv' in the upload form
+08:16:22 INFO  step: STEP: Confirm the file's currency PLN and submit it
+08:16:22 INFO  step: STEP: Wait for the import summary of 'QA-37ce087b.csv'
+08:16:22 INFO  step: STEP: Read the outcome of import 652eb3ca-979a-4524-b273-2f21f320867f
+08:16:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/652eb3ca-979a-4524-b273-2f21f320867f/outcome "HTTP/1.1 200 OK"

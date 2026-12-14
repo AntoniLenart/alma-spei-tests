@@ -1,0 +1,4 @@
+08:14:38 INFO  step: STEP: Upload 'QA-ffdb4d21.csv' and expect it to be staged
+08:14:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:38 INFO  step: STEP: Read the historical-observation evidence of import 19d9c81f-66be-4409-94e2-ae8418900e21 {}
+08:14:38 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/19d9c81f-66be-4409-94e2-ae8418900e21?kind=historical-observation "HTTP/1.1 200 OK"

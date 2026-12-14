@@ -1,0 +1,33 @@
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1098-01-01&to=1098-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Mieszko Skoneczna QA-ee7a0d3e-p'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Wojciech Łapacz QA-ee7a0d3e-m'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Mieszko Skoneczna QA-ee7a0d3e-p', 'city': 'Wodzisław Śląski', 'first-name': 'Mieszko', 'postal-code': '43-977', 'street': None, 'is-active': True, 'id': 'da0c1267-b67f-40ab-b530-bfd4647c5289', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Wojciech Łapacz QA-ee7a0d3e-m', 'city': 'Konin', 'first-name': 'Wojciech', 'postal-code': '45-410', 'street': 'aleja Sawickiej 53', 'is-active': True, 'id': '264f1587-4e5d-4ba6-b9fe-88c3cd8b4df9', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Rodzina Niepełna QA-ee7a0d3e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-ee7a0d3e, one donor per line
+INFO     step:_decorator.py:52 STEP: Upload 'QA-ee7a0d3e.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/264f1587-4e5d-4ba6-b9fe-88c3cd8b4df9 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 0190b8a3-1681-4933-8b6c-601baf7779af ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0190b8a3-1681-4933-8b6c-601baf7779af/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/0190b8a3-1681-4933-8b6c-601baf7779af/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0190b8a3-1681-4933-8b6c-601baf7779af/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 0190b8a3-1681-4933-8b6c-601baf7779af at batch version 3
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0190b8a3-1681-4933-8b6c-601baf7779af/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 17f2d0df-8b45-4112-96b1-6da3924300c2 of import 0190b8a3-1681-4933-8b6c-601baf7779af
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0190b8a3-1681-4933-8b6c-601baf7779af/previews/17f2d0df-8b45-4112-96b1-6da3924300c2/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 1098} (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1098 "HTTP/1.1 200 OK"

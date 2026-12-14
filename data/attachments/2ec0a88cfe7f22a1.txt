@@ -1,0 +1,6 @@
+08:13:52 INFO  step: STEP: Upload 'QA-7a5763cd.csv' and expect it to be staged
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:52 INFO  step: STEP: Propose donor 'Marcel Połom QA-7a5763cd' for import a3c0dc10-35fd-4201-9f91-c6b787d64032
+08:13:52 INFO  step: STEP: Read the review versions of row 1 of import a3c0dc10-35fd-4201-9f91-c6b787d64032
+08:13:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a3c0dc10-35fd-4201-9f91-c6b787d64032/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a3c0dc10-35fd-4201-9f91-c6b787d64032/donor-proposals "HTTP/1.1 201 Created"

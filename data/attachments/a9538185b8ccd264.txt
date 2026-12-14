@@ -1,0 +1,30 @@
+08:15:20 INFO  step: STEP: Upload 'QA-9d2d8e49.csv' and expect it to be staged
+08:15:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:20 INFO  step: STEP: Create donor 'Robert Gogół QA-9d2d8e49'
+08:15:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:20 INFO  step: STEP: Decide every row of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Decide row 1 of import dc294c08-8709-4cbb-b6cc-0f8528721319 ('existing-donor')
+08:15:20 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Read the review versions of row 1 of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:20 INFO  step: STEP: Decide row 2 of import dc294c08-8709-4cbb-b6cc-0f8528721319 ('existing-donor')
+08:15:20 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Read the review versions of row 2 of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:20 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:20 INFO  step: STEP: Read the canonical catalogue revision
+08:15:20 INFO  step: STEP: Commit import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Prepare, back up and approve import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Create a ready preview of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Prepare a preview of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:20 INFO  step: STEP: Read the review versions of row 1 of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:21 INFO  step: STEP: Request a preview of import dc294c08-8709-4cbb-b6cc-0f8528721319 at batch version 4
+08:15:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/preview "HTTP/1.1 201 Created"
+08:15:21 INFO  step: STEP: Confirm a backup of the ready preview
+08:15:21 INFO  step: STEP: Request a backup receipt for preview 86b9080b-2776-4efc-8f41-8f795cab151c of import dc294c08-8709-4cbb-b6cc-0f8528721319
+08:15:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/dc294c08-8709-4cbb-b6cc-0f8528721319/previews/86b9080b-2776-4efc-8f41-8f795cab151c/backup "HTTP/1.1 200 OK"
+08:15:21 INFO  step: STEP: Submit an import commit
+08:15:21 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:15:21 INFO  step: STEP: Read the canonical catalogue revision

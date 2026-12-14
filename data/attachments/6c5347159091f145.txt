@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-638dd29d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the tax-source evidence of import 7aadfada-169e-47c8-bc6d-7b8b63c8910a {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/7aadfada-169e-47c8-bc6d-7b8b63c8910a?kind=tax-source "HTTP/1.1 200 OK"

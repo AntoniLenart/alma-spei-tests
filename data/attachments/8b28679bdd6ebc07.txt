@@ -1,0 +1,41 @@
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1073-01-01&to=1073-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Wiktor Pesta QA-6f7d96b1-0'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Szymon Piegza QA-6f7d96b1-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Robert Galek QA-6f7d96b1-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Szymon Piegza QA-6f7d96b1-1', 'city': 'Żagań', 'first-name': 'Szymon', 'postal-code': '74-515', 'street': 'aleja Robotnicza 45', 'is-active': True, 'id': 'e050f9e2-11a6-4d51-ae17-d2afc4beb844', 'version': 1, 'province': 'warmińsko-mazurskie'}, {'entity-type': 'individual', 'name': 'Robert Galek QA-6f7d96b1-2', 'city': 'Olkusz', 'first-name': 'Robert', 'postal-code': '46-207', 'street': 'plac Chopina 77/33', 'is-active': True, 'id': 'c8e97fc8-9b3f-407a-865c-e611f6c9d7b7', 'version': 1, 'province': 'mazowieckie'}] under 'Rodzina Kontraktowa QA-6f7d96b1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-6f7d96b1, one donor per line
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6f7d96b1.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/0f663dd9-e88d-4706-932b-dee364508ab5 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/c8e97fc8-9b3f-407a-865c-e611f6c9d7b7 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 8b88467c-8394-4b71-b41b-24b7c4f58f30 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 0c32c78d-93b4-4b09-bf60-ecc80d700fed of import 8b88467c-8394-4b71-b41b-24b7c4f58f30
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/8b88467c-8394-4b71-b41b-24b7c4f58f30/previews/0c32c78d-93b4-4b09-bf60-ecc80d700fed/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 1073} (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1073 "HTTP/1.1 200 OK"

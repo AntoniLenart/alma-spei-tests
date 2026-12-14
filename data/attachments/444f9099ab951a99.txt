@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open the account management panel
+INFO     step:_decorator.py:52 STEP: Create account qa.5a0a7294d4ac through the panel
+INFO     step:_decorator.py:52 STEP: Log in as qa.5a0a7294d4ac
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List accounts
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Deactivate account 3daff845-8a95-4f4f-991c-c0bb7f951bb9
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/3daff845-8a95-4f4f-991c-c0bb7f951bb9 "HTTP/1.1 200 OK"

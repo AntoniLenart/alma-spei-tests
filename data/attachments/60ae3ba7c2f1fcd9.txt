@@ -1,0 +1,8 @@
+08:13:42 INFO  step: STEP: Create donor 'Anastazja Duszczak QA-df751d5c-1'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Artur Zacharewicz QA-df751d5c-2'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Karol Smardz QA-df751d5c-3'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Submit a new correspondence group
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 409 Conflict"

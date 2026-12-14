@@ -1,0 +1,4 @@
+08:13:55 INFO  step: STEP: Upload 'QA-fbcbb29b.csv' and expect it to be staged
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:55 INFO  step: STEP: Cancel import 5f9b3370-c21e-423f-821a-95cb189b7f50
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/5f9b3370-c21e-423f-821a-95cb189b7f50/cancel "HTTP/1.1 200 OK"

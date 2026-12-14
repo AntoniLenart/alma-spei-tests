@@ -1,0 +1,8 @@
+08:13:47 INFO  step: STEP: Upload 'QA-6bda03c3.csv' and expect it to be staged
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Create donor 'Daniel Szarzec QA-6bda03c3'
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a34cc464-0242-40b3-afa6-505545294131
+08:13:47 INFO  step: STEP: Read the review versions of row 1 of import a34cc464-0242-40b3-afa6-505545294131
+08:13:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a34cc464-0242-40b3-afa6-505545294131/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:47 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a34cc464-0242-40b3-afa6-505545294131/rows/1/1/decision "HTTP/1.1 200 OK"

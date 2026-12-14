@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-badac0ca.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import 60af120c-a598-4898-8f3d-5bb4ae53a3dd
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/60af120c-a598-4898-8f3d-5bb4ae53a3dd/cancel "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Cancel import 60af120c-a598-4898-8f3d-5bb4ae53a3dd with {'version': 3, 'confirmed': True}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/60af120c-a598-4898-8f3d-5bb4ae53a3dd/cancel "HTTP/1.1 409 Conflict"

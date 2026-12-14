@@ -1,0 +1,17 @@
+08:17:16 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:16 INFO  step: STEP: Upload 'QA-e68c77bf.csv' and expect it to be staged
+08:17:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:16 INFO  step: STEP: Deep-link to the summary of import 355c4745-a95f-4300-ac2b-37113c797438
+08:17:16 INFO  step: STEP: Wait for the import summary of 'QA-e68c77bf.csv'
+08:17:16 INFO  step: STEP: Confirm the source currency PLN and run the matching
+08:17:16 INFO  step: STEP: Explain the exception of row 1 (the card showing 'pan Mariusz Szpara')
+08:17:16 INFO  step: STEP: Prepare new donor 'Oskar Jażdżyk QA-e68c77bf' for the transfer
+08:17:16 INFO  step: STEP: Open the new donor form for the transfer
+08:17:16 INFO  step: STEP: Fill in and save new donor 'Oskar Jażdżyk QA-e68c77bf'
+08:17:17 INFO  step: STEP: Settle the payment as new and return to the summary
+08:17:17 INFO  step: STEP: Answer the payment question (PLN, new)
+08:17:17 INFO  step: STEP: Wait for the import summary of 'QA-e68c77bf.csv'
+08:17:17 INFO  step: STEP: Read the decision of row 1 of import 355c4745-a95f-4300-ac2b-37113c797438
+08:17:17 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/355c4745-a95f-4300-ac2b-37113c797438/rows/1/1/decision "HTTP/1.1 200 OK"
+08:17:17 INFO  step: STEP: List the donor proposals of import 355c4745-a95f-4300-ac2b-37113c797438 {}
+08:17:17 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/355c4745-a95f-4300-ac2b-37113c797438/donor-proposals "HTTP/1.1 200 OK"

@@ -1,0 +1,15 @@
+08:17:56 INFO  orchestration: stack: bb init (secrets) -> bb init
+08:17:57 INFO  orchestration: stack: compose down -v -> docker compose -p alma-spei-tests -f /home/runner/work/alma-spei-tests/alma-spei-tests/alma-spei/infra/compose.yaml down -v --remove-orphans
+08:17:57 INFO  orchestration: stack: compose up db -> docker compose -p alma-spei-tests -f /home/runner/work/alma-spei-tests/alma-spei-tests/alma-spei/infra/compose.yaml up -d --wait db
+08:18:00 INFO  orchestration: stack: migrate up -> clojure -Srepro -M:migrate up
+08:18:04 INFO  orchestration: stack: provision QA admin -> clojure -Srepro -M /home/runner/work/alma-spei-tests/alma-spei-tests/tests/src/alma_spei_tests/orchestration/provision_admin.clj
+08:18:10 INFO  orchestration: stack: frontend release build -> clojure -Srepro -M:ui -m shadow.cljs.devtools.cli release app
+08:18:38 INFO  orchestration: stack: starting backend -> /home/runner/work/alma-spei-tests/alma-spei-tests/tests/reports/stack/backend.log
+08:18:48 INFO  orchestration: stack: ready at http://127.0.0.1:3100
+08:18:48 INFO  step: STEP: Open the application shell and wait for its health check
+08:18:48 INFO  orchestration: stack: restarting backend
+08:18:48 INFO  orchestration: stack: starting backend -> /home/runner/work/alma-spei-tests/alma-spei-tests/tests/reports/stack/backend.log
+08:18:58 INFO  step: STEP: Open the application shell and wait for its health check
+08:18:58 INFO  step: STEP: Open the login form
+08:18:58 INFO  orchestration: stack: tearing down
+08:18:58 INFO  orchestration: stack: compose down -v -> docker compose -p alma-spei-tests -f /home/runner/work/alma-spei-tests/alma-spei-tests/alma-spei/infra/compose.yaml down -v --remove-orphans

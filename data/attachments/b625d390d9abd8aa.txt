@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Ewelina Durma QA-114723b0'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-114723b0
+INFO     step:_decorator.py:52 STEP: Upload 'QA-114723b0.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import 6b42ddce-6646-4190-8582-769c683d222f under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 6b42ddce-6646-4190-8582-769c683d222f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6b42ddce-6646-4190-8582-769c683d222f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/6b42ddce-6646-4190-8582-769c683d222f/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Archive donor beeb9100-7ca6-48bf-b9b1-b3584703016f directly in the database
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import 6b42ddce-6646-4190-8582-769c683d222f {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6b42ddce-6646-4190-8582-769c683d222f/reconciliation "HTTP/1.1 200 OK"

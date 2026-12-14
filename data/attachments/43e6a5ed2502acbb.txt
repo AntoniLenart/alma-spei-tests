@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor '=HYPERLINK("http://example.invalid","kliknij") QA-6ebac278'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 13731486-b044-406e-b061-5de4a17f9f1e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/13731486-b044-406e-b061-5de4a17f9f1e "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: List donors tagged QA-6ebac278
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-6ebac278 "HTTP/1.1 200 OK"

@@ -1,0 +1,16 @@
+08:17:19 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:19 INFO  step: STEP: Upload 'QA-31c964e2.csv' and expect it to be staged
+08:17:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:19 INFO  step: STEP: Create donor 'Marcelina Wielgat QA-31c964e2'
+08:17:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:19 INFO  step: STEP: Deep-link to the summary of import cf548b27-894c-42c8-a809-ce90b79c7c91
+08:17:19 INFO  step: STEP: Wait for the import summary of 'QA-31c964e2.csv'
+08:17:20 INFO  step: STEP: Confirm the source currency PLN and run the matching
+08:17:20 INFO  step: STEP: Explain the exception of row 1 (the card showing 'pan Szymon Kilar')
+08:17:20 INFO  step: STEP: Look up active donors in the catalogue
+08:17:20 INFO  step: STEP: Search for 'QA-31c964e2' and compare with 'Marcelina Wielgat QA-31c964e2'
+08:17:20 INFO  step: STEP: Assign the transfer to the compared donor
+08:17:20 INFO  step: STEP: Answer the payment question (PLN, new)
+08:17:20 INFO  step: STEP: Wait for the import summary of 'QA-31c964e2.csv'
+08:17:21 INFO  step: STEP: Read the decision of row 1 of import cf548b27-894c-42c8-a809-ce90b79c7c91
+08:17:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cf548b27-894c-42c8-a809-ce90b79c7c91/rows/1/1/decision "HTTP/1.1 200 OK"

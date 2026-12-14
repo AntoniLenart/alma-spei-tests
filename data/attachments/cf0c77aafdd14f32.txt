@@ -1,0 +1,15 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-ccc6e0c4.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Piotr Ładniak QA-ccc6e0c4' for import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     step:_decorator.py:52 STEP: Propose donor 'Piotr Ładniak QA-ccc6e0c4' for import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Edit donor proposal 6d5221f9-1149-49f5-8b14-b555e1a03d3b of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals/6d5221f9-1149-49f5-8b14-b555e1a03d3b "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Edit donor proposal 6d5221f9-1149-49f5-8b14-b555e1a03d3b of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals/6d5221f9-1149-49f5-8b14-b555e1a03d3b "HTTP/1.1 409 Conflict"

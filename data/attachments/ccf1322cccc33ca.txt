@@ -1,0 +1,7 @@
+08:17:29 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:29 INFO  step: STEP: Create donor '</strong><script>window.__almaXss=1</script> QA-243d30e1'
+08:17:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:29 INFO  step: STEP: Open the donor list
+08:17:29 INFO  step: STEP: Search donors for 'QA-243d30e1'
+08:17:29 INFO  step: STEP: Wait until the list shows 1 donor(s)
+08:17:29 INFO  step: STEP: Open the card of donor '</strong><script>window.__almaXss=1</script> QA-243d30e1'

@@ -1,0 +1,30 @@
+08:14:19 INFO  step: STEP: Upload 'QA-eaff35d8.csv' and expect it to be staged
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:19 INFO  step: STEP: Create donor 'Przemysław Kazubek QA-eaff35d8'
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:19 INFO  step: STEP: Decide every row of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Decide row 1 of import acc6ce31-6b9c-4374-b287-88aee2a782ab ('existing-donor')
+08:14:19 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Read the review versions of row 1 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Decide row 2 of import acc6ce31-6b9c-4374-b287-88aee2a782ab ('existing-donor')
+08:14:19 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Read the review versions of row 2 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Commit import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Prepare, back up and approve import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Create a ready preview of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Prepare a preview of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  step: STEP: Read the review versions of row 1 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Request a preview of import acc6ce31-6b9c-4374-b287-88aee2a782ab at batch version 4
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/preview "HTTP/1.1 201 Created"
+08:14:19 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:19 INFO  step: STEP: Request a backup receipt for preview 5300b954-1408-4f5a-b3de-86e28386cbb0 of import acc6ce31-6b9c-4374-b287-88aee2a782ab
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/acc6ce31-6b9c-4374-b287-88aee2a782ab/previews/5300b954-1408-4f5a-b3de-86e28386cbb0/backup "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Submit an import commit
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Retry failed import acc6ce31-6b9c-4374-b287-88aee2a782ab (version 6) with 'QA-eaff35d8.csv'
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

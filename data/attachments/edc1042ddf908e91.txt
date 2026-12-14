@@ -1,0 +1,33 @@
+08:17:07 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:07 INFO  step: STEP: Create donor 'Mariusz Ufnal QA-8fbdb8da'
+08:17:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:07 INFO  step: STEP: Find a year without bank payments
+08:17:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1851-01-01&to=1851-12-31&grain=year "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Commit the payments of QA-8fbdb8da for donor Mariusz Ufnal QA-8fbdb8da
+08:17:07 INFO  step: STEP: Upload 'QA-8fbdb8da.csv' and expect it to be staged
+08:17:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e7b963ac-0cbe-4c88-85f0-72feaf9aa607 "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Decide every row of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Decide row 1 of import d644b950-f015-42ce-9fcc-e2c96147188d ('existing-donor')
+08:17:07 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Read the review versions of row 1 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:17:07 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Decide row 2 of import d644b950-f015-42ce-9fcc-e2c96147188d ('existing-donor')
+08:17:07 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Read the review versions of row 2 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/rows/1/2/decision "HTTP/1.1 200 OK"
+08:17:07 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/rows/1/2/decision "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Commit import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Prepare, back up and approve import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Create a ready preview of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Prepare a preview of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  step: STEP: Read the review versions of row 1 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Request a preview of import d644b950-f015-42ce-9fcc-e2c96147188d at batch version 4
+08:17:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/preview "HTTP/1.1 201 Created"
+08:17:07 INFO  step: STEP: Confirm a backup of the ready preview
+08:17:07 INFO  step: STEP: Request a backup receipt for preview 5630f5f8-99ff-459d-b5bb-875000d1d8f5 of import d644b950-f015-42ce-9fcc-e2c96147188d
+08:17:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d644b950-f015-42ce-9fcc-e2c96147188d/previews/5630f5f8-99ff-459d-b5bb-875000d1d8f5/backup "HTTP/1.1 200 OK"
+08:17:07 INFO  step: STEP: Submit an import commit
+08:17:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"

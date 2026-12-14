@@ -1,0 +1,6 @@
+08:14:42 INFO  step: STEP: Upload 'QA-367b64fd.csv' and expect it to be staged
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import 8aa9faec-bbeb-4401-9321-197c02003031
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8aa9faec-bbeb-4401-9321-197c02003031/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Submit a donor proposal for import 8aa9faec-bbeb-4401-9321-197c02003031
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/8aa9faec-bbeb-4401-9321-197c02003031/donor-proposals "HTTP/1.1 400 Bad Request"

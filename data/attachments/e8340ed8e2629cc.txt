@@ -1,0 +1,7 @@
+08:16:22 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:22 INFO  step: STEP: Upload 'QA-5ea0ad51.csv' and expect it to be staged
+08:16:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:22 INFO  step: STEP: Deep-link to the summary of import fbab465e-f9c1-4f72-8c58-d3ef5096996e
+08:16:23 INFO  step: STEP: Wait for the import summary of 'QA-5ea0ad51.csv'
+08:16:23 INFO  step: STEP: Read the bank review queue {}
+08:16:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/review "HTTP/1.1 200 OK"

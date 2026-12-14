@@ -1,0 +1,2 @@
+08:14:31 INFO  step: STEP: Preview the mailing list for {'tax-year': '-2024'}
+08:14:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?tax-year=-2024 "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-df3097a9.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the source evidence of import e3fdbae6-84dd-4a9e-8484-66fdf161741d with raw query {'kind': <EvidenceKind.TAX_SOURCE: 'tax-source'>, 'donor-id': 'x'}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/e3fdbae6-84dd-4a9e-8484-66fdf161741d?kind=tax-source&donor-id=x "HTTP/1.1 400 Bad Request"

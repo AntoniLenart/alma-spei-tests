@@ -1,0 +1,2 @@
+08:13:51 INFO  step: STEP: Create donor 'Filip Balik QA-7f3f7980'
+08:13:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"

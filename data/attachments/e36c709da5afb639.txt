@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-7080e6f3.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kornel Kuśmider QA-7080e6f3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Compare staged row 1/1 of import 9ff533d8-1290-4220-8e0a-3d001e774e20 with donor None
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/9ff533d8-1290-4220-8e0a-3d001e774e20/rows/1/1/comparison?donor-id=991b7eff-2c8f-4c8f-af14-32f38b2bf14d&extra=x "HTTP/1.1 400 Bad Request"

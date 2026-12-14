@@ -1,0 +1,10 @@
+08:15:48 INFO  step: STEP: Hand the API session's cookies to the browser
+08:15:48 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+08:15:48 INFO  step: STEP: Open the account management panel
+08:15:48 INFO  step: STEP: Create account qa.5a0a7294d4ac through the panel
+08:15:49 INFO  step: STEP: Log in as qa.5a0a7294d4ac
+08:15:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+08:15:49 INFO  step: STEP: List accounts
+08:15:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:15:49 INFO  step: STEP: Deactivate account 3daff845-8a95-4f4f-991c-c0bb7f951bb9
+08:15:49 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/3daff845-8a95-4f4f-991c-c0bb7f951bb9 "HTTP/1.1 200 OK"

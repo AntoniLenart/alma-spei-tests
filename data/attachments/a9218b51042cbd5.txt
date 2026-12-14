@@ -1,0 +1,60 @@
+08:14:24 INFO  step: STEP: Find a year without bank payments
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1469-01-01&to=1469-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Create donor 'Iwo Krokosz QA-2edf2ee7-1'
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:24 INFO  step: STEP: Commit the payments of QA-2edf2ee7, one donor per line
+08:14:24 INFO  step: STEP: Upload 'QA-2edf2ee7.csv' and expect it to be staged
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c36ef200-9a3f-4f3c-9fca-fd67df6b35e9 "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Decide every row of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Decide row 1 of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b ('existing-donor')
+08:14:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Read the review versions of row 1 of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e61a11c1-8a7a-4440-a545-e32ce5e2cd0b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e61a11c1-8a7a-4440-a545-e32ce5e2cd0b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Commit import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Prepare, back up and approve import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Create a ready preview of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Prepare a preview of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  step: STEP: Read the review versions of row 1 of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e61a11c1-8a7a-4440-a545-e32ce5e2cd0b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Request a preview of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b at batch version 3
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e61a11c1-8a7a-4440-a545-e32ce5e2cd0b/preview "HTTP/1.1 201 Created"
+08:14:24 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:24 INFO  step: STEP: Request a backup receipt for preview 3ccec651-5e90-4427-815b-32b25ae25ac3 of import e61a11c1-8a7a-4440-a545-e32ce5e2cd0b
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e61a11c1-8a7a-4440-a545-e32ce5e2cd0b/previews/3ccec651-5e90-4427-815b-32b25ae25ac3/backup "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Submit an import commit
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Preview the mailing list for {'bank-year': 1469} (must succeed)
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1469 "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Create donor 'Przemysław Hulbój QA-2edf2ee7-late-1'
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:24 INFO  step: STEP: Commit the payments of QA-2edf2ee7-late, one donor per line
+08:14:24 INFO  step: STEP: Upload 'QA-2edf2ee7-late.csv' and expect it to be staged
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c5233cd0-2bf8-40dc-8379-fe34fc8adec2 "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Decide every row of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Decide row 1 of import ef10ab68-e61e-424a-bbcd-849a545da59d ('existing-donor')
+08:14:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Read the review versions of row 1 of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ef10ab68-e61e-424a-bbcd-849a545da59d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ef10ab68-e61e-424a-bbcd-849a545da59d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Commit import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Prepare, back up and approve import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Create a ready preview of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Prepare a preview of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  step: STEP: Read the review versions of row 1 of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ef10ab68-e61e-424a-bbcd-849a545da59d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Request a preview of import ef10ab68-e61e-424a-bbcd-849a545da59d at batch version 3
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/ef10ab68-e61e-424a-bbcd-849a545da59d/preview "HTTP/1.1 201 Created"
+08:14:24 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:24 INFO  step: STEP: Request a backup receipt for preview 65026da6-985d-4f87-9e5a-896d31238ce9 of import ef10ab68-e61e-424a-bbcd-849a545da59d
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/ef10ab68-e61e-424a-bbcd-849a545da59d/previews/65026da6-985d-4f87-9e5a-896d31238ce9/backup "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Submit an import commit
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Read the mailing export history (must succeed)
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/history "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Download the mailing list as csv
+08:14:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 409 Conflict"
+08:14:24 INFO  step: STEP: Read the mailing export history (must succeed)
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/history "HTTP/1.1 200 OK"

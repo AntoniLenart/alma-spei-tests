@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-abe60d8a.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Patryk Drewicz QA-abe60d8a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 200 OK"

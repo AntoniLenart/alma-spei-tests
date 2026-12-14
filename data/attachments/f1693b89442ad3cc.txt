@@ -1,0 +1,1 @@
+08:15:18 INFO  step: STEP: Probe an account row with {'display_name': '  '} (rolled back)

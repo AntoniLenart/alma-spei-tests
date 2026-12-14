@@ -1,0 +1,25 @@
+08:16:27 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:27 INFO  step: STEP: Upload 'QA-3a0c6bcc.csv' and expect it to be staged
+08:16:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:27 INFO  step: STEP: Create donor 'Nicole Bytner QA-3a0c6bcc'
+08:16:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:27 INFO  step: STEP: Decide every row of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Decide row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 ('existing-donor')
+08:16:27 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Read the review versions of row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:27 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:27 INFO  step: STEP: Decide row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 ('existing-donor')
+08:16:27 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Read the review versions of row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:27 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:27 INFO  step: STEP: Create a ready preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Prepare a preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Read the review versions of row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:27 INFO  step: STEP: Request a preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 at batch version 4
+08:16:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/preview "HTTP/1.1 201 Created"
+08:16:27 INFO  step: STEP: Open the confirmation of preview cd28dd57-7b6b-4490-80db-f8b7ad8d2275 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  step: STEP: Read the outcome of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+08:16:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/outcome "HTTP/1.1 200 OK"

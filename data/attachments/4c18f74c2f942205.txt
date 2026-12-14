@@ -1,0 +1,4 @@
+08:15:00 INFO  step: STEP: Create donor 'Natasza Klupś QA-fd6fffae'
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Open donor card 719a29ed-e806-4e85-b8d0-acaf66a92e2a
+08:15:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/719a29ed-e806-4e85-b8d0-acaf66a92e2a "HTTP/1.1 200 OK"

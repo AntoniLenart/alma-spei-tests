@@ -1,0 +1,22 @@
+08:14:42 INFO  step: STEP: Upload 'QA-ff5bf87e.csv' and expect it to be staged
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Create donor proposal 'Malwina Pernak QA-ff5bf87e' for import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  step: STEP: Propose donor 'Malwina Pernak QA-ff5bf87e' for import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/donor-proposals "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Decide every row of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  step: STEP: Decide row 1 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233 ('new-proposal')
+08:14:42 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Decide row 2 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233 ('new-proposal')
+08:14:42 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  step: STEP: Read the review versions of row 2 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Read the decision of row 1 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Read the decision of row 2 of import 563c4da7-4cff-4c9d-88c4-c9fecca85233
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/563c4da7-4cff-4c9d-88c4-c9fecca85233/rows/1/2/decision "HTTP/1.1 200 OK"

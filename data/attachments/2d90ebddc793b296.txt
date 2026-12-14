@@ -1,0 +1,20 @@
+08:13:43 INFO  step: STEP: Create donor 'Dorota Reszke QA-b468105f-1'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Urszula Och QA-b468105f-2'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Marika Gierak QA-b468105f-3'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Create donor 'Mariusz Drost QA-b468105f-obok-1'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Create donor 'Michał Świętoń QA-b468105f-obok-2'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Dorota Reszke QA-b468105f-1', 'city': 'Kraków', 'first-name': 'Dorota', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b468105f 1', 'is-active': True, 'id': 'c27bd839-0e39-47d3-be64-04443c70e14d', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Urszula Och QA-b468105f-2', 'city': 'Kraków', 'first-name': 'Urszula', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b468105f 1', 'is-active': True, 'id': '3e15c27f-1292-4ae5-addf-91152eb8e6c7', 'version': 1, 'province': 'pomorskie'}] under 'Państwo QA-b468105f'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Mariusz Drost QA-b468105f-obok-1', 'city': 'Kraków', 'first-name': 'Mariusz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b468105f-obok 1', 'is-active': True, 'id': '40ef36f9-00b7-4008-8b1c-283da6a305ac', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Michał Świętoń QA-b468105f-obok-2', 'city': 'Kraków', 'first-name': 'Michał', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b468105f-obok 1', 'is-active': True, 'id': '317ca50d-bae3-401c-87fc-06159c6fbd83', 'version': 1, 'province': 'podlaskie'}] under 'Sąsiedzi QA-b468105f'
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:44 INFO  step: STEP: Merge donor 3e15c27f-1292-4ae5-addf-91152eb8e6c7 into another profile
+08:13:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/3e15c27f-1292-4ae5-addf-91152eb8e6c7/merge "HTTP/1.1 409 Conflict"
+08:13:44 INFO  step: STEP: Read the correspondence group of donor 3e15c27f-1292-4ae5-addf-91152eb8e6c7 (must succeed)
+08:13:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/3e15c27f-1292-4ae5-addf-91152eb8e6c7/correspondence-group "HTTP/1.1 200 OK"
+08:13:44 INFO  step: STEP: Read the correspondence group of donor 40ef36f9-00b7-4008-8b1c-283da6a305ac (must succeed)
+08:13:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/40ef36f9-00b7-4008-8b1c-283da6a305ac/correspondence-group "HTTP/1.1 200 OK"

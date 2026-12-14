@@ -1,0 +1,4 @@
+08:17:52 INFO  step: STEP: Open the login form
+08:17:53 INFO  step: STEP: Log in through the form as qa.qa-b8ea0c30
+08:17:53 INFO  orchestration: stack: tearing down
+08:17:53 INFO  orchestration: stack: compose down -v -> docker compose -p alma-spei-tests -f /home/runner/work/alma-spei-tests/alma-spei-tests/alma-spei/infra/compose.yaml down -v --remove-orphans

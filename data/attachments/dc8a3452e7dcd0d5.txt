@@ -1,0 +1,11 @@
+08:16:20 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:20 INFO  step: STEP: Upload 'QA-75ea565e.csv' and expect it to be staged
+08:16:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:20 INFO  step: STEP: Cancel import 63e5e00f-ae2f-4a38-bb9c-e4b8df61f731
+08:16:20 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/63e5e00f-ae2f-4a38-bb9c-e4b8df61f731/cancel "HTTP/1.1 200 OK"
+08:16:20 INFO  step: STEP: Open the import history from the navigation
+08:16:21 INFO  step: STEP: Choose 'QA-75ea565e.csv' in the upload form
+08:16:21 INFO  step: STEP: Confirm and retry the analysis of 'QA-75ea565e.csv' in PLN
+08:16:21 INFO  step: STEP: Wait for the import summary of 'QA-75ea565e.csv'
+08:16:21 INFO  step: STEP: Read the outcome of import 2d6d1655-7d97-4280-8982-2619a6e2ffcd
+08:16:21 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2d6d1655-7d97-4280-8982-2619a6e2ffcd/outcome "HTTP/1.1 200 OK"

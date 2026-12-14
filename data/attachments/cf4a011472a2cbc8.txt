@@ -1,0 +1,4 @@
+08:14:38 INFO  step: STEP: Upload 'QA-abbba0af.csv' and expect it to be staged
+08:14:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:38 INFO  step: STEP: Read the source evidence of import 0d37bc5a-28d2-47a7-abd8-d0b6afba6ab7 with raw query {'kind': 'payment'}
+08:14:38 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/0d37bc5a-28d2-47a7-abd8-d0b6afba6ab7?kind=payment "HTTP/1.1 400 Bad Request"

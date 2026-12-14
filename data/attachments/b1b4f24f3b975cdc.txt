@@ -1,0 +1,41 @@
+08:14:29 INFO  step: STEP: Find a year without bank payments
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1089-01-01&to=1089-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Create donor 'Marcelina Grzywnowicz QA-2866b0dd-0'
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:29 INFO  step: STEP: Create donor 'Bianka Sadlik QA-2866b0dd-1'
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:29 INFO  step: STEP: Create donor 'Anastazja Makoś QA-2866b0dd-2'
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:29 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Marcelina Grzywnowicz QA-2866b0dd-0', 'city': 'Tczew', 'first-name': 'Marcelina', 'postal-code': '75-344', 'street': 'al. Gdańska 72/06', 'is-active': True, 'id': '9ae08240-02f3-42ea-b2c8-3782448c9bfe', 'version': 1, 'province': 'kujawsko-pomorskie'}, {'entity-type': 'individual', 'name': 'Bianka Sadlik QA-2866b0dd-1', 'city': 'Puławy', 'first-name': 'Bianka', 'postal-code': '96-881', 'street': 'pl. Ściegiennego 38/10', 'is-active': True, 'id': '94107ab4-d3e3-44e4-88f3-2494733625fe', 'version': 1, 'province': 'wielkopolskie'}, {'entity-type': 'individual', 'name': 'Anastazja Makoś QA-2866b0dd-2', 'city': 'Tarnów', 'first-name': 'Anastazja', 'postal-code': '52-641', 'street': 'aleja Konarskiego 23/03', 'is-active': True, 'id': '2614f3ef-0b4b-41ab-88f0-1f3f2271e03e', 'version': 1, 'province': 'dolnośląskie'}] under 'Rodzina Grupowa QA-2866b0dd'
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:14:29 INFO  step: STEP: Commit the payments of QA-2866b0dd, one donor per line
+08:14:29 INFO  step: STEP: Upload 'QA-2866b0dd.csv' and expect it to be staged
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/94107ab4-d3e3-44e4-88f3-2494733625fe "HTTP/1.1 200 OK"
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2614f3ef-0b4b-41ab-88f0-1f3f2271e03e "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Decide every row of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Decide row 1 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf ('existing-donor')
+08:14:29 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Read the review versions of row 1 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:29 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Decide row 2 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf ('existing-donor')
+08:14:29 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Read the review versions of row 2 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:29 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Commit import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Prepare, back up and approve import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Create a ready preview of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Prepare a preview of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  step: STEP: Read the review versions of row 1 of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Request a preview of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf at batch version 4
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/preview "HTTP/1.1 201 Created"
+08:14:29 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:29 INFO  step: STEP: Request a backup receipt for preview 4bdf71b3-af35-4c0e-80e7-a324d205a21f of import 7ef21e02-df46-4f5c-8b53-9d431d64a6bf
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7ef21e02-df46-4f5c-8b53-9d431d64a6bf/previews/4bdf71b3-af35-4c0e-80e7-a324d205a21f/backup "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Submit an import commit
+08:14:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:29 INFO  step: STEP: Preview the mailing list for {'bank-year': 1089} (must succeed)
+08:14:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1089 "HTTP/1.1 200 OK"

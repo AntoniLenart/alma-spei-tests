@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Gaja Nazar QA-05c65169-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Ask for household suggestions of donor 68b452c6-9030-4caa-be13-37bbb9d6df3b with {'limit': -1}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/68b452c6-9030-4caa-be13-37bbb9d6df3b/household-suggestions?limit=-1 "HTTP/1.1 400 Bad Request"

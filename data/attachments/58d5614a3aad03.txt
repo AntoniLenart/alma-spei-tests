@@ -1,0 +1,21 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-166bd13a.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Adrian Chojak QA-166bd13a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 6f40b047-a706-4264-81e0-85db736aed29 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 6f40b047-a706-4264-81e0-85db736aed29 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 6f40b047-a706-4264-81e0-85db736aed29
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 6f40b047-a706-4264-81e0-85db736aed29 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/6f40b047-a706-4264-81e0-85db736aed29/preview "HTTP/1.1 201 Created"

@@ -1,0 +1,6 @@
+08:14:13 INFO  step: STEP: Upload 'QA-31e14796.csv' and expect it to be staged
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:14 INFO  step: STEP: Create donor 'Marika Suszka QA-31e14796'
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:14 INFO  step: STEP: Compare staged row bad/1 of import 20078ef3-8f3b-45de-bf15-85178d74e61c with donor 01459635-c53a-4d76-8173-81927634e4b0
+08:14:14 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/20078ef3-8f3b-45de-bf15-85178d74e61c/rows/bad/1/comparison?donor-id=01459635-c53a-4d76-8173-81927634e4b0 "HTTP/1.1 400 Bad Request"

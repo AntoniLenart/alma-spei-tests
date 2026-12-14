@@ -1,0 +1,34 @@
+08:15:22 INFO  step: STEP: Upload 'QA-72656713.csv' and expect it to be staged
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:22 INFO  step: STEP: Create donor 'Dorota Hojka QA-72656713'
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:22 INFO  step: STEP: Decide every row of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Decide row 1 of import be94cc9c-9e17-4289-89ec-cf810ee207a3 ('existing-donor')
+08:15:22 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Read the review versions of row 1 of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:22 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Decide row 2 of import be94cc9c-9e17-4289-89ec-cf810ee207a3 ('existing-donor')
+08:15:22 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Read the review versions of row 2 of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:22 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Commit import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Prepare, back up and approve import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Create a ready preview of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Prepare a preview of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  step: STEP: Read the review versions of row 1 of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Request a preview of import be94cc9c-9e17-4289-89ec-cf810ee207a3 at batch version 4
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/preview "HTTP/1.1 201 Created"
+08:15:22 INFO  step: STEP: Confirm a backup of the ready preview
+08:15:22 INFO  step: STEP: Request a backup receipt for preview 98168af3-3ead-426c-90a3-9b3d6c3e76af of import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/previews/98168af3-3ead-426c-90a3-9b3d6c3e76af/backup "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Submit an import commit
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Undo committed import be94cc9c-9e17-4289-89ec-cf810ee207a3
+08:15:22 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/be94cc9c-9e17-4289-89ec-cf810ee207a3/outcome "HTTP/1.1 200 OK"
+08:15:22 INFO  step: STEP: Submit an undo of the latest import
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+08:15:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:22 INFO  step: STEP: Count import attempts of the file with hash d684be08ed3682b3350ca427d6d095fb1f400ba2ab5d079342d7646bd04ac45d

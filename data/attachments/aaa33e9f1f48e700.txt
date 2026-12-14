@@ -1,0 +1,40 @@
+08:16:59 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:59 INFO  step: STEP: Find a year without bank payments
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1047-01-01&to=1047-12-31&grain=year "HTTP/1.1 200 OK"
+08:16:59 INFO  step: STEP: Create donor 'Aurelia Helman QA-1bdd814a-0'
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:59 INFO  step: STEP: Create donor 'Roksana Karkocha QA-1bdd814a-1'
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:59 INFO  step: STEP: Create donor 'Ida Kościukiewicz QA-1bdd814a-2'
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:59 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Roksana Karkocha QA-1bdd814a-1', 'city': 'Zawiercie', 'first-name': 'Roksana', 'postal-code': '58-248', 'street': 'al. Ceglana 36', 'is-active': True, 'id': '626ba02c-20bf-4c00-89fb-13a305e0ecb0', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Ida Kościukiewicz QA-1bdd814a-2', 'city': 'Rumia', 'first-name': 'Ida', 'postal-code': '79-179', 'street': 'pl. Konarskiego 530', 'is-active': True, 'id': 'e1011597-4b58-4027-8470-0860f5f07100', 'version': 1, 'province': 'warmińsko-mazurskie'}] under 'Rodzina Ekranowa QA-1bdd814a'
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:16:59 INFO  step: STEP: Commit the payments of QA-1bdd814a, one donor per line
+08:16:59 INFO  step: STEP: Upload 'QA-1bdd814a.csv' and expect it to be staged
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/a6da7488-9ccc-4764-9374-4ba500a5ab91 "HTTP/1.1 200 OK"
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e1011597-4b58-4027-8470-0860f5f07100 "HTTP/1.1 200 OK"
+08:16:59 INFO  step: STEP: Decide every row of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Decide row 1 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be ('existing-donor')
+08:16:59 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Read the review versions of row 1 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:59 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:59 INFO  step: STEP: Decide row 2 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be ('existing-donor')
+08:16:59 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Read the review versions of row 2 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:59 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:59 INFO  step: STEP: Commit import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Prepare, back up and approve import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Create a ready preview of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Prepare a preview of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  step: STEP: Read the review versions of row 1 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:16:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:59 INFO  step: STEP: Request a preview of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be at batch version 4
+08:16:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/preview "HTTP/1.1 201 Created"
+08:16:59 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:59 INFO  step: STEP: Request a backup receipt for preview 58e53c58-8f07-46d7-9ad5-78209b40dce8 of import 28fe1e54-7977-48a4-856d-d97ed2d2f3be
+08:17:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/28fe1e54-7977-48a4-856d-d97ed2d2f3be/previews/58e53c58-8f07-46d7-9ad5-78209b40dce8/backup "HTTP/1.1 200 OK"
+08:17:00 INFO  step: STEP: Submit an import commit
+08:17:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"

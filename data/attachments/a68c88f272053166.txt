@@ -1,0 +1,9 @@
+08:17:22 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:22 INFO  step: STEP: Create donor 'Iwo Zacharek QA-bfbadaa2'
+08:17:22 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:22 INFO  step: STEP: Stage one row per sender for QA-bfbadaa2
+08:17:22 INFO  step: STEP: Upload 'QA-bfbadaa2.csv' and expect it to be staged
+08:17:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:23 INFO  step: STEP: Deep-link to the summary of import 1ca29d4b-0634-493a-a481-a371a6d0e574
+08:17:23 INFO  step: STEP: Wait for the import summary of 'QA-bfbadaa2.csv'
+08:17:23 INFO  step: STEP: Confirm the source currency PLN and run the matching

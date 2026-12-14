@@ -1,0 +1,8 @@
+08:14:59 INFO  step: STEP: Upload 'QA-f35744ba.csv' and expect it to be staged
+08:14:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:59 INFO  step: STEP: Reconcile import fb740890-251d-4f89-bfad-2dfe22cf14c6 under {'currency': 'PLN', 'new-donor-type': None}
+08:14:59 INFO  step: STEP: Read the review versions of row 1 of import fb740890-251d-4f89-bfad-2dfe22cf14c6
+08:14:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/fb740890-251d-4f89-bfad-2dfe22cf14c6/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/fb740890-251d-4f89-bfad-2dfe22cf14c6/reconciliation "HTTP/1.1 200 OK"
+08:14:59 INFO  step: STEP: Read the reconciliation report of import fb740890-251d-4f89-bfad-2dfe22cf14c6 {}
+08:14:59 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/fb740890-251d-4f89-bfad-2dfe22cf14c6/reconciliation "HTTP/1.1 200 OK"

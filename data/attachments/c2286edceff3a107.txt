@@ -1,0 +1,10 @@
+08:13:49 INFO  step: STEP: Create donor 'Blanka Bródka QA-89342bdf'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Create donor 'Sara Misior QA-89342bdf-cel'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Merge donor 61056c46-dc04-42ec-80c1-f49995067464 into 78ff8e0a-ee0e-47f8-80c0-1618d7f530d5
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/61056c46-dc04-42ec-80c1-f49995067464/merge "HTTP/1.1 200 OK"
+08:13:49 INFO  step: STEP: Read the change history of donor 61056c46-dc04-42ec-80c1-f49995067464
+08:13:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/61056c46-dc04-42ec-80c1-f49995067464/history "HTTP/1.1 200 OK"
+08:13:49 INFO  step: STEP: Read the change history of donor 78ff8e0a-ee0e-47f8-80c0-1618d7f530d5
+08:13:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/78ff8e0a-ee0e-47f8-80c0-1618d7f530d5/history "HTTP/1.1 200 OK"

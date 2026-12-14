@@ -1,0 +1,11 @@
+08:14:33 INFO  step: STEP: Create donor 'Damian Teter QA-024bb26c'
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Stage one row per sender for QA-024bb26c
+08:14:33 INFO  step: STEP: Upload 'QA-024bb26c.csv' and expect it to be staged
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Reconcile import 4e3e0dcd-9e3b-48b0-8f17-861c7744eeba under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:14:33 INFO  step: STEP: Read the review versions of row 1 of import 4e3e0dcd-9e3b-48b0-8f17-861c7744eeba
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4e3e0dcd-9e3b-48b0-8f17-861c7744eeba/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/4e3e0dcd-9e3b-48b0-8f17-861c7744eeba/reconciliation "HTTP/1.1 200 OK"
+08:14:33 INFO  step: STEP: Read the reconciliation report of import 4e3e0dcd-9e3b-48b0-8f17-861c7744eeba {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4e3e0dcd-9e3b-48b0-8f17-861c7744eeba/reconciliation?queue=exact "HTTP/1.1 200 OK"

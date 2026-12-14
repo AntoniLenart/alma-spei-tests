@@ -1,0 +1,2 @@
+08:13:05 INFO  step: STEP: Edit account 854a581f-98ec-411d-a894-5af0727be6e8
+08:13:05 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/854a581f-98ec-411d-a894-5af0727be6e8 "HTTP/1.1 404 Not Found"

@@ -1,0 +1,4 @@
+08:13:50 INFO  step: STEP: Create donor 'Marianna Ficoń QA-d9882d12-cel'
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:50 INFO  step: STEP: Merge donor not-a-uuid into another profile
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/not-a-uuid/merge "HTTP/1.1 404 Not Found"

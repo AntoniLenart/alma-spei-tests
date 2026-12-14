@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1889-01-01&to=1889-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 1889} (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1889 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Download the mailing list as csv
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 403 Forbidden"

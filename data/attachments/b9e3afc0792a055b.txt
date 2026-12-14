@@ -1,0 +1,10 @@
+08:13:48 INFO  step: STEP: Upload 'QA-abe60d8a.csv' and expect it to be staged
+08:13:48 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:48 INFO  step: STEP: Create donor 'Patryk Drewicz QA-abe60d8a'
+08:13:48 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:48 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+08:13:48 INFO  step: STEP: Read the review versions of row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+08:13:48 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:48 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+08:13:48 INFO  step: STEP: Read the decision of row 1 of import 95a070dd-94fc-4378-b9b7-a27e3464682b
+08:13:48 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/95a070dd-94fc-4378-b9b7-a27e3464682b/rows/1/1/decision "HTTP/1.1 200 OK"

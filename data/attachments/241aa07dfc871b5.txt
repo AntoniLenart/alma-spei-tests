@@ -1,0 +1,4 @@
+08:14:14 INFO  step: STEP: Upload 'QA-671834bd.csv' as a bank import
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+08:14:14 INFO  step: STEP: Retry failed import f86066b0-9f1e-46e5-98b3-18e7eb6ef373 (version 2) with 'QA-671834bd.csv'
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 409 Conflict"

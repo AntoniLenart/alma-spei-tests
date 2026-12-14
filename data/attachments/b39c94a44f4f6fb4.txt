@@ -1,0 +1,6 @@
+08:13:52 INFO  step: STEP: Create donor 'Łukasz Pompa QA-b0178b93'
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:52 INFO  step: STEP: Update donor 52f32cfe-f07b-4658-9943-3aa01c5c716f
+08:13:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/52f32cfe-f07b-4658-9943-3aa01c5c716f "HTTP/1.1 400 Bad Request"
+08:13:52 INFO  step: STEP: Open donor card 52f32cfe-f07b-4658-9943-3aa01c5c716f
+08:13:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/52f32cfe-f07b-4658-9943-3aa01c5c716f "HTTP/1.1 200 OK"

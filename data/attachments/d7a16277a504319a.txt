@@ -1,0 +1,17 @@
+08:14:43 INFO  step: STEP: Upload 'QA-febebdb2.csv' and expect it to be staged
+08:14:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:43 INFO  step: STEP: Create donor 'Ada Obuchowicz QA-febebdb2'
+08:14:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:43 INFO  step: STEP: Decide every row of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66
+08:14:43 INFO  step: STEP: Decide row 1 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66 ('existing-donor')
+08:14:43 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66
+08:14:43 INFO  step: STEP: Read the review versions of row 1 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66
+08:14:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/181c60b5-1cf2-4a6e-bb86-bc29e95e4e66/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:43 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/181c60b5-1cf2-4a6e-bb86-bc29e95e4e66/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:43 INFO  step: STEP: Decide row 2 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66 ('existing-donor')
+08:14:43 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66
+08:14:43 INFO  step: STEP: Read the review versions of row 2 of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66
+08:14:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/181c60b5-1cf2-4a6e-bb86-bc29e95e4e66/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:43 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/181c60b5-1cf2-4a6e-bb86-bc29e95e4e66/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:43 INFO  step: STEP: Read the readiness blockers of import 181c60b5-1cf2-4a6e-bb86-bc29e95e4e66 {}
+08:14:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/181c60b5-1cf2-4a6e-bb86-bc29e95e4e66/review-blockers "HTTP/1.1 200 OK"

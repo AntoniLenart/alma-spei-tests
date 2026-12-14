@@ -1,0 +1,14 @@
+08:13:39 INFO  step: STEP: Create donor 'Aurelia Grabara QA-9ef75108-1'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Alan Wałdoch QA-9ef75108-2'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Karina Kowara QA-9ef75108-3'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Aurelia Grabara QA-9ef75108-1', 'city': 'Kraków', 'first-name': 'Aurelia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-9ef75108 1', 'is-active': True, 'id': 'e13783e7-4345-422c-ae2f-db0098726dc6', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Alan Wałdoch QA-9ef75108-2', 'city': 'Kraków', 'first-name': 'Alan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-9ef75108 1', 'is-active': True, 'id': 'e0e4234b-f8f3-48fd-b9ca-8b508ba82764', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Państwo QA-9ef75108'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Dissolve correspondence group a62e2c4e-b004-45e0-8a3f-7ddcc613ba65 at version 1
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/a62e2c4e-b004-45e0-8a3f-7ddcc613ba65/dissolve "HTTP/1.1 200 OK"
+08:13:39 INFO  step: STEP: Read the correspondence group of donor e13783e7-4345-422c-ae2f-db0098726dc6 (must succeed)
+08:13:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/e13783e7-4345-422c-ae2f-db0098726dc6/correspondence-group "HTTP/1.1 200 OK"
+08:13:39 INFO  step: STEP: Submit a new correspondence group
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"

@@ -1,0 +1,15 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Eryk Pilarek QA-87849a01-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Dominik Klinkosz QA-87849a01-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Łukasz Buchalik QA-87849a01-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-87849a01'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Eryk Pilarek QA-87849a01-1'
+INFO     step:_decorator.py:52 STEP: Open the correspondence group dialog with 'Utwórz grupę'
+INFO     step:_decorator.py:52 STEP: Tick 'Dominik Klinkosz QA-87849a01-2' in the correspondence group dialog
+INFO     step:_decorator.py:52 STEP: Save the correspondence group and wait for the confirmation
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor c5031a92-4db5-4dcb-9e24-d65c80098716 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/c5031a92-4db5-4dcb-9e24-d65c80098716/correspondence-group "HTTP/1.1 200 OK"

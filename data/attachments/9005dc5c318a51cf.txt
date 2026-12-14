@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-37ce087b.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Cancel import cf4f3946-32d3-4f54-bce3-41bcc14806a1
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/cf4f3946-32d3-4f54-bce3-41bcc14806a1/cancel "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open the import upload screen
+INFO     step:_decorator.py:52 STEP: Choose 'QA-37ce087b.csv' in the upload form
+INFO     step:_decorator.py:52 STEP: Confirm the file's currency PLN and submit it
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-37ce087b.csv'
+INFO     step:_decorator.py:52 STEP: Read the outcome of import 652eb3ca-979a-4524-b273-2f21f320867f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/652eb3ca-979a-4524-b273-2f21f320867f/outcome "HTTP/1.1 200 OK"

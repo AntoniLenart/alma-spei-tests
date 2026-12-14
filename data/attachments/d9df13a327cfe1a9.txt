@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-8d2dc8e7.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the source evidence of import f198eed8-2e67-49b0-8c73-d534d81b1f2f with raw query {'kind': <EvidenceKind.HISTORICAL: 'historical-observation'>, 'limit': '101'}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/f198eed8-2e67-49b0-8c73-d534d81b1f2f?kind=historical-observation&limit=101 "HTTP/1.1 400 Bad Request"

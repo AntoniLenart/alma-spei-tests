@@ -1,0 +1,10 @@
+08:17:03 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:03 INFO  step: STEP: Create donor 'Tadeusz Sprawka QA-6e079703'
+08:17:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:03 INFO  step: STEP: Open the donor list
+08:17:03 INFO  step: STEP: Search donors for 'QA-6e079703'
+08:17:03 INFO  step: STEP: Open the card of donor 'Tadeusz Sprawka QA-6e079703'
+08:17:03 INFO  step: STEP: Edit the donor's province: choose 'dolnośląskie' and save
+08:17:04 INFO  step: STEP: Wait for the save confirmation
+08:17:04 INFO  step: STEP: Open donor card ba060c27-8f0d-4640-a97f-76edd568a96f
+08:17:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/ba060c27-8f0d-4640-a97f-76edd568a96f "HTTP/1.1 200 OK"

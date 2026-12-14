@@ -1,0 +1,36 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-2b618c42.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read user qa.admin with its local credential
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Kajetan Erdmann QA-2b618c42' for import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Propose donor 'Kajetan Erdmann QA-2b618c42' for import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import fc9c1564-9cba-4189-8578-13ede9843f5e ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 1 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import fc9c1564-9cba-4189-8578-13ede9843f5e ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 2 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import fc9c1564-9cba-4189-8578-13ede9843f5e at batch version 5
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 9c40e9a0-75d1-4736-b5a5-a2bf56093c64 of import fc9c1564-9cba-4189-8578-13ede9843f5e
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/previews/9c40e9a0-75d1-4736-b5a5-a2bf56093c64/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the applied effects of import fc9c1564-9cba-4189-8578-13ede9843f5e {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fc9c1564-9cba-4189-8578-13ede9843f5e/commit-items "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read which import created donor 3c8c73b6-c54b-4165-8788-41d0cc9c15b9
+INFO     step:_decorator.py:52 STEP: Read audit actions of donor 3c8c73b6-c54b-4165-8788-41d0cc9c15b9

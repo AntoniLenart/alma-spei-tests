@@ -1,0 +1,3 @@
+INFO     step:_decorator.py:52 STEP: Check which of the tables ('source_observations', 'tax_identification_evidence') exist
+INFO     step:_decorator.py:52 STEP: Read the columns of source_observations
+INFO     step:_decorator.py:52 STEP: Read the columns of tax_identification_evidence

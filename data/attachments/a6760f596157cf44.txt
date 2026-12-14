@@ -1,0 +1,7 @@
+08:16:47 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:47 INFO  step: STEP: Open the import upload screen
+08:16:47 INFO  step: STEP: Choose 'QA-a79a50ef.csv' in the upload form
+08:16:47 INFO  step: STEP: Confirm the file's currency PLN and submit it
+08:16:47 INFO  step: STEP: Wait for the analysis status 'Analiza zakończona błędem'
+08:16:47 INFO  step: STEP: Choose 'QA-a79a50ef-poprawiony.csv' in the upload form
+08:16:47 INFO  step: STEP: Wait for the import summary of 'QA-a79a50ef-poprawiony.csv'

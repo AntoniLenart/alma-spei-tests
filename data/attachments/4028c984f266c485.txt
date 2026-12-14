@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read the bank report {'to': '2026-12-31', 'grain': 'month'}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?to=2026-12-31&grain=month "HTTP/1.1 400 Bad Request"

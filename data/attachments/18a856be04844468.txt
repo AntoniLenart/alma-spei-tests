@@ -1,0 +1,14 @@
+08:13:43 INFO  step: STEP: Create donor 'Sebastian Chadaj QA-ed496b85-1'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Tymoteusz Wawrzynkiewicz QA-ed496b85-2'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Igor Karyś QA-ed496b85-3'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Sebastian Chadaj QA-ed496b85-1', 'city': 'Kraków', 'first-name': 'Sebastian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-ed496b85 1', 'is-active': True, 'id': '48b3eca3-2e25-47d5-96e1-f18d59aca6a2', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Tymoteusz Wawrzynkiewicz QA-ed496b85-2', 'city': 'Kraków', 'first-name': 'Tymoteusz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-ed496b85 1', 'is-active': True, 'id': 'cb6b90fe-520e-4de3-9170-ac987a15ecde', 'version': 1, 'province': 'lubelskie'}, {'entity-type': 'individual', 'name': 'Igor Karyś QA-ed496b85-3', 'city': 'Kraków', 'first-name': 'Igor', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-ed496b85 1', 'is-active': True, 'id': '3156ff97-5552-4c33-b9ed-ecc773d971fb', 'version': 1, 'province': 'podkarpackie'}] under 'Państwo QA-ed496b85'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Archive donor 48b3eca3-2e25-47d5-96e1-f18d59aca6a2
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/48b3eca3-2e25-47d5-96e1-f18d59aca6a2/archive "HTTP/1.1 200 OK"
+08:13:43 INFO  step: STEP: Read the correspondence group of donor cb6b90fe-520e-4de3-9170-ac987a15ecde (must succeed)
+08:13:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/cb6b90fe-520e-4de3-9170-ac987a15ecde/correspondence-group "HTTP/1.1 200 OK"
+08:13:43 INFO  step: STEP: Read the correspondence group of donor 3156ff97-5552-4c33-b9ed-ecc773d971fb (must succeed)
+08:13:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/3156ff97-5552-4c33-b9ed-ecc773d971fb/correspondence-group "HTTP/1.1 200 OK"

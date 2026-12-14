@@ -1,0 +1,6 @@
+08:17:40 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:40 INFO  step: STEP: Upload 'QA-ad372b91-tax.csv' and expect it to be staged
+08:17:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:40 INFO  step: STEP: Open the import upload screen
+08:17:40 INFO  step: STEP: Choose the document type 'master'
+08:17:40 INFO  step: STEP: Choose 'QA-ad372b91-master.csv' in the upload form

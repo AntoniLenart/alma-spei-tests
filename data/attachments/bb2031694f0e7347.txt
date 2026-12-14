@@ -1,0 +1,16 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Tomasz Bortkiewicz QA-f6a123b1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-f6a123b1
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f6a123b1.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import b3f1dc44-a776-45f3-93c9-3bc34238aea9
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-f6a123b1.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Tomasz Bortkiewicz QA-f6a123b1, ul. Odległa 3, 00-950 Innowo')
+INFO     step:_decorator.py:52 STEP: Choose the suggested donor 'Tomasz Bortkiewicz QA-f6a123b1'
+INFO     step:_decorator.py:52 STEP: Settle the payment as new and return to the summary
+INFO     step:_decorator.py:52 STEP: Answer the payment question (PLN, new)
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-f6a123b1.csv'
+INFO     step:_decorator.py:52 STEP: Read the decision of row 1 of import b3f1dc44-a776-45f3-93c9-3bc34238aea9
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b3f1dc44-a776-45f3-93c9-3bc34238aea9/rows/1/1/decision "HTTP/1.1 200 OK"

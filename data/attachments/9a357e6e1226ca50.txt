@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read user qa.admin with its local credential
+INFO     step:_decorator.py:52 STEP: Probe a donor row with {'created_by': '6a886d82-2e9d-49c6-bacf-e9c2f02cf017'} (rolled back)

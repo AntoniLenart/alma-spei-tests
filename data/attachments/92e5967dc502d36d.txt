@@ -1,0 +1,40 @@
+08:13:31 INFO  step: STEP: Create donor 'Liwia Jaremko QA-d09bd1fd'
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:31 INFO  step: STEP: Find a year without bank payments
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1155-01-01&to=1155-12-31&grain=year "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Commit the payments of QA-d09bd1fd for donor Liwia Jaremko QA-d09bd1fd
+08:13:31 INFO  step: STEP: Upload 'QA-d09bd1fd.csv' and expect it to be staged
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/980bf5c0-6c31-4657-9312-4335f137b1ab "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Decide every row of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Decide row 1 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508 ('existing-donor')
+08:13:31 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Read the review versions of row 1 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Decide row 2 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508 ('existing-donor')
+08:13:31 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Read the review versions of row 2 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Commit import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Prepare, back up and approve import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Create a ready preview of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Prepare a preview of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  step: STEP: Read the review versions of row 1 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Request a preview of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508 at batch version 4
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/preview "HTTP/1.1 201 Created"
+08:13:31 INFO  step: STEP: Confirm a backup of the ready preview
+08:13:31 INFO  step: STEP: Request a backup receipt for preview 3437750a-030b-4815-a91f-2ccaf571f7c5 of import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/previews/3437750a-030b-4815-a91f-2ccaf571f7c5/backup "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Submit an import commit
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Read the bank report of 1155 by month {}
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1155-01-01&to=1155-12-31&grain=month "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Undo committed import 92e5fba3-24ab-4cb4-8f4b-f41962a86508
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/92e5fba3-24ab-4cb4-8f4b-f41962a86508/outcome "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Submit an undo of the latest import
+08:13:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+08:13:31 INFO  step: STEP: Read the bank report of 1155 by month {}
+08:13:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1155-01-01&to=1155-12-31&grain=month "HTTP/1.1 200 OK"

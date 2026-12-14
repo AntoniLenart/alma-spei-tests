@@ -1,0 +1,4 @@
+08:14:33 INFO  step: STEP: Upload 'QA-8d56ddab.csv' and expect it to be staged
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Read the reconciliation report of import f1909a65-9ed6-4619-a24f-36a2b942797a {'queue': ''}
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f1909a65-9ed6-4619-a24f-36a2b942797a/reconciliation?queue= "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,17 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Julian Pompa QA-6bcef25d-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcin Matla QA-6bcef25d-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Szymon Kocaj QA-6bcef25d-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Julian Pompa QA-6bcef25d-1', 'city': 'Kraków', 'first-name': 'Julian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6bcef25d 1', 'is-active': True, 'id': 'f6844fd3-079d-4447-b35e-85a3c104864b', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Marcin Matla QA-6bcef25d-2', 'city': 'Kraków', 'first-name': 'Marcin', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6bcef25d 1', 'is-active': True, 'id': '2f69d799-edd8-4906-b4d0-bac2670fb9c2', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Państwo QA-6bcef25d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-6bcef25d'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Julian Pompa QA-6bcef25d-1'
+INFO     step:_decorator.py:52 STEP: Open the correspondence group dialog with 'Edytuj grupę'
+INFO     step:_decorator.py:52 STEP: Untick 'Marcin Matla QA-6bcef25d-2' in the correspondence group dialog
+INFO     step:_decorator.py:52 STEP: Save the correspondence group and wait for the confirmation
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 2f69d799-edd8-4906-b4d0-bac2670fb9c2 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/2f69d799-edd8-4906-b4d0-bac2670fb9c2/correspondence-group "HTTP/1.1 200 OK"

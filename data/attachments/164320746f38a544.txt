@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Generate the synthetic master and tax files into /tmp/pytest-of-runner/pytest-0/source-fixtures-00
+INFO     orchestration:stack.py:316 stack: bb source-fixtures /tmp/pytest-of-runner/pytest-0/source-fixtures-00
+INFO     step:_decorator.py:52 STEP: Generate the synthetic master and tax files into /tmp/pytest-of-runner/pytest-0/source-fixtures-10
+INFO     orchestration:stack.py:316 stack: bb source-fixtures /tmp/pytest-of-runner/pytest-0/source-fixtures-10

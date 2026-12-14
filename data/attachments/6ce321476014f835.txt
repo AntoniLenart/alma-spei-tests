@@ -1,0 +1,11 @@
+08:13:27 INFO  step: STEP: Create donor 'Oskar Sibiga QA-18f3240c'
+08:13:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:27 INFO  step: STEP: Stage one row per sender for QA-18f3240c
+08:13:27 INFO  step: STEP: Upload 'QA-18f3240c.csv' and expect it to be staged
+08:13:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:27 INFO  step: STEP: Reconcile import d1647d19-9a69-45f7-90e1-197eee5a44cc under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:27 INFO  step: STEP: Read the review versions of row 1 of import d1647d19-9a69-45f7-90e1-197eee5a44cc
+08:13:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d1647d19-9a69-45f7-90e1-197eee5a44cc/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:27 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d1647d19-9a69-45f7-90e1-197eee5a44cc/reconciliation "HTTP/1.1 200 OK"
+08:13:27 INFO  step: STEP: Read the decision of row 1 of import d1647d19-9a69-45f7-90e1-197eee5a44cc
+08:13:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d1647d19-9a69-45f7-90e1-197eee5a44cc/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 'dwa tysiące'}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=dwa+tysi%C4%85ce "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Leon Trzyna QA-422c52c9-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 7f20b66f-3ab8-41e1-95b8-838d9dc06c92 into another profile
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/7f20b66f-3ab8-41e1-95b8-838d9dc06c92/merge "HTTP/1.1 404 Not Found"

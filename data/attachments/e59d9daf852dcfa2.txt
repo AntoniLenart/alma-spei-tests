@@ -1,0 +1,1 @@
+08:14:51 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/c854c106-025f-4006-a30c-12c6772b3821 "HTTP/1.1 403 Forbidden"

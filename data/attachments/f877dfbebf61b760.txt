@@ -1,0 +1,6 @@
+08:14:38 INFO  step: STEP: Upload 'QA-b831fd0b.csv' and expect it to be staged
+08:14:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:38 INFO  step: STEP: Cancel import 5f342309-cdcd-41a2-b224-a97b415556a8
+08:14:38 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/5f342309-cdcd-41a2-b224-a97b415556a8/cancel "HTTP/1.1 200 OK"
+08:14:38 INFO  step: STEP: Read the historical-observation evidence of import 5f342309-cdcd-41a2-b224-a97b415556a8 {}
+08:14:38 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/5f342309-cdcd-41a2-b224-a97b415556a8?kind=historical-observation "HTTP/1.1 200 OK"

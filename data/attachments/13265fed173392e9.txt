@@ -1,0 +1,39 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-a8e6f064.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor proposal 'Apolonia Mitera QA-a8e6f064' for import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Propose donor 'Apolonia Mitera QA-a8e6f064' for import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/donor-proposals "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0 ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 1 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0 ('new-proposal')
+INFO     step:_decorator.py:52 STEP: Save a 'new-proposal' decision for row 2 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0 at batch version 5
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview b8765fa8-ebd4-4cbd-8307-55b31a5ac7f5 of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/previews/b8765fa8-ebd4-4cbd-8307-55b31a5ac7f5/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the applied effects of import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/commit-items "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Undo committed import 009bffa7-f08f-4f92-a5e9-d1b21d0f83c0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/009bffa7-f08f-4f92-a5e9-d1b21d0f83c0/outcome "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an undo of the latest import
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read donor row 0f23b4bd-30b5-46b6-944a-b448cba9470b
+INFO     step:_decorator.py:52 STEP: Read audit actions of donor 0f23b4bd-30b5-46b6-944a-b448cba9470b

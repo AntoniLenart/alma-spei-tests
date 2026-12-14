@@ -1,0 +1,2 @@
+08:14:54 INFO  step: STEP: Upload '<img src=x onerror=alert(1)>QA-b020d6b8.csv' as a bank import
+08:14:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"

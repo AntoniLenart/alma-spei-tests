@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1036-01-01&to=1036-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Download the bank report as csv
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export?format=csv "HTTP/1.1 400 Bad Request"

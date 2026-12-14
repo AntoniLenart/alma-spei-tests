@@ -1,0 +1,38 @@
+08:16:08 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:08 INFO  step: STEP: Upload 'QA-419d2c66.csv' and expect it to be staged
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:08 INFO  step: STEP: Create donor 'Julian Kościołek QA-419d2c66'
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:08 INFO  step: STEP: Decide every row of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Decide row 1 of import 5072d65b-eb57-4458-9b72-90e76f43443f ('existing-donor')
+08:16:08 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Read the review versions of row 1 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:08 INFO  step: STEP: Decide row 2 of import 5072d65b-eb57-4458-9b72-90e76f43443f ('existing-donor')
+08:16:08 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Read the review versions of row 2 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:08 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:08 INFO  step: STEP: Commit import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Prepare, back up and approve import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Create a ready preview of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Prepare a preview of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  step: STEP: Read the review versions of row 1 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:08 INFO  step: STEP: Request a preview of import 5072d65b-eb57-4458-9b72-90e76f43443f at batch version 4
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/preview "HTTP/1.1 201 Created"
+08:16:08 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:08 INFO  step: STEP: Request a backup receipt for preview d69cabdf-f6bf-48e6-a817-9da094c705a6 of import 5072d65b-eb57-4458-9b72-90e76f43443f
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/5072d65b-eb57-4458-9b72-90e76f43443f/previews/d69cabdf-f6bf-48e6-a817-9da094c705a6/backup "HTTP/1.1 200 OK"
+08:16:08 INFO  step: STEP: Submit an import commit
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:16:08 INFO  step: STEP: Create donor 'Natan Nyc QA-419d2c66-cel'
+08:16:08 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:08 INFO  step: STEP: Open the donor list
+08:16:09 INFO  step: STEP: Search donors for 'QA-419d2c66'
+08:16:09 INFO  step: STEP: Open the card of donor 'Julian Kościołek QA-419d2c66'
+08:16:09 INFO  step: STEP: Open the merge dialog and choose 'Natan Nyc QA-419d2c66-cel' as the profile to keep
+08:16:09 INFO  step: STEP: Choose 'target' for every differing field
+08:16:10 INFO  step: STEP: Open donor card 8ff31a88-4ba0-4f6c-a510-c09214448de8
+08:16:10 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/8ff31a88-4ba0-4f6c-a510-c09214448de8 "HTTP/1.1 200 OK"

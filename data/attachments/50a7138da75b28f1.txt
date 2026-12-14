@@ -1,0 +1,6 @@
+08:14:13 INFO  step: STEP: Upload 'QA-162f9f15.csv' and expect it to be staged
+08:14:13 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:13 INFO  step: STEP: Create donor 'Krzysztof Stawowczyk QA-162f9f15'
+08:14:13 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:13 INFO  step: STEP: Compare staged row 2/1 of import 24fe0b77-0264-4311-98d8-7a69acb9e2cd with donor 01494a55-3029-4fc2-b1f2-c25d70949a71
+08:14:13 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/24fe0b77-0264-4311-98d8-7a69acb9e2cd/rows/2/1/comparison?donor-id=01494a55-3029-4fc2-b1f2-c25d70949a71 "HTTP/1.1 404 Not Found"

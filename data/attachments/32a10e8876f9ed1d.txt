@@ -1,0 +1,6 @@
+08:14:37 INFO  step: STEP: Upload 'QA-b1842b11.csv' and expect it to be staged
+08:14:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:37 INFO  step: STEP: Find a year without bank payments
+08:14:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1447-01-01&to=1447-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:37 INFO  step: STEP: Read the bank report of 1447 by month {}
+08:14:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1447-01-01&to=1447-12-31&grain=month "HTTP/1.1 200 OK"

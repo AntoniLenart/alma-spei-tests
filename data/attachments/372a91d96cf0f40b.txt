@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Olga Czesak QA-58219a1e-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Michał Gładka QA-58219a1e-ulica'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Alan Franas QA-58219a1e-duze'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Stanisław Wołoszczuk QA-58219a1e-nfd'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Tobiasz Kalinka QA-58219a1e-obok'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Follow every page of household suggestions of donor 5c21d8de-329c-4a1e-9045-ee2b475c5af7
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/5c21d8de-329c-4a1e-9045-ee2b475c5af7/household-suggestions "HTTP/1.1 200 OK"

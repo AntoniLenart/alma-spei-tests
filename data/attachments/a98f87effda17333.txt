@@ -1,0 +1,10 @@
+08:16:06 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:06 INFO  step: STEP: Upload 'QA-f0b73f6c.csv' and expect it to be staged
+08:16:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:06 INFO  step: STEP: Deep-link to the summary of import 4b3ba590-dce9-46e1-9947-8973bc01122a
+08:16:07 INFO  step: STEP: Wait for the import summary of 'QA-f0b73f6c.csv'
+08:16:07 INFO  step: STEP: Confirm the source currency EUR and run the matching
+08:16:07 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Miłosz Zapadka')
+08:16:07 INFO  step: STEP: Prepare new donor 'Konrad Łupina QA-f0b73f6c' for the transfer
+08:16:07 INFO  step: STEP: Open the new donor form for the transfer
+08:16:07 INFO  step: STEP: Fill in and save new donor 'Konrad Łupina QA-f0b73f6c'

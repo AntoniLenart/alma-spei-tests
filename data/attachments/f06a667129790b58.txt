@@ -1,0 +1,6 @@
+08:14:42 INFO  step: STEP: Upload 'QA-c67ffb53.csv' and expect it to be staged
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Propose donor 'Kalina Banyś QA-c67ffb53' for import 58bef5ba-2a37-4ef5-8586-18edab6ac937
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import 58bef5ba-2a37-4ef5-8586-18edab6ac937
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/58bef5ba-2a37-4ef5-8586-18edab6ac937/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/58bef5ba-2a37-4ef5-8586-18edab6ac937/donor-proposals "HTTP/1.1 400 Bad Request"

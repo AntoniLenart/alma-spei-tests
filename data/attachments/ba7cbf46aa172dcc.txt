@@ -1,0 +1,44 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Damian Handke QA-5dd1b8f6'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1118-01-01&to=1118-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-5dd1b8f6 for donor Damian Handke QA-5dd1b8f6
+INFO     step:_decorator.py:52 STEP: Upload 'QA-5dd1b8f6.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/513d05b2-6649-4580-93df-89c32e4978bf "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import d2ec154e-a15e-446c-a422-ef1cee900fe0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import d2ec154e-a15e-446c-a422-ef1cee900fe0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 3 of import d2ec154e-a15e-446c-a422-ef1cee900fe0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 3 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 3 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/3/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/3/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 4 of import d2ec154e-a15e-446c-a422-ef1cee900fe0 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 4 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 4 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/4/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/4/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import d2ec154e-a15e-446c-a422-ef1cee900fe0 at batch version 6
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 15984cbe-d5c4-435e-806a-0592d47ab340 of import d2ec154e-a15e-446c-a422-ef1cee900fe0
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/d2ec154e-a15e-446c-a422-ef1cee900fe0/previews/15984cbe-d5c4-435e-806a-0592d47ab340/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the bank report of 1118 by month {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1118-01-01&to=1118-12-31&grain=month "HTTP/1.1 200 OK"

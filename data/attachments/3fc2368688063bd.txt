@@ -1,0 +1,14 @@
+08:13:39 INFO  step: STEP: Create donor 'Grzegorz Nalazek QA-856dea63-1'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Elżbieta Glica QA-856dea63-2'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Konstanty Gortat QA-856dea63-3'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Grzegorz Nalazek QA-856dea63-1', 'city': 'Kraków', 'first-name': 'Grzegorz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-856dea63 1', 'is-active': True, 'id': '921ca93f-0b19-48ba-965d-b3d7bb979a0e', 'version': 1, 'province': 'podlaskie'}, {'entity-type': 'individual', 'name': 'Elżbieta Glica QA-856dea63-2', 'city': 'Kraków', 'first-name': 'Elżbieta', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-856dea63 1', 'is-active': True, 'id': 'c10d9dd0-08e5-495d-bb0b-ce120d5928d1', 'version': 1, 'province': 'świętokrzyskie'}] under 'Państwo QA-856dea63'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Read the correspondence group of donor 921ca93f-0b19-48ba-965d-b3d7bb979a0e (must succeed)
+08:13:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/921ca93f-0b19-48ba-965d-b3d7bb979a0e/correspondence-group "HTTP/1.1 200 OK"
+08:13:39 INFO  step: STEP: Read the correspondence group of donor c10d9dd0-08e5-495d-bb0b-ce120d5928d1 (must succeed)
+08:13:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c10d9dd0-08e5-495d-bb0b-ce120d5928d1/correspondence-group "HTTP/1.1 200 OK"
+08:13:39 INFO  step: STEP: Read the correspondence group of donor 83d670a7-f9c9-4958-a2f4-4ecc09cad28f (must succeed)
+08:13:39 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/83d670a7-f9c9-4958-a2f4-4ecc09cad28f/correspondence-group "HTTP/1.1 200 OK"

@@ -1,0 +1,12 @@
+08:13:43 INFO  step: STEP: Create donor 'Marek Wożniak QA-cd493359-1'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Rafał Orzeszek QA-cd493359-2'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Nataniel Kolanek QA-cd493359-3'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Marek Wożniak QA-cd493359-1', 'city': 'Kraków', 'first-name': 'Marek', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-cd493359 1', 'is-active': True, 'id': '8dcfba36-27a7-439f-92e0-3e454cc66306', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Rafał Orzeszek QA-cd493359-2', 'city': 'Kraków', 'first-name': 'Rafał', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-cd493359 1', 'is-active': True, 'id': 'e9efaf65-bf8b-4002-a532-5a0424844e37', 'version': 1, 'province': 'łódzkie'}] under 'Państwo QA-cd493359'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Archive donor e9efaf65-bf8b-4002-a532-5a0424844e37
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/e9efaf65-bf8b-4002-a532-5a0424844e37/archive "HTTP/1.1 200 OK"
+08:13:43 INFO  step: STEP: Read the correspondence group of donor 8dcfba36-27a7-439f-92e0-3e454cc66306 (must succeed)
+08:13:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/8dcfba36-27a7-439f-92e0-3e454cc66306/correspondence-group "HTTP/1.1 200 OK"

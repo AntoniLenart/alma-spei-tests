@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Julian Białka QA-426a864b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Ryszard Jaremek QA-426a864b-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Kazimierz Wiekiera QA-426a864b-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Julian Białka QA-426a864b-1', 'city': 'Kraków', 'first-name': 'Julian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-426a864b 1', 'is-active': True, 'id': '66f4435d-b877-45ee-9847-243ea4bc7189', 'version': 1, 'province': 'warmińsko-mazurskie'}, {'entity-type': 'individual', 'name': 'Ryszard Jaremek QA-426a864b-2', 'city': 'Kraków', 'first-name': 'Ryszard', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-426a864b 1', 'is-active': True, 'id': 'c1c5371e-4011-45d2-98c9-de78ba44b269', 'version': 1, 'province': 'warmińsko-mazurskie'}, {'entity-type': 'individual', 'name': 'Kazimierz Wiekiera QA-426a864b-3', 'city': 'Kraków', 'first-name': 'Kazimierz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-426a864b 1', 'is-active': True, 'id': '89b4259a-4944-4822-b408-b0ff0633db65', 'version': 1, 'province': 'podlaskie'}] under 'Państwo QA-426a864b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group fb2e4307-5609-42de-8678-b2c6864dadc1
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/fb2e4307-5609-42de-8678-b2c6864dadc1 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 89b4259a-4944-4822-b408-b0ff0633db65 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/89b4259a-4944-4822-b408-b0ff0633db65/correspondence-group "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 66f4435d-b877-45ee-9847-243ea4bc7189 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/66f4435d-b877-45ee-9847-243ea4bc7189/correspondence-group "HTTP/1.1 200 OK"

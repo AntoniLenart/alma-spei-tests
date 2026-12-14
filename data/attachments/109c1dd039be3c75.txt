@@ -1,0 +1,4 @@
+08:14:33 INFO  step: STEP: Find a year without bank payments
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1075-01-01&to=1075-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:33 INFO  step: STEP: Download the bank report as csv
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+08:13:49 INFO  step: STEP: Create donor 'Bruno Chaber QA-a4d0672b'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Create donor 'Bruno Sulich QA-a4d0672b-cel'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Merge donor a1aab3bf-25c1-4890-b10f-9a6830e8edad into 9250dd2e-8cfe-4f50-bb46-53e8aed59dea
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/a1aab3bf-25c1-4890-b10f-9a6830e8edad/merge "HTTP/1.1 200 OK"

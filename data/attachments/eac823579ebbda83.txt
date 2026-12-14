@@ -1,0 +1,2 @@
+08:13:49 INFO  step: STEP: List donors with raw query [('sort-direction', 'sideways')]
+08:13:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?sort-direction=sideways "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,36 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcin Bruś QA-866d663b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1655-01-01&to=1655-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-866d663b for donor Marcin Bruś QA-866d663b
+INFO     step:_decorator.py:52 STEP: Upload 'QA-866d663b.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/7ab8ddc9-5ca6-4e0a-9a3a-cd0a3793f5d7 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import b5e6253f-7129-4725-81f7-46b922ae4096 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import b5e6253f-7129-4725-81f7-46b922ae4096 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import b5e6253f-7129-4725-81f7-46b922ae4096 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 566051ef-e1f1-428a-922d-64f1991eb62c of import b5e6253f-7129-4725-81f7-46b922ae4096
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/b5e6253f-7129-4725-81f7-46b922ae4096/previews/566051ef-e1f1-428a-922d-64f1991eb62c/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Download the bank report as xlsx
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Download the bank report as csv
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export "HTTP/1.1 200 OK"

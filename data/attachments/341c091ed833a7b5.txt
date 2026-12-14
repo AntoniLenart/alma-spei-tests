@@ -1,0 +1,2 @@
+08:15:19 INFO  step: STEP: Read the app role's UPDATE privilege on columns ('donor_id', 'version') of donations
+08:15:19 INFO  step: STEP: Read the app role's UPDATE privilege on columns ('amount', 'currency', 'received_on', 'created_at', 'created_by') of donations

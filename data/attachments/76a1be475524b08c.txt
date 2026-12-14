@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-be997838.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcin Warych QA-be997838'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Look up existing payments for import 4d6bd14a-2283-46d1-bc88-4839ad1c1817 with [('donor-id', '33e5afc4-5832-4e34-883c-416f94bccc15')]
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4d6bd14a-2283-46d1-bc88-4839ad1c1817/payments?donor-id=33e5afc4-5832-4e34-883c-416f94bccc15 "HTTP/1.1 200 OK"

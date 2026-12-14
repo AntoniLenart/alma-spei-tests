@@ -1,0 +1,13 @@
+08:13:26 INFO  step: STEP: Create donor 'Agnieszka Białasik QA-4622652a'
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:26 INFO  step: STEP: Create donor 'Agnieszka Białasik QA-4622652a'
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:26 INFO  step: STEP: Stage one row per sender for QA-4622652a
+08:13:26 INFO  step: STEP: Upload 'QA-4622652a.csv' and expect it to be staged
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:26 INFO  step: STEP: Reconcile import 4ef03430-8322-4e0e-832e-810845060bc1 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:26 INFO  step: STEP: Read the review versions of row 1 of import 4ef03430-8322-4e0e-832e-810845060bc1
+08:13:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4ef03430-8322-4e0e-832e-810845060bc1/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/4ef03430-8322-4e0e-832e-810845060bc1/reconciliation "HTTP/1.1 200 OK"
+08:13:26 INFO  step: STEP: Read the decision of row 1 of import 4ef03430-8322-4e0e-832e-810845060bc1
+08:13:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/4ef03430-8322-4e0e-832e-810845060bc1/rows/1/1/decision "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+08:14:37 INFO  step: STEP: Upload 'QA-159ef8aa.csv' and expect it to be staged
+08:14:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:37 INFO  step: STEP: Create donor 'Artur Sura QA-159ef8aa'
+08:14:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:37 INFO  step: STEP: Read the source evidence of import 7ce7d222-bf28-4cf6-9ffd-87c8bb9adec7 with raw query {'kind': <EvidenceKind.TAX_EVIDENCE: 'tax-evidence'>, 'tax-year': 2023}
+08:14:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/7ce7d222-bf28-4cf6-9ffd-87c8bb9adec7?kind=tax-evidence&tax-year=2023 "HTTP/1.1 200 OK"

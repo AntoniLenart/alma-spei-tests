@@ -1,0 +1,33 @@
+08:14:30 INFO  step: STEP: Find a year without bank payments
+08:14:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1268-01-01&to=1268-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Create donor 'Fryderyk Mazek QA-d63fd999-p'
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:30 INFO  step: STEP: Create donor 'Paweł Szajna QA-d63fd999-m'
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:30 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Fryderyk Mazek QA-d63fd999-p', 'city': 'Wrocław', 'first-name': 'Fryderyk', 'postal-code': '29-752', 'street': 'ulica Lipowa 430', 'is-active': True, 'id': '6ce52864-fd15-4ba7-8ba7-a716dcd83802', 'version': 1, 'province': 'podkarpackie'}, {'entity-type': 'individual', 'name': 'Paweł Szajna QA-d63fd999-m', 'city': 'Bielsk Podlaski', 'first-name': 'Paweł', 'postal-code': '86-626', 'street': None, 'is-active': True, 'id': '97df36e7-132a-4e1d-be97-92589995446c', 'version': 1, 'province': 'pomorskie'}] under 'Rodzina Bez Ulicy QA-d63fd999'
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:14:30 INFO  step: STEP: Commit the payments of QA-d63fd999, one donor per line
+08:14:30 INFO  step: STEP: Upload 'QA-d63fd999.csv' and expect it to be staged
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/97df36e7-132a-4e1d-be97-92589995446c "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Decide every row of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Decide row 1 of import cd11fa92-2108-4299-954f-f81b20c1102b ('existing-donor')
+08:14:30 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Read the review versions of row 1 of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cd11fa92-2108-4299-954f-f81b20c1102b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:30 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/cd11fa92-2108-4299-954f-f81b20c1102b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Commit import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Prepare, back up and approve import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Create a ready preview of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Prepare a preview of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  step: STEP: Read the review versions of row 1 of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cd11fa92-2108-4299-954f-f81b20c1102b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Request a preview of import cd11fa92-2108-4299-954f-f81b20c1102b at batch version 3
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cd11fa92-2108-4299-954f-f81b20c1102b/preview "HTTP/1.1 201 Created"
+08:14:30 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:30 INFO  step: STEP: Request a backup receipt for preview 8fe75b62-42fc-455b-b2dc-ad10c4da048b of import cd11fa92-2108-4299-954f-f81b20c1102b
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cd11fa92-2108-4299-954f-f81b20c1102b/previews/8fe75b62-42fc-455b-b2dc-ad10c4da048b/backup "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Submit an import commit
+08:14:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:30 INFO  step: STEP: Preview the mailing list for {'bank-year': 1268} (must succeed)
+08:14:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1268 "HTTP/1.1 200 OK"

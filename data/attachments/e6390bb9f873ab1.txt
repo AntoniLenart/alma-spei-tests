@@ -1,0 +1,5 @@
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-938492bc.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 4008e0cc-80e4-4f2c-9b45-af69c645bc6e {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/4008e0cc-80e4-4f2c-9b45-af69c645bc6e/rows "HTTP/1.1 401 Unauthorized"

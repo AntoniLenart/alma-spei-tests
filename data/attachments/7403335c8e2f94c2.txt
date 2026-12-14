@@ -1,0 +1,33 @@
+08:15:02 INFO  step: STEP: Find a year without bank payments
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1868-01-01&to=1868-12-31&grain=year "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Create donor 'Malwina Hajduga QA-48263034'
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:02 INFO  step: STEP: Commit the payments of QA-48263034, one donor per line
+08:15:02 INFO  step: STEP: Upload 'QA-48263034.csv' and expect it to be staged
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c8467aa9-4892-4885-aa46-4a30eb304f14 "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Decide every row of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Decide row 1 of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f ('existing-donor')
+08:15:02 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Read the review versions of row 1 of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/637e0d3c-fcc9-4c2a-8c1a-866c315f647f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:02 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/637e0d3c-fcc9-4c2a-8c1a-866c315f647f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Commit import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Prepare, back up and approve import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Create a ready preview of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Prepare a preview of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  step: STEP: Read the review versions of row 1 of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/637e0d3c-fcc9-4c2a-8c1a-866c315f647f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Request a preview of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f at batch version 3
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/637e0d3c-fcc9-4c2a-8c1a-866c315f647f/preview "HTTP/1.1 201 Created"
+08:15:02 INFO  step: STEP: Confirm a backup of the ready preview
+08:15:02 INFO  step: STEP: Request a backup receipt for preview a9e7385c-e452-4d94-be2f-a0c1421ea69c of import 637e0d3c-fcc9-4c2a-8c1a-866c315f647f
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/637e0d3c-fcc9-4c2a-8c1a-866c315f647f/previews/a9e7385c-e452-4d94-be2f-a0c1421ea69c/backup "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Submit an import commit
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Preview and download the mailing list for {'bank-year': 1868} as csv
+08:15:02 INFO  step: STEP: Preview the mailing list for {'bank-year': 1868} (must succeed)
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1868 "HTTP/1.1 200 OK"
+08:15:02 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 200 OK"
+08:15:02 INFO  step: STEP: Read the mailing export history (must succeed)
+08:15:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/history?limit=5 "HTTP/1.1 200 OK"

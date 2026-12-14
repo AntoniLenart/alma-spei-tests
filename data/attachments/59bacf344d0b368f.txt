@@ -1,0 +1,4 @@
+08:14:14 INFO  step: STEP: Upload 'QA-944cfbe8.csv' and expect it to be staged
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:14 INFO  step: STEP: Read staged rows of import 65ebaba8-61ec-42d6-a8a3-0878918bf8ab {}
+08:14:14 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/65ebaba8-61ec-42d6-a8a3-0878918bf8ab/rows "HTTP/1.1 200 OK"

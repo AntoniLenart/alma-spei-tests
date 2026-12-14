@@ -1,0 +1,8 @@
+08:13:55 INFO  step: STEP: Upload 'QA-8ae1f354.csv' and expect it to be staged
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:55 INFO  step: STEP: Cancel import 308de338-4418-4e8f-a14c-861b496cd1a3 with {'version': 2, 'confirmed': True}
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/308de338-4418-4e8f-a14c-861b496cd1a3/cancel "HTTP/1.1 200 OK"
+08:13:55 INFO  step: STEP: Read the import history {'limit': 50}
+08:13:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports?limit=50 "HTTP/1.1 200 OK"
+08:13:55 INFO  step: STEP: Read the bank review queue {'limit': 50}
+08:13:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/review?limit=50 "HTTP/1.1 200 OK"

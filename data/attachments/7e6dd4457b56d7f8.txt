@@ -1,0 +1,6 @@
+08:13:14 INFO  step: STEP: Create account qa.1f09b76cbb4d
+08:13:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:13:15 INFO  step: STEP: Request account qa.48dee64b777a with header overrides {<Header.CSRF_TOKEN: 'X-CSRF-Token'>: None}
+08:13:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 403 Forbidden"
+08:13:15 INFO  step: STEP: Deactivate account 96fc8f10-af92-4b3b-b492-84f3573cbfd0
+08:13:15 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/96fc8f10-af92-4b3b-b492-84f3573cbfd0 "HTTP/1.1 200 OK"

@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Nela Siebert QA-4645745c-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Nikodem Sopata QA-4645745c-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Mariusz Hennig QA-4645745c-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 2478320e-0ac1-4cb4-a75a-e95b7fbf1406
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/2478320e-0ac1-4cb4-a75a-e95b7fbf1406/correspondence-group "HTTP/1.1 403 Forbidden"
+INFO     step:_decorator.py:52 STEP: Ask for household suggestions of donor 2478320e-0ac1-4cb4-a75a-e95b7fbf1406 with None
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/2478320e-0ac1-4cb4-a75a-e95b7fbf1406/household-suggestions "HTTP/1.1 403 Forbidden"

@@ -1,0 +1,2 @@
+08:15:19 INFO  step: STEP: Read the columns of correspondence_group_members
+08:15:19 INFO  step: STEP: Read the tables referenced by correspondence_group_members

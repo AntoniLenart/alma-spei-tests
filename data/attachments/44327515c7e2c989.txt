@@ -1,0 +1,26 @@
+08:16:25 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:25 INFO  step: STEP: Upload 'QA-babc0f41.csv' and expect it to be staged
+08:16:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:25 INFO  step: STEP: Create donor 'Antoni Dyjach QA-babc0f41'
+08:16:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:26 INFO  step: STEP: Decide every row of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Decide row 1 of import e424d228-2c15-42f6-926b-a7383cf3876e ('existing-donor')
+08:16:26 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Read the review versions of row 1 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:26 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:26 INFO  step: STEP: Decide row 2 of import e424d228-2c15-42f6-926b-a7383cf3876e ('existing-donor')
+08:16:26 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Read the review versions of row 2 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:26 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:26 INFO  step: STEP: Create a ready preview of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Prepare a preview of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Read the review versions of row 1 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:26 INFO  step: STEP: Request a preview of import e424d228-2c15-42f6-926b-a7383cf3876e at batch version 4
+08:16:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/preview "HTTP/1.1 201 Created"
+08:16:26 INFO  step: STEP: Open the confirmation of preview bdce0b38-3ddc-4e3c-9bd8-67ac53a048b5 of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:26 INFO  step: STEP: Request the test backup receipt, consent and commit
+08:16:27 INFO  step: STEP: Read the outcome of import e424d228-2c15-42f6-926b-a7383cf3876e
+08:16:27 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e424d228-2c15-42f6-926b-a7383cf3876e/outcome "HTTP/1.1 200 OK"

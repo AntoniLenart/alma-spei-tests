@@ -1,0 +1,4 @@
+08:14:43 INFO  step: STEP: Upload 'QA-81a9b4bf.csv' and expect it to be staged
+08:14:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:43 INFO  step: STEP: Look up existing payments for import d09d214a-9096-4003-88c9-06ddd670bb9f with []
+08:14:43 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d09d214a-9096-4003-88c9-06ddd670bb9f/payments "HTTP/1.1 400 Bad Request"

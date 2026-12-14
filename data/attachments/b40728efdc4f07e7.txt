@@ -1,0 +1,5 @@
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Upload 'QA-03177166.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the staged rows of import batch 89e4989a-e6e8-4ed3-b44f-728469a8f944
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables

@@ -1,0 +1,2 @@
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/448d15df-5d84-46e9-8f56-0bca83307b13/previews/4baba617-bd56-46f7-87ad-1b99f9d2245b/items "HTTP/1.1 401 Unauthorized"

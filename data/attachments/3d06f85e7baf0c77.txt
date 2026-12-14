@@ -1,0 +1,15 @@
+08:14:42 INFO  step: STEP: Upload 'QA-ccc6e0c4.csv' and expect it to be staged
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Create donor proposal 'Piotr Ładniak QA-ccc6e0c4' for import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  step: STEP: Propose donor 'Piotr Ładniak QA-ccc6e0c4' for import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals "HTTP/1.1 201 Created"
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Edit donor proposal 6d5221f9-1149-49f5-8b14-b555e1a03d3b of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals/6d5221f9-1149-49f5-8b14-b555e1a03d3b "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Read the review versions of row 1 of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:42 INFO  step: STEP: Edit donor proposal 6d5221f9-1149-49f5-8b14-b555e1a03d3b of import e12ae99e-ce81-4bb0-9afc-6a4c54c69466
+08:14:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e12ae99e-ce81-4bb0-9afc-6a4c54c69466/donor-proposals/6d5221f9-1149-49f5-8b14-b555e1a03d3b "HTTP/1.1 409 Conflict"

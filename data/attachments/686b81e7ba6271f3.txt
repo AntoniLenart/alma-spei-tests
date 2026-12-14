@@ -1,0 +1,34 @@
+08:14:34 INFO  step: STEP: Create donor 'Piotr Gamoń QA-08080a0a'
+08:14:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:34 INFO  step: STEP: Find a year without bank payments
+08:14:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1520-01-01&to=1520-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:34 INFO  step: STEP: Commit the payments of QA-08080a0a for donor Piotr Gamoń QA-08080a0a
+08:14:34 INFO  step: STEP: Upload 'QA-08080a0a.csv' and expect it to be staged
+08:14:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/badde52a-88f3-4160-9d42-6e4842a750cc "HTTP/1.1 200 OK"
+08:14:34 INFO  step: STEP: Decide every row of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:34 INFO  step: STEP: Decide row 1 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec ('existing-donor')
+08:14:34 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:34 INFO  step: STEP: Read the review versions of row 1 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:35 INFO  step: STEP: Decide row 2 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec ('existing-donor')
+08:14:35 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  step: STEP: Read the review versions of row 2 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:35 INFO  step: STEP: Commit import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  step: STEP: Prepare, back up and approve import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  step: STEP: Create a ready preview of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  step: STEP: Prepare a preview of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  step: STEP: Read the review versions of row 1 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:35 INFO  step: STEP: Request a preview of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec at batch version 4
+08:14:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/preview "HTTP/1.1 201 Created"
+08:14:35 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:35 INFO  step: STEP: Request a backup receipt for preview 701dee21-e585-427a-8e5c-b1cc30a09bb9 of import 2935756c-2624-4f87-8e2c-53eb17ecf9ec
+08:14:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/2935756c-2624-4f87-8e2c-53eb17ecf9ec/previews/701dee21-e585-427a-8e5c-b1cc30a09bb9/backup "HTTP/1.1 200 OK"
+08:14:35 INFO  step: STEP: Submit an import commit
+08:14:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:35 INFO  step: STEP: Download the bank report as csv
+08:14:35 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export "HTTP/1.1 200 OK"

@@ -1,0 +1,27 @@
+08:14:03 INFO  step: STEP: Upload 'QA-1b26f7b1.csv' and expect it to be staged
+08:14:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:03 INFO  step: STEP: Create donor 'Olaf Wyderka QA-1b26f7b1'
+08:14:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:03 INFO  step: STEP: Decide every row of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Decide row 1 of import 98575109-3aab-4608-b96e-42bae4b6de31 ('existing-donor')
+08:14:03 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Read the review versions of row 1 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:03 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:03 INFO  step: STEP: Decide row 2 of import 98575109-3aab-4608-b96e-42bae4b6de31 ('existing-donor')
+08:14:03 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Read the review versions of row 2 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:03 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:03 INFO  step: STEP: Prepare, back up and approve import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Create a ready preview of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Prepare a preview of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  step: STEP: Read the review versions of row 1 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:03 INFO  step: STEP: Request a preview of import 98575109-3aab-4608-b96e-42bae4b6de31 at batch version 4
+08:14:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/preview "HTTP/1.1 201 Created"
+08:14:03 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:03 INFO  step: STEP: Request a backup receipt for preview f0b10b67-0229-4d77-bb9a-03b45427e406 of import 98575109-3aab-4608-b96e-42bae4b6de31
+08:14:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/98575109-3aab-4608-b96e-42bae4b6de31/previews/f0b10b67-0229-4d77-bb9a-03b45427e406/backup "HTTP/1.1 200 OK"
+08:14:03 INFO  step: STEP: Submit an import commit
+08:14:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 403 Forbidden"

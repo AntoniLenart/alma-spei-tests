@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Melania Mejer QA-162f2e5b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Melania Wołodźko QA-162f2e5b-aktywny'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Aleks Pilipczuk QA-162f2e5b-archiwum'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 8793dac1-f6b0-4210-b9c1-30e48f812fe8
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/8793dac1-f6b0-4210-b9c1-30e48f812fe8/archive "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Follow every page of household suggestions of donor a11efa13-1dc7-4a43-8bbb-2e3d10c80e71
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/a11efa13-1dc7-4a43-8bbb-2e3d10c80e71/household-suggestions "HTTP/1.1 200 OK"

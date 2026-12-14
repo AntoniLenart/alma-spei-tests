@@ -1,0 +1,6 @@
+08:13:46 INFO  step: STEP: Upload 'QA-7adb8a8e.csv' and expect it to be staged
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:46 INFO  step: STEP: Reconcile import b4cef433-e7ef-43db-ba28-c089209bfe72 under {'currency': 'zł', 'new-donor-type': None}
+08:13:46 INFO  step: STEP: Read the review versions of row 1 of import b4cef433-e7ef-43db-ba28-c089209bfe72
+08:13:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/b4cef433-e7ef-43db-ba28-c089209bfe72/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/b4cef433-e7ef-43db-ba28-c089209bfe72/reconciliation "HTTP/1.1 400 Bad Request"

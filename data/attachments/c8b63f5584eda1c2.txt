@@ -1,0 +1,12 @@
+08:15:23 INFO  step: STEP: Create donor 'Witold Chwedoruk QA-f0d6f362'
+08:15:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:23 INFO  step: STEP: Upload 'QA-f0d6f362.csv' and expect it to be staged
+08:15:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:23 INFO  step: STEP: Count rows in the canonical donor tables
+08:15:23 INFO  step: STEP: Read donor row 571f35c6-dd21-4cb0-b9da-b65d4ce86a41
+08:15:23 INFO  step: STEP: Reconcile import c08d7247-7dff-4133-92c5-475f1088c5e0 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:15:23 INFO  step: STEP: Read the review versions of row 1 of import c08d7247-7dff-4133-92c5-475f1088c5e0
+08:15:23 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c08d7247-7dff-4133-92c5-475f1088c5e0/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:23 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c08d7247-7dff-4133-92c5-475f1088c5e0/reconciliation "HTTP/1.1 200 OK"
+08:15:23 INFO  step: STEP: Count rows in the canonical donor tables
+08:15:23 INFO  step: STEP: Read donor row 571f35c6-dd21-4cb0-b9da-b65d4ce86a41

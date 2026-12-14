@@ -1,0 +1,8 @@
+08:13:47 INFO  step: STEP: Upload 'QA-7067b9c7.csv' and expect it to be staged
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Create donor 'Gaja Stoltman QA-7067b9c7'
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 97ca4856-30d8-40a9-a766-53bbd550f026
+08:13:47 INFO  step: STEP: Read the review versions of row 1 of import 97ca4856-30d8-40a9-a766-53bbd550f026
+08:13:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/97ca4856-30d8-40a9-a766-53bbd550f026/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:47 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/97ca4856-30d8-40a9-a766-53bbd550f026/rows/1/1/decision "HTTP/1.1 200 OK"

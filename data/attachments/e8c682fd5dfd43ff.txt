@@ -1,0 +1,10 @@
+08:16:16 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:16 INFO  step: STEP: Create donor 'Kacper Gruchot QA-88e4a282'
+08:16:16 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:16 INFO  step: STEP: Open the donor list
+08:16:17 INFO  step: STEP: Search donors for 'QA-88e4a282'
+08:16:17 INFO  step: STEP: Open the card of donor 'Kacper Gruchot QA-88e4a282'
+08:16:17 INFO  step: STEP: Edit the donor's name to 'Kacper Gruchot QA-88e4a282 (zmieniony)' and save
+08:16:17 INFO  step: STEP: Wait for the save confirmation
+08:16:17 INFO  step: STEP: Open donor card 2e59177e-8b5f-43bb-835f-3f467e4ea73c
+08:16:17 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2e59177e-8b5f-43bb-835f-3f467e4ea73c "HTTP/1.1 200 OK"

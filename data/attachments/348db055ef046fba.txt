@@ -1,0 +1,6 @@
+08:13:56 INFO  step: STEP: Upload 'QA-2526d8d8.csv' as a tax import
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+08:13:56 INFO  step: STEP: Cancel import 1b9b13ce-fbf8-4aed-b56b-f00ae7404685
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/1b9b13ce-fbf8-4aed-b56b-f00ae7404685/cancel "HTTP/1.1 200 OK"
+08:13:56 INFO  step: STEP: Upload 'QA-2526d8d8.csv' as a master import
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"

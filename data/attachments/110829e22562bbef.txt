@@ -1,0 +1,6 @@
+08:14:24 INFO  step: STEP: Find a year without bank payments
+08:14:24 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1456-01-01&to=1456-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:24 INFO  step: STEP: Preview the mailing list for {'bank-year': 1456} (must succeed)
+08:14:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1456 "HTTP/1.1 200 OK"
+08:14:25 INFO  step: STEP: Download the mailing list as csv
+08:14:25 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 409 Conflict"

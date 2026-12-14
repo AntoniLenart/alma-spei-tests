@@ -1,0 +1,2 @@
+08:14:38 INFO  step: STEP: Read the historical-observation evidence of import EFB29CBF-E868-4061-A4BC-B4DEF562BA92 {}
+08:14:38 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/EFB29CBF-E868-4061-A4BC-B4DEF562BA92?kind=historical-observation "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,4 @@
+08:13:55 INFO  step: STEP: Create donor 'Maksymilian Wizner QA-ab3d51fc-1'
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:55 INFO  step: STEP: Ask for household suggestions of donor 93f7859f-e348-4408-abf3-befe069d362a with {'cursor': 'nie-uuid'}
+08:13:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/93f7859f-e348-4408-abf3-befe069d362a/household-suggestions?cursor=nie-uuid "HTTP/1.1 400 Bad Request"

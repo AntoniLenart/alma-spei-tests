@@ -1,0 +1,4 @@
+08:13:51 INFO  step: STEP: Create donor 'Marcel Szczot QA-0725eed9'
+08:13:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:51 INFO  step: STEP: Update donor ad5f0282-e394-4020-8232-be10f72c1aaa
+08:13:51 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/ad5f0282-e394-4020-8232-be10f72c1aaa "HTTP/1.1 200 OK"

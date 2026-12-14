@@ -1,0 +1,18 @@
+08:13:42 INFO  step: STEP: Create donor 'Ada Królikiewicz QA-c1a0c7b6-1'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Antoni Koperek QA-c1a0c7b6-2'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Dariusz Lejk QA-c1a0c7b6-3'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Alex Ksel QA-c1a0c7b6-obok-1'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Adrianna Block QA-c1a0c7b6-obok-2'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Ada Królikiewicz QA-c1a0c7b6-1', 'city': 'Kraków', 'first-name': 'Ada', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1a0c7b6 1', 'is-active': True, 'id': 'bbd760aa-0601-466f-8b6d-01d3ca881b68', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Antoni Koperek QA-c1a0c7b6-2', 'city': 'Kraków', 'first-name': 'Antoni', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1a0c7b6 1', 'is-active': True, 'id': '0f9da0df-0769-44f1-a097-2755edf65fea', 'version': 1, 'province': 'lubuskie'}] under 'Państwo QA-c1a0c7b6'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Alex Ksel QA-c1a0c7b6-obok-1', 'city': 'Kraków', 'first-name': 'Alex', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1a0c7b6-obok 1', 'is-active': True, 'id': 'b72553ef-de66-42d5-b0da-663a560d0cdf', 'version': 1, 'province': 'podkarpackie'}, {'entity-type': 'individual', 'name': 'Adrianna Block QA-c1a0c7b6-obok-2', 'city': 'Kraków', 'first-name': 'Adrianna', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-c1a0c7b6-obok 1', 'is-active': True, 'id': 'fa2b1851-bd84-45af-ad27-e981434abdf3', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Sąsiedzi QA-c1a0c7b6'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Submit a new correspondence group
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 409 Conflict"
+08:13:42 INFO  step: STEP: Update correspondence group ab7964dd-9e5f-41c9-ab12-0e7acde98f0f
+08:13:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/ab7964dd-9e5f-41c9-ab12-0e7acde98f0f "HTTP/1.1 409 Conflict"

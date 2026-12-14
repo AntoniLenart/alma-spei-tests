@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Kalina Kosowicz QA-ec923136-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Robert Przewoźniak QA-ec923136-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Leon Gerlach QA-ec923136-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Submit a new correspondence group
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor bb376819-f776-4755-a35e-d8ce3f9fc404 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/bb376819-f776-4755-a35e-d8ce3f9fc404/correspondence-group "HTTP/1.1 200 OK"

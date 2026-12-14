@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Natasza Klupś QA-fd6fffae'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 719a29ed-e806-4e85-b8d0-acaf66a92e2a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/719a29ed-e806-4e85-b8d0-acaf66a92e2a "HTTP/1.1 200 OK"

@@ -1,0 +1,10 @@
+08:13:39 INFO  step: STEP: Create donor 'Marcel Flisiak QA-4c2bc64b-1'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Sylwia Lewek QA-4c2bc64b-2'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Create donor 'Kamila Bluszcz QA-4c2bc64b-3'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Marcel Flisiak QA-4c2bc64b-1', 'city': 'Kraków', 'first-name': 'Marcel', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-4c2bc64b 1', 'is-active': True, 'id': 'c76d6261-f287-4730-8da1-42de380335d2', 'version': 1, 'province': 'warmińsko-mazurskie'}, {'entity-type': 'individual', 'name': 'Sylwia Lewek QA-4c2bc64b-2', 'city': 'Kraków', 'first-name': 'Sylwia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-4c2bc64b 1', 'is-active': True, 'id': '63879a1f-42d0-4640-b524-5069ed04a39a', 'version': 1, 'province': 'łódzkie'}] under 'Państwo QA-4c2bc64b'
+08:13:39 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:39 INFO  step: STEP: Update correspondence group a889d687-b7a6-48b1-b4ce-34bef6e49251
+08:13:39 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/a889d687-b7a6-48b1-b4ce-34bef6e49251 "HTTP/1.1 200 OK"

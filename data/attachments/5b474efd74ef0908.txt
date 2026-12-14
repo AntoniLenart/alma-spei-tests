@@ -1,0 +1,4 @@
+08:14:57 INFO  step: STEP: Generate the synthetic master and tax files into /tmp/pytest-of-runner/pytest-0/source-fixtures-00
+08:14:57 INFO  orchestration: stack: bb source-fixtures /tmp/pytest-of-runner/pytest-0/source-fixtures-00
+08:14:57 INFO  step: STEP: Generate the synthetic master and tax files into /tmp/pytest-of-runner/pytest-0/source-fixtures-10
+08:14:57 INFO  orchestration: stack: bb source-fixtures /tmp/pytest-of-runner/pytest-0/source-fixtures-10

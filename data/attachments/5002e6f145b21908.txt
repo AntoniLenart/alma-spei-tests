@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-efcc2205.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import e164af4a-56b2-445f-9662-fd2daa80358f
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-efcc2205.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Przemysław Szałkiewicz')
+INFO     step:_decorator.py:52 STEP: Open the new donor form for the transfer
+INFO     step:_decorator.py:52 STEP: Fill in and save new donor 'Iwo Zasępa QA-efcc2205'
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import e164af4a-56b2-445f-9662-fd2daa80358f {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/e164af4a-56b2-445f-9662-fd2daa80358f/donor-proposals "HTTP/1.1 200 OK"

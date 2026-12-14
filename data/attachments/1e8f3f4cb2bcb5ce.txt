@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-fb5a18ea.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Reconcile import fe20452b-73cd-42dc-ade7-c19a08c44d44 under {'currency': 'CHF', 'new-donor-type': None}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fe20452b-73cd-42dc-ade7-c19a08c44d44
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fe20452b-73cd-42dc-ade7-c19a08c44d44/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fe20452b-73cd-42dc-ade7-c19a08c44d44/reconciliation "HTTP/1.1 200 OK"

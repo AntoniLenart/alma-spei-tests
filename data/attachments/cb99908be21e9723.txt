@@ -1,0 +1,36 @@
+08:13:50 INFO  step: STEP: Upload 'QA-a69cd5f6.csv' and expect it to be staged
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:50 INFO  step: STEP: Create donor 'Piotr Bulanda QA-a69cd5f6'
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:50 INFO  step: STEP: Decide every row of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Decide row 1 of import cf1ab6af-f996-4285-ba19-ffd35b583f50 ('existing-donor')
+08:13:50 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Read the review versions of row 1 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:50 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Decide row 2 of import cf1ab6af-f996-4285-ba19-ffd35b583f50 ('existing-donor')
+08:13:50 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Read the review versions of row 2 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:50 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Commit import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Prepare, back up and approve import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Create a ready preview of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Prepare a preview of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  step: STEP: Read the review versions of row 1 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Request a preview of import cf1ab6af-f996-4285-ba19-ffd35b583f50 at batch version 4
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/preview "HTTP/1.1 201 Created"
+08:13:50 INFO  step: STEP: Confirm a backup of the ready preview
+08:13:50 INFO  step: STEP: Request a backup receipt for preview cccc346f-7529-4897-96ef-5a87682e4587 of import cf1ab6af-f996-4285-ba19-ffd35b583f50
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/cf1ab6af-f996-4285-ba19-ffd35b583f50/previews/cccc346f-7529-4897-96ef-5a87682e4587/backup "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Submit an import commit
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Archive donor 517afe2b-a41d-432b-b9ca-c6938be1012c
+08:13:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/517afe2b-a41d-432b-b9ca-c6938be1012c/archive "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: Open donor card 517afe2b-a41d-432b-b9ca-c6938be1012c
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/517afe2b-a41d-432b-b9ca-c6938be1012c "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: List donors tagged QA-a69cd5f6
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-a69cd5f6 "HTTP/1.1 200 OK"
+08:13:50 INFO  step: STEP: List donors tagged QA-a69cd5f6
+08:13:50 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-a69cd5f6&status=archived "HTTP/1.1 200 OK"

@@ -1,0 +1,8 @@
+08:17:26 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:26 INFO  step: STEP: Stage one row per sender for QA-0b679522
+08:17:26 INFO  step: STEP: Upload 'QA-0b679522.csv' and expect it to be staged
+08:17:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:26 INFO  step: STEP: Deep-link to the summary of import c08af23f-1028-44e3-9914-5479d5948209
+08:17:26 INFO  step: STEP: Wait for the import summary of 'QA-0b679522.csv'
+08:17:26 INFO  step: STEP: Confirm the source currency PLN and run the matching
+08:17:27 INFO  step: STEP: Explain the exception of row 1 (the card showing 'Nataniel Maślach QA-0b679522, pl. Dąbrowskiej 620, 38-469 Sopot')

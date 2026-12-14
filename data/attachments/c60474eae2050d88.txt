@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.dc34f2583586
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Edit account 1f93947f-a3b5-4fe5-a43e-783b069f6297
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/1f93947f-a3b5-4fe5-a43e-783b069f6297 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Deactivate account 1f93947f-a3b5-4fe5-a43e-783b069f6297
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/1f93947f-a3b5-4fe5-a43e-783b069f6297 "HTTP/1.1 200 OK"

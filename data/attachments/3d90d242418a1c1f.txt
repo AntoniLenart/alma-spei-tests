@@ -1,0 +1,11 @@
+08:16:37 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:37 INFO  step: STEP: Upload 'QA-f9c20914.csv' and expect it to be staged
+08:16:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:37 INFO  step: STEP: Create donor 'Aniela Hajduga QA-f9c20914'
+08:16:37 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:37 INFO  step: STEP: Deep-link to the summary of import a7260c3b-fce6-4a60-9be4-f3c32de545b8
+08:16:38 INFO  step: STEP: Wait for the import summary of 'QA-f9c20914.csv'
+08:16:38 INFO  step: STEP: Confirm the source currency PLN and run the matching
+08:16:38 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Angelika Borysiewicz')
+08:16:38 INFO  step: STEP: Look up active donors in the catalogue
+08:16:38 INFO  step: STEP: Search for 'QA-f9c20914' and compare with 'Aniela Hajduga QA-f9c20914'

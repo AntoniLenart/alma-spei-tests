@@ -1,0 +1,6 @@
+08:14:57 INFO  step: STEP: Create account qa.dc34f2583586
+08:14:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:14:57 INFO  step: STEP: Edit account 1f93947f-a3b5-4fe5-a43e-783b069f6297
+08:14:57 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/1f93947f-a3b5-4fe5-a43e-783b069f6297 "HTTP/1.1 200 OK"
+08:14:57 INFO  step: STEP: Deactivate account 1f93947f-a3b5-4fe5-a43e-783b069f6297
+08:14:57 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/1f93947f-a3b5-4fe5-a43e-783b069f6297 "HTTP/1.1 200 OK"

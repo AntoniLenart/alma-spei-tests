@@ -1,0 +1,12 @@
+08:13:49 INFO  step: STEP: Create donor 'Mateusz Dorobisz QA-8d4306d8'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Create donor 'Blanka Baranowicz QA-8d4306d8-cel'
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:49 INFO  step: STEP: Merge donor bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 into another profile
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17/merge "HTTP/1.1 400 Bad Request"
+08:13:49 INFO  step: STEP: Merge donor bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 into another profile
+08:13:49 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17/merge "HTTP/1.1 400 Bad Request"
+08:13:49 INFO  step: STEP: Open donor card bdd945b4-d9df-49b9-b6c7-429d2f4d6c17
+08:13:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/bdd945b4-d9df-49b9-b6c7-429d2f4d6c17 "HTTP/1.1 200 OK"
+08:13:49 INFO  step: STEP: Open donor card 78a4d6e8-c174-4764-81e4-07a8552249a0
+08:13:49 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/78a4d6e8-c174-4764-81e4-07a8552249a0 "HTTP/1.1 200 OK"

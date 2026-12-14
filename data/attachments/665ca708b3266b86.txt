@@ -1,0 +1,34 @@
+08:13:29 INFO  step: STEP: Create donor 'Agnieszka Tolak QA-426a1cba'
+08:13:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:29 INFO  step: STEP: Find a year without bank payments
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1631-01-01&to=1631-12-31&grain=year "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Commit the payments of QA-426a1cba for donor Agnieszka Tolak QA-426a1cba
+08:13:29 INFO  step: STEP: Upload 'QA-426a1cba.csv' and expect it to be staged
+08:13:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c03ea7b9-f12e-4ce2-890a-6e2d37b79877 "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Decide every row of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Decide row 1 of import 6982d609-9166-4790-8dbb-df3245b5526b ('existing-donor')
+08:13:29 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Read the review versions of row 1 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:29 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Decide row 2 of import 6982d609-9166-4790-8dbb-df3245b5526b ('existing-donor')
+08:13:29 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Read the review versions of row 2 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:29 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Commit import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Prepare, back up and approve import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Create a ready preview of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Prepare a preview of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  step: STEP: Read the review versions of row 1 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Request a preview of import 6982d609-9166-4790-8dbb-df3245b5526b at batch version 4
+08:13:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/preview "HTTP/1.1 201 Created"
+08:13:29 INFO  step: STEP: Confirm a backup of the ready preview
+08:13:29 INFO  step: STEP: Request a backup receipt for preview 47cd4781-ddac-49f7-82cf-ff9f6aa4b307 of import 6982d609-9166-4790-8dbb-df3245b5526b
+08:13:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/6982d609-9166-4790-8dbb-df3245b5526b/previews/47cd4781-ddac-49f7-82cf-ff9f6aa4b307/backup "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Submit an import commit
+08:13:29 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:13:29 INFO  step: STEP: Read the bank report of 1631 by year {}
+08:13:29 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1631-01-01&to=1631-12-31&grain=year "HTTP/1.1 200 OK"

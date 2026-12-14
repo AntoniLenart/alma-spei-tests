@@ -1,0 +1,4 @@
+08:13:51 INFO  step: STEP: Submit a new donor
+08:13:51 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 400 Bad Request"
+08:13:51 INFO  step: STEP: List donors tagged QA-65c0ec9c
+08:13:51 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors?search=QA-65c0ec9c&status=all "HTTP/1.1 200 OK"

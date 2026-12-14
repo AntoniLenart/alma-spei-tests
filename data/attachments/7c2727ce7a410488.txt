@@ -1,0 +1,12 @@
+08:15:58 INFO  step: STEP: Hand the API session's cookies to the browser
+08:15:58 INFO  step: STEP: Create donor 'Olgierd Pośnik QA-301d0e64-1'
+08:15:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:58 INFO  step: STEP: Create donor 'Julita Lula QA-301d0e64-2'
+08:15:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:58 INFO  step: STEP: Create donor 'Ryszard Kwapis QA-301d0e64-3'
+08:15:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:58 INFO  step: STEP: Archive donor a38b188d-bfc8-4988-87aa-4492700fd6c6
+08:15:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/a38b188d-bfc8-4988-87aa-4492700fd6c6/archive "HTTP/1.1 200 OK"
+08:15:58 INFO  step: STEP: Open the donor list
+08:15:58 INFO  step: STEP: Search donors for 'QA-301d0e64'
+08:15:58 INFO  step: STEP: Open the card of donor 'Olgierd Pośnik QA-301d0e64-1'

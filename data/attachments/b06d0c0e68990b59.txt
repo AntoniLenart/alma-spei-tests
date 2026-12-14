@@ -1,0 +1,58 @@
+08:16:31 INFO  step: STEP: Upload 'QA-87c7a59a.csv' and expect it to be staged
+08:16:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:31 INFO  step: STEP: Create donor 'Ida Ragus QA-87c7a59a'
+08:16:31 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:31 INFO  step: STEP: Decide every row of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Decide row 1 of import c06f53cb-064b-4afb-a298-010fb950cd4f ('existing-donor')
+08:16:31 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Read the review versions of row 1 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:31 INFO  step: STEP: Decide row 2 of import c06f53cb-064b-4afb-a298-010fb950cd4f ('existing-donor')
+08:16:31 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Read the review versions of row 2 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:31 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:31 INFO  step: STEP: Commit import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Prepare, back up and approve import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Create a ready preview of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Prepare a preview of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  step: STEP: Read the review versions of row 1 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:31 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:31 INFO  step: STEP: Request a preview of import c06f53cb-064b-4afb-a298-010fb950cd4f at batch version 4
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/preview "HTTP/1.1 201 Created"
+08:16:32 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:32 INFO  step: STEP: Request a backup receipt for preview ca55ae3a-78de-47f6-9d40-29923b05f347 of import c06f53cb-064b-4afb-a298-010fb950cd4f
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/c06f53cb-064b-4afb-a298-010fb950cd4f/previews/ca55ae3a-78de-47f6-9d40-29923b05f347/backup "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Submit an import commit
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Create donor 'Mateusz Lesisz QA-87c7a59a'
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:32 INFO  step: STEP: Upload 'QA-87c7a59a-later.csv' and expect it to be staged
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:32 INFO  step: STEP: Decide every row of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Decide row 1 of import 7a68474c-b421-4dc0-87bf-a64765222c3c ('existing-donor')
+08:16:32 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Read the review versions of row 1 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:32 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Decide row 2 of import 7a68474c-b421-4dc0-87bf-a64765222c3c ('existing-donor')
+08:16:32 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Read the review versions of row 2 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:32 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Commit import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Prepare, back up and approve import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Create a ready preview of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Prepare a preview of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  step: STEP: Read the review versions of row 1 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Request a preview of import 7a68474c-b421-4dc0-87bf-a64765222c3c at batch version 4
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/preview "HTTP/1.1 201 Created"
+08:16:32 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:32 INFO  step: STEP: Request a backup receipt for preview ad03e39c-dac4-434a-9921-9d517cad25e4 of import 7a68474c-b421-4dc0-87bf-a64765222c3c
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7a68474c-b421-4dc0-87bf-a64765222c3c/previews/ad03e39c-dac4-434a-9921-9d517cad25e4/backup "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Submit an import commit
+08:16:32 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:16:32 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:32 INFO  step: STEP: Open the outcome of import c06f53cb-064b-4afb-a298-010fb950cd4f

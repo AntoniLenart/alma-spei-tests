@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Malwina Sierżant QA-908a0b5a'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 81827df0-f8a7-48d8-8eb4-92d191f6277a
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/81827df0-f8a7-48d8-8eb4-92d191f6277a "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Update donor 81827df0-f8a7-48d8-8eb4-92d191f6277a
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/81827df0-f8a7-48d8-8eb4-92d191f6277a "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Open donor card 81827df0-f8a7-48d8-8eb4-92d191f6277a
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/81827df0-f8a7-48d8-8eb4-92d191f6277a "HTTP/1.1 200 OK"

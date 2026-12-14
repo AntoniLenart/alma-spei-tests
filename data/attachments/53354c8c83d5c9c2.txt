@@ -1,0 +1,43 @@
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1291-01-01&to=1291-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Tymoteusz Sumera QA-099fad73-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Janina Komsta QA-099fad73-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-099fad73, one donor per line
+INFO     step:_decorator.py:52 STEP: Upload 'QA-099fad73.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/1989be8c-2d0f-483f-a68a-385739f9ca87 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/efc851fc-74af-4760-8058-8fb110cc24f3 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 30065de0-458b-42c7-9655-7f95c211e998 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 30065de0-458b-42c7-9655-7f95c211e998 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 30065de0-458b-42c7-9655-7f95c211e998 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 77b7b981-f53d-43c2-a3f3-8628a2cd597c of import 30065de0-458b-42c7-9655-7f95c211e998
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/30065de0-458b-42c7-9655-7f95c211e998/previews/77b7b981-f53d-43c2-a3f3-8628a2cd597c/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Preview and download the mailing list for {'bank-year': 1291} as xlsx
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 1291} (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1291 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Preview and download the mailing list for {'bank-year': 1291} as csv
+INFO     step:_decorator.py:52 STEP: Preview the mailing list for {'bank-year': 1291} (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1291 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/mailings/export "HTTP/1.1 200 OK"

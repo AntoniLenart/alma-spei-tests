@@ -1,0 +1,39 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Krystyna Surmiak QA-ec18c6d6'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1484-01-01&to=1484-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-ec18c6d6 for donor Krystyna Surmiak QA-ec18c6d6
+INFO     step:_decorator.py:52 STEP: Upload 'QA-ec18c6d6.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/9e84a4c7-e268-44e5-94f2-7723a7381ff3 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 0e7189ef-27f9-4509-984c-108ef79cb80f ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 0e7189ef-27f9-4509-984c-108ef79cb80f ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 3 of import 0e7189ef-27f9-4509-984c-108ef79cb80f ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 3 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 3 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/3/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/3/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 0e7189ef-27f9-4509-984c-108ef79cb80f at batch version 5
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 84f33d54-cb24-4e20-8b66-94ebb1f1dada of import 0e7189ef-27f9-4509-984c-108ef79cb80f
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0e7189ef-27f9-4509-984c-108ef79cb80f/previews/84f33d54-cb24-4e20-8b66-94ebb1f1dada/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the bank report of 1484 by year {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1484-01-01&to=1484-12-31&grain=year "HTTP/1.1 200 OK"

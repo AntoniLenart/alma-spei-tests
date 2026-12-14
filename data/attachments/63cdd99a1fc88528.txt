@@ -1,0 +1,9 @@
+08:16:05 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:05 INFO  step: STEP: Open the import upload screen
+08:16:05 INFO  step: STEP: Choose 'QA-09254ed0.csv' in the upload form
+08:16:05 INFO  step: STEP: Confirm the file's currency EUR and submit it
+08:16:05 INFO  step: STEP: Wait for the import summary of 'QA-09254ed0.csv'
+08:16:06 INFO  step: STEP: Read the import history {'limit': 50}
+08:16:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports?limit=50 "HTTP/1.1 200 OK"
+08:16:06 INFO  step: STEP: Read the reconciliation report of import 358aa7b6-8e6e-480b-8f2e-57a73f9c3a3a {}
+08:16:06 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/358aa7b6-8e6e-480b-8f2e-57a73f9c3a3a/reconciliation "HTTP/1.1 200 OK"

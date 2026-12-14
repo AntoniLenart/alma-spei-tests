@@ -1,0 +1,18 @@
+08:14:33 INFO  step: STEP: Create donor 'Adrian Łęgowik QA-208fa0c4'
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Create donor 'Julita Snoch QA-208fa0c4'
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Stage one row per sender for QA-208fa0c4
+08:14:33 INFO  step: STEP: Upload 'QA-208fa0c4.csv' and expect it to be staged
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:33 INFO  step: STEP: Decide row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e ('existing-donor')
+08:14:33 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+08:14:33 INFO  step: STEP: Read the review versions of row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:33 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:33 INFO  step: STEP: Reconcile import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:14:33 INFO  step: STEP: Read the review versions of row 1 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:33 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/reconciliation "HTTP/1.1 200 OK"
+08:14:33 INFO  step: STEP: Read the reconciliation report of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+08:14:33 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/reconciliation?queue=exact "HTTP/1.1 200 OK"

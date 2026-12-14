@@ -1,0 +1,29 @@
+08:14:28 INFO  step: STEP: Find a year without bank payments
+08:14:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1734-01-01&to=1734-12-31&grain=year "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Create donor 'Damian Parda QA-a3c335cf'
+08:14:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:28 INFO  step: STEP: Commit the payments of QA-a3c335cf, one donor per line
+08:14:28 INFO  step: STEP: Upload 'QA-a3c335cf.csv' and expect it to be staged
+08:14:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/6ba81d1a-df8a-4956-b7e5-12ea1d9a2293 "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Decide every row of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Decide row 1 of import 10933cbc-3a70-4d92-b27a-2089657d847a ('existing-donor')
+08:14:28 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Read the review versions of row 1 of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/10933cbc-3a70-4d92-b27a-2089657d847a/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:28 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/10933cbc-3a70-4d92-b27a-2089657d847a/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Commit import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Prepare, back up and approve import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Create a ready preview of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Prepare a preview of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  step: STEP: Read the review versions of row 1 of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/10933cbc-3a70-4d92-b27a-2089657d847a/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Request a preview of import 10933cbc-3a70-4d92-b27a-2089657d847a at batch version 3
+08:14:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/10933cbc-3a70-4d92-b27a-2089657d847a/preview "HTTP/1.1 201 Created"
+08:14:28 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:28 INFO  step: STEP: Request a backup receipt for preview 270ede0d-a71d-4f28-8c85-cc9d9c978260 of import 10933cbc-3a70-4d92-b27a-2089657d847a
+08:14:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/10933cbc-3a70-4d92-b27a-2089657d847a/previews/270ede0d-a71d-4f28-8c85-cc9d9c978260/backup "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Submit an import commit
+08:14:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:28 INFO  step: STEP: Preview the mailing list for {'bank-year': 1735} (must succeed)
+08:14:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/mailings/preview?bank-year=1735 "HTTP/1.1 200 OK"

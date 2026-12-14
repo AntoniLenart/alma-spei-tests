@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Liwia Pawełko QA-6c37753b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcelina Henke QA-6c37753b-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Alex Ułanowicz QA-6c37753b-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Liwia Pawełko QA-6c37753b-1', 'city': 'Kraków', 'first-name': 'Liwia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6c37753b 1', 'is-active': True, 'id': '64608cd5-7fd2-429e-9f80-ce805453f689', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Marcelina Henke QA-6c37753b-2', 'city': 'Kraków', 'first-name': 'Marcelina', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6c37753b 1', 'is-active': True, 'id': 'e0f5b49a-30c9-4eb5-8f79-5a2d40506249', 'version': 1, 'province': 'małopolskie'}] under 'Państwo QA-6c37753b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9 at version 1
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9/dissolve "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Update correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9 "HTTP/1.1 404 Not Found"
+INFO     step:_decorator.py:52 STEP: Dissolve correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9 at version 2
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9/dissolve "HTTP/1.1 404 Not Found"

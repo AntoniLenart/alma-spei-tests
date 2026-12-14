@@ -1,0 +1,2 @@
+INFO     step:_decorator.py:52 STEP: Read the tables referenced by mailing_exports
+INFO     step:_decorator.py:52 STEP: Read the triggers on mailing_exports

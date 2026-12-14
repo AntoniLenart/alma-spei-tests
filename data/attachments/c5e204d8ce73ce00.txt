@@ -1,0 +1,8 @@
+08:14:58 INFO  step: STEP: Upload 'QA-a3342b11.csv' and expect it to be staged
+08:14:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:58 INFO  step: STEP: Propose donor 'Tomasz Chalimoniuk QA-a3342b11' for import 5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac
+08:14:58 INFO  step: STEP: Read the review versions of row 1 of import 5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac
+08:14:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac/donor-proposals "HTTP/1.1 201 Created"
+08:14:58 INFO  step: STEP: List the donor proposals of import 5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac {}
+08:14:58 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5cfd2ca1-cf7f-47c6-b6fc-af907bb4feac/donor-proposals "HTTP/1.1 200 OK"

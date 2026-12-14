@@ -1,0 +1,11 @@
+08:13:26 INFO  step: STEP: Create donor 'Jan Waloszczyk QA-27918012'
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:26 INFO  step: STEP: Stage one row per sender for QA-27918012
+08:13:26 INFO  step: STEP: Upload 'QA-27918012.csv' and expect it to be staged
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:26 INFO  step: STEP: Reconcile import 7265664f-1f2a-47e8-af13-6827872a7aa5 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:26 INFO  step: STEP: Read the review versions of row 1 of import 7265664f-1f2a-47e8-af13-6827872a7aa5
+08:13:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7265664f-1f2a-47e8-af13-6827872a7aa5/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:26 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/7265664f-1f2a-47e8-af13-6827872a7aa5/reconciliation "HTTP/1.1 200 OK"
+08:13:26 INFO  step: STEP: Read the decision of row 1 of import 7265664f-1f2a-47e8-af13-6827872a7aa5
+08:13:26 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/7265664f-1f2a-47e8-af13-6827872a7aa5/rows/1/1/decision "HTTP/1.1 200 OK"

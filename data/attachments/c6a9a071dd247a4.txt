@@ -1,0 +1,32 @@
+08:14:00 INFO  step: STEP: Upload 'QA-87be2529.csv' and expect it to be staged
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:00 INFO  step: STEP: Create donor 'Dawid Franik QA-87be2529'
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:00 INFO  step: STEP: Decide every row of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Decide row 1 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187 ('existing-donor')
+08:14:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Read the review versions of row 1 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Decide row 2 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187 ('existing-donor')
+08:14:00 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Read the review versions of row 2 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Commit import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Prepare, back up and approve import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Create a ready preview of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Prepare a preview of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  step: STEP: Read the review versions of row 1 of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Request a preview of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187 at batch version 4
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/preview "HTTP/1.1 201 Created"
+08:14:00 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:00 INFO  step: STEP: Request a backup receipt for preview 1d5f8b1d-70a7-4d31-8921-02d7f227d74b of import e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/e9e2c73b-4b7a-4de5-9dc0-a8656ba8a187/previews/1d5f8b1d-70a7-4d31-8921-02d7f227d74b/backup "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Submit an import commit
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Submit an import commit
+08:14:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:00 INFO  step: STEP: Open donor card 0ce578d8-fc2b-496b-9daf-faccd93b29f8
+08:14:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/0ce578d8-fc2b-496b-9daf-faccd93b29f8 "HTTP/1.1 200 OK"

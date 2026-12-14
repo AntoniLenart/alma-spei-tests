@@ -1,0 +1,10 @@
+08:13:42 INFO  step: STEP: Create donor 'Natan Grębowiec QA-6b2722c9-1'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Piotr Kurp QA-6b2722c9-2'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Agnieszka Sykut QA-6b2722c9-3'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Natan Grębowiec QA-6b2722c9-1', 'city': 'Kraków', 'first-name': 'Natan', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6b2722c9 1', 'is-active': True, 'id': 'f62c03b9-6453-4ff7-b92b-d1d60abb3969', 'version': 1, 'province': 'świętokrzyskie'}, {'entity-type': 'individual', 'name': 'Piotr Kurp QA-6b2722c9-2', 'city': 'Kraków', 'first-name': 'Piotr', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6b2722c9 1', 'is-active': True, 'id': '0d006fe5-2620-4dd3-9fc9-3ddfb1750a19', 'version': 1, 'province': 'opolskie'}] under 'Państwo QA-6b2722c9'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Update correspondence group 94cbc851-568f-4887-93e1-9dedce28b466
+08:13:42 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/94cbc851-568f-4887-93e1-9dedce28b466 "HTTP/1.1 400 Bad Request"

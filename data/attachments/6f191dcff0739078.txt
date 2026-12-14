@@ -1,0 +1,30 @@
+08:16:28 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:28 INFO  step: STEP: Upload 'QA-f584c421.csv' and expect it to be staged
+08:16:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:28 INFO  step: STEP: Create donor 'Dorota Adrian QA-f584c421'
+08:16:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:28 INFO  step: STEP: Decide every row of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Decide row 1 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d ('existing-donor')
+08:16:28 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Read the review versions of row 1 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:28 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:28 INFO  step: STEP: Decide row 2 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d ('existing-donor')
+08:16:28 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Read the review versions of row 2 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:28 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:28 INFO  step: STEP: Commit import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Prepare, back up and approve import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Create a ready preview of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Prepare a preview of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  step: STEP: Read the review versions of row 1 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:28 INFO  step: STEP: Request a preview of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d at batch version 4
+08:16:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/preview "HTTP/1.1 201 Created"
+08:16:28 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:28 INFO  step: STEP: Request a backup receipt for preview fb7f0807-aa81-40d5-8bfa-c1bd2bf37309 of import 31cb4558-bdc6-4a40-93f5-1d30da174f8d
+08:16:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/31cb4558-bdc6-4a40-93f5-1d30da174f8d/previews/fb7f0807-aa81-40d5-8bfa-c1bd2bf37309/backup "HTTP/1.1 200 OK"
+08:16:28 INFO  step: STEP: Submit an import commit
+08:16:28 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:16:28 INFO  step: STEP: Open the import history from the navigation

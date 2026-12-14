@@ -1,0 +1,4 @@
+08:14:12 INFO  step: STEP: Upload 'QA-f1d54f57.csv' and expect it to be staged
+08:14:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:12 INFO  step: STEP: Read import batch 2f0f14e2-6e19-4b68-9d56-3d964093b89e
+08:14:12 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/2f0f14e2-6e19-4b68-9d56-3d964093b89e?limit=1 "HTTP/1.1 400 Bad Request"

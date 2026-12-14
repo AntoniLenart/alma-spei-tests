@@ -1,0 +1,6 @@
+08:17:50 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:50 INFO  step: STEP: Create donor 'Leonard Lejman QA-aa218ce1'
+08:17:50 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:17:50 INFO  step: STEP: Open the donor list
+08:17:50 INFO  step: STEP: Search donors for 'QA-aa218ce1'
+08:17:50 INFO  step: STEP: Open the card of donor 'Leonard Lejman QA-aa218ce1'

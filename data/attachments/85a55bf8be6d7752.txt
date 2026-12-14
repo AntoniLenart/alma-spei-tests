@@ -1,0 +1,6 @@
+08:13:46 INFO  step: STEP: Upload 'QA-7d38460a.csv' and expect it to be staged
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:46 INFO  step: STEP: Reconcile import fe34f8af-5a02-4530-b8a9-d7120453ff71 under {'currency': '', 'new-donor-type': None}
+08:13:46 INFO  step: STEP: Read the review versions of row 1 of import fe34f8af-5a02-4530-b8a9-d7120453ff71
+08:13:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/fe34f8af-5a02-4530-b8a9-d7120453ff71/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/fe34f8af-5a02-4530-b8a9-d7120453ff71/reconciliation "HTTP/1.1 400 Bad Request"

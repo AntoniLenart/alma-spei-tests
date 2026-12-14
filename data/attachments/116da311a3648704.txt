@@ -1,0 +1,1 @@
+08:15:15 INFO  step: STEP: Read user qa.admin with its local credential

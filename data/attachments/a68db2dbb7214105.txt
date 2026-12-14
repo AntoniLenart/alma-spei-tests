@@ -1,0 +1,16 @@
+08:14:57 INFO  step: STEP: Upload 'synthetic-master.csv' and expect it to be staged
+08:14:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:57 INFO  step: STEP: Read staged rows of import c566ddc1-b657-4842-ba52-901480ef8dfc {}
+08:14:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/c566ddc1-b657-4842-ba52-901480ef8dfc/rows "HTTP/1.1 200 OK"
+08:14:57 INFO  step: STEP: Upload 'synthetic-master.xlsx' and expect it to be staged
+08:14:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:57 INFO  step: STEP: Read staged rows of import e713fa8d-ce85-41b2-a62e-4103d0895b1d {}
+08:14:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e713fa8d-ce85-41b2-a62e-4103d0895b1d/rows "HTTP/1.1 200 OK"
+08:14:57 INFO  step: STEP: Upload 'synthetic-tax.csv' and expect it to be staged
+08:14:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:57 INFO  step: STEP: Read staged rows of import ce6f39c1-08e3-4b65-bb98-dfd6030fde48 {}
+08:14:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ce6f39c1-08e3-4b65-bb98-dfd6030fde48/rows "HTTP/1.1 200 OK"
+08:14:57 INFO  step: STEP: Upload 'synthetic-tax.xlsx' and expect it to be staged
+08:14:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:57 INFO  step: STEP: Read staged rows of import e44d04cf-3160-4003-b055-1e91213a811d {}
+08:14:57 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/e44d04cf-3160-4003-b055-1e91213a811d/rows "HTTP/1.1 200 OK"

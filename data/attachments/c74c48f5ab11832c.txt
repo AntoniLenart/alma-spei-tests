@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-0a5c4324.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read staged rows of import 3576343b-19a3-4ee1-8d11-0bbd065a79eb with raw query [('limit', '1'), ('limit', '2')]
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/3576343b-19a3-4ee1-8d11-0bbd065a79eb/rows?limit=1&limit=2 "HTTP/1.1 400 Bad Request"

@@ -1,0 +1,4 @@
+08:15:00 INFO  step: STEP: Create donor 'Maksymilian Paleń QA-f0c23636'
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Archive donor 960efee0-63a1-40fd-bca2-314904396d45
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/960efee0-63a1-40fd-bca2-314904396d45/archive "HTTP/1.1 200 OK"

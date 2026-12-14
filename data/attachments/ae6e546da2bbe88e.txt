@@ -1,0 +1,10 @@
+08:13:41 INFO  step: STEP: Create donor 'Kalina Kosowicz QA-ec923136-1'
+08:13:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:41 INFO  step: STEP: Create donor 'Robert Przewoźniak QA-ec923136-2'
+08:13:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:41 INFO  step: STEP: Create donor 'Leon Gerlach QA-ec923136-3'
+08:13:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:41 INFO  step: STEP: Submit a new correspondence group
+08:13:41 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 400 Bad Request"
+08:13:41 INFO  step: STEP: Read the correspondence group of donor bb376819-f776-4755-a35e-d8ce3f9fc404 (must succeed)
+08:13:41 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/bb376819-f776-4755-a35e-d8ce3f9fc404/correspondence-group "HTTP/1.1 200 OK"

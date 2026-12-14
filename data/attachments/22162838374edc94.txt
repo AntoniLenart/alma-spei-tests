@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-2526d8d8.csv' as a tax import
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Cancel import 1b9b13ce-fbf8-4aed-b56b-f00ae7404685
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/1b9b13ce-fbf8-4aed-b56b-f00ae7404685/cancel "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-2526d8d8.csv' as a master import
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"

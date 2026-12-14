@@ -1,0 +1,25 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-3a0c6bcc.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Nicole Bytner QA-3a0c6bcc'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the confirmation of preview cd28dd57-7b6b-4490-80db-f8b7ad8d2275 of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     step:_decorator.py:52 STEP: Read the outcome of import 8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/8eb97509-dbd0-4a9b-b6c7-fcd0fb733a30/outcome "HTTP/1.1 200 OK"

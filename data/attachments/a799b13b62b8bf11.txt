@@ -1,0 +1,8 @@
+08:15:00 INFO  step: STEP: Create donor 'Ewa Trepczyk QA-d916364e'
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Create donor 'Angelika Zawodnik QA-d916364e-cel'
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Merge donor 2380606b-852b-4fef-a3e3-652fd9a117cb into 1b787653-ab49-4a14-aac3-119915d99ba3
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/2380606b-852b-4fef-a3e3-652fd9a117cb/merge "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Read the change history of donor 2380606b-852b-4fef-a3e3-652fd9a117cb
+08:15:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2380606b-852b-4fef-a3e3-652fd9a117cb/history "HTTP/1.1 200 OK"

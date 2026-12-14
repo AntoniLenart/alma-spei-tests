@@ -1,0 +1,6 @@
+08:17:24 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:24 INFO  step: STEP: Upload 'QA-bab4ebfa.csv' and expect it to be staged
+08:17:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:17:24 INFO  step: STEP: Deep-link to the summary of import adaa9f36-b5ce-4f2f-8fdb-63dd61b48307
+08:17:24 INFO  step: STEP: Wait for the import summary of 'QA-bab4ebfa.csv'
+08:17:24 INFO  step: STEP: Confirm the source currency PLN and run the matching

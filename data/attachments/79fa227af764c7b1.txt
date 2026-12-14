@@ -1,0 +1,10 @@
+08:13:47 INFO  step: STEP: Upload 'QA-47f87531.csv' and expect it to be staged
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Create donor 'Józef Droździel QA-47f87531'
+08:13:47 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:47 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 5c61f696-0c81-426b-a4db-de5acc2e4fee
+08:13:47 INFO  step: STEP: Read the review versions of row 1 of import 5c61f696-0c81-426b-a4db-de5acc2e4fee
+08:13:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5c61f696-0c81-426b-a4db-de5acc2e4fee/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:47 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/5c61f696-0c81-426b-a4db-de5acc2e4fee/rows/1/1/decision "HTTP/1.1 400 Bad Request"
+08:13:47 INFO  step: STEP: Read the decision of row 1 of import 5c61f696-0c81-426b-a4db-de5acc2e4fee
+08:13:47 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/5c61f696-0c81-426b-a4db-de5acc2e4fee/rows/1/1/decision "HTTP/1.1 200 OK"

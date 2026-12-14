@@ -1,0 +1,22 @@
+08:14:44 INFO  step: STEP: Upload 'QA-eab1e2f2.csv' and expect it to be staged
+08:14:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:44 INFO  step: STEP: Create donor 'Marika Bugla QA-eab1e2f2'
+08:14:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:44 INFO  step: STEP: Decide every row of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  step: STEP: Decide row 1 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221 ('existing-donor')
+08:14:44 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  step: STEP: Read the review versions of row 1 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:44 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:44 INFO  step: STEP: Decide row 2 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221 ('existing-donor')
+08:14:44 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  step: STEP: Read the review versions of row 2 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:44 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:44 INFO  step: STEP: Prepare a preview of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  step: STEP: Read the review versions of row 1 of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221
+08:14:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:44 INFO  step: STEP: Request a preview of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221 at batch version 4
+08:14:44 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/preview "HTTP/1.1 201 Created"
+08:14:44 INFO  step: STEP: Read staged rows of import f0daf7d9-1f37-4c6e-ae7a-327f5118a221 {}
+08:14:44 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f0daf7d9-1f37-4c6e-ae7a-327f5118a221/rows "HTTP/1.1 200 OK"

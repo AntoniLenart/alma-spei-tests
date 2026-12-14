@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Maurycy Kwasek QA-f1570d0e-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Miłosz Rorat QA-f1570d0e-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Antoni Wołos QA-f1570d0e-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Maurycy Kwasek QA-f1570d0e-1', 'city': 'Kraków', 'first-name': 'Maurycy', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-f1570d0e 1', 'is-active': True, 'id': '8d77fc5f-f3e0-40aa-ae4a-d67a5a0b4f11', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Miłosz Rorat QA-f1570d0e-2', 'city': 'Kraków', 'first-name': 'Miłosz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-f1570d0e 1', 'is-active': True, 'id': 'f59be2cd-2063-4e20-b781-e5b5ddd40e94', 'version': 1, 'province': 'łódzkie'}, {'entity-type': 'individual', 'name': 'Antoni Wołos QA-f1570d0e-3', 'city': 'Kraków', 'first-name': 'Antoni', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-f1570d0e 1', 'is-active': True, 'id': '7835f5d3-f2af-4c26-8741-7c7b2554ea7e', 'version': 1, 'province': 'podkarpackie'}] under 'Państwo QA-f1570d0e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor f59be2cd-2063-4e20-b781-e5b5ddd40e94 into 7835f5d3-f2af-4c26-8741-7c7b2554ea7e
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/f59be2cd-2063-4e20-b781-e5b5ddd40e94/merge "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 8d77fc5f-f3e0-40aa-ae4a-d67a5a0b4f11 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/8d77fc5f-f3e0-40aa-ae4a-d67a5a0b4f11/correspondence-group "HTTP/1.1 200 OK"

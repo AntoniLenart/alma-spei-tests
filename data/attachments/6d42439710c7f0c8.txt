@@ -1,0 +1,14 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Miłosz Boruc QA-7e22362b-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Filip Szałas QA-7e22362b-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Oliwier Mularz QA-7e22362b-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Karol Szyguła QA-7e22362b-dup'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Miłosz Boruc QA-7e22362b-1', 'city': 'Kraków', 'first-name': 'Miłosz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7e22362b 1', 'is-active': True, 'id': '2e13acb8-c8f5-4594-a42e-9aef79e38064', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Filip Szałas QA-7e22362b-2', 'city': 'Kraków', 'first-name': 'Filip', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-7e22362b 1', 'is-active': True, 'id': '41938c3d-bba8-42c6-99c0-d33121afc43f', 'version': 1, 'province': 'wielkopolskie'}] under 'Państwo QA-7e22362b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 2e13acb8-c8f5-4594-a42e-9aef79e38064 into 068c5035-27df-46e0-a761-96d23512c66b
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/2e13acb8-c8f5-4594-a42e-9aef79e38064/merge "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor 068c5035-27df-46e0-a761-96d23512c66b (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/068c5035-27df-46e0-a761-96d23512c66b/correspondence-group "HTTP/1.1 200 OK"

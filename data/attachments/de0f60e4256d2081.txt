@@ -1,0 +1,36 @@
+08:16:30 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:30 INFO  step: STEP: Upload 'QA-18eb32d2.csv' and expect it to be staged
+08:16:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:30 INFO  step: STEP: Create donor proposal 'Nataniel Czerepak QA-18eb32d2' for import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Propose donor 'Nataniel Czerepak QA-18eb32d2' for import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Read the review versions of row 1 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/donor-proposals "HTTP/1.1 201 Created"
+08:16:30 INFO  step: STEP: Decide every row of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Decide row 1 of import d0471c39-0b37-4add-b572-6ea0a2b38109 ('new-proposal')
+08:16:30 INFO  step: STEP: Save a 'new-proposal' decision for row 1 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Read the review versions of row 1 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  step: STEP: Decide row 2 of import d0471c39-0b37-4add-b572-6ea0a2b38109 ('new-proposal')
+08:16:30 INFO  step: STEP: Save a 'new-proposal' decision for row 2 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Read the review versions of row 2 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  step: STEP: Commit import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Prepare, back up and approve import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Create a ready preview of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Prepare a preview of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Read the review versions of row 1 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:30 INFO  step: STEP: Request a preview of import d0471c39-0b37-4add-b572-6ea0a2b38109 at batch version 5
+08:16:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/preview "HTTP/1.1 201 Created"
+08:16:30 INFO  step: STEP: Confirm a backup of the ready preview
+08:16:30 INFO  step: STEP: Request a backup receipt for preview f7364cad-0a72-4d29-a2a7-1f738b938b80 of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d0471c39-0b37-4add-b572-6ea0a2b38109/previews/f7364cad-0a72-4d29-a2a7-1f738b938b80/backup "HTTP/1.1 200 OK"
+08:16:30 INFO  step: STEP: Submit an import commit
+08:16:30 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:16:30 INFO  step: STEP: Open the outcome of import d0471c39-0b37-4add-b572-6ea0a2b38109
+08:16:30 INFO  step: STEP: Open the undo dialog
+08:16:31 INFO  step: STEP: Open the donor list
+08:16:31 INFO  step: STEP: Search donors for 'QA-18eb32d2'

@@ -1,0 +1,6 @@
+08:14:14 INFO  step: STEP: Create donor 'Norbert Łaciak QA-5d4f2198'
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:14 INFO  step: STEP: Upload 'QA-5d4f2198.csv' as a bank import
+08:14:14 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 400 Bad Request"
+08:14:14 INFO  step: STEP: Compare staged row 1/1 of import 6a861735-adea-434e-be07-d0be44af0e16 with donor 509edc3a-5a5b-443e-ae17-375c299e2c60
+08:14:14 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/6a861735-adea-434e-be07-d0be44af0e16/rows/1/1/comparison?donor-id=509edc3a-5a5b-443e-ae17-375c299e2c60 "HTTP/1.1 409 Conflict"

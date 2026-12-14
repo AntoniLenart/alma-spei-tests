@@ -1,0 +1,10 @@
+08:13:43 INFO  step: STEP: Create donor 'Przemysław Fabiańczyk QA-7660b8ed-1'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Maksymilian Duc QA-7660b8ed-2'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Create donor 'Mieszko Kaczmar QA-7660b8ed-3'
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:43 INFO  step: STEP: Update correspondence group nie-ma-takiej-grupy
+08:13:43 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/nie-ma-takiej-grupy "HTTP/1.1 404 Not Found"
+08:13:43 INFO  step: STEP: Dissolve correspondence group nie-ma-takiej-grupy at version 1
+08:13:43 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/nie-ma-takiej-grupy/dissolve "HTTP/1.1 404 Not Found"

@@ -1,0 +1,19 @@
+08:16:24 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:24 INFO  step: STEP: Upload 'QA-625f0273.csv' and expect it to be staged
+08:16:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:24 INFO  step: STEP: Create donor 'Mikołaj Tomal QA-625f0273'
+08:16:24 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:24 INFO  step: STEP: Decide every row of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:24 INFO  step: STEP: Decide row 1 of import ca8d98e1-1499-4919-9835-bcfa6efea51f ('existing-donor')
+08:16:24 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:24 INFO  step: STEP: Read the review versions of row 1 of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ca8d98e1-1499-4919-9835-bcfa6efea51f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:25 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ca8d98e1-1499-4919-9835-bcfa6efea51f/rows/1/1/decision "HTTP/1.1 200 OK"
+08:16:25 INFO  step: STEP: Decide row 2 of import ca8d98e1-1499-4919-9835-bcfa6efea51f ('existing-donor')
+08:16:25 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:25 INFO  step: STEP: Read the review versions of row 2 of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:25 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/ca8d98e1-1499-4919-9835-bcfa6efea51f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:25 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/ca8d98e1-1499-4919-9835-bcfa6efea51f/rows/1/2/decision "HTTP/1.1 200 OK"
+08:16:25 INFO  step: STEP: Deep-link to the summary of import ca8d98e1-1499-4919-9835-bcfa6efea51f
+08:16:25 INFO  step: STEP: Wait for the import summary of 'QA-625f0273.csv'
+08:16:25 INFO  step: STEP: Open the full change plan from the summary

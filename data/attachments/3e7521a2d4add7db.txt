@@ -1,0 +1,15 @@
+08:15:59 INFO  step: STEP: Hand the API session's cookies to the browser
+08:15:59 INFO  step: STEP: Create donor 'Eryk Pilarek QA-87849a01-1'
+08:15:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:59 INFO  step: STEP: Create donor 'Dominik Klinkosz QA-87849a01-2'
+08:15:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:59 INFO  step: STEP: Create donor 'Łukasz Buchalik QA-87849a01-3'
+08:15:59 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:59 INFO  step: STEP: Open the donor list
+08:15:59 INFO  step: STEP: Search donors for 'QA-87849a01'
+08:15:59 INFO  step: STEP: Open the card of donor 'Eryk Pilarek QA-87849a01-1'
+08:16:00 INFO  step: STEP: Open the correspondence group dialog with 'Utwórz grupę'
+08:16:00 INFO  step: STEP: Tick 'Dominik Klinkosz QA-87849a01-2' in the correspondence group dialog
+08:16:00 INFO  step: STEP: Save the correspondence group and wait for the confirmation
+08:16:00 INFO  step: STEP: Read the correspondence group of donor c5031a92-4db5-4dcb-9e24-d65c80098716 (must succeed)
+08:16:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/c5031a92-4db5-4dcb-9e24-d65c80098716/correspondence-group "HTTP/1.1 200 OK"

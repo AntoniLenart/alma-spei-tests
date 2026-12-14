@@ -1,0 +1,9 @@
+08:16:12 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:12 INFO  step: STEP: Create donor 'Marcel Bogaczyk QA-3f9bc804'
+08:16:12 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:12 INFO  step: STEP: Open the donor list
+08:16:13 INFO  step: STEP: Search donors for 'QA-3f9bc804'
+08:16:13 INFO  step: STEP: Open the card of donor 'Marcel Bogaczyk QA-3f9bc804'
+08:16:13 INFO  step: STEP: Archive the open donor card through its dialog
+08:16:13 INFO  step: STEP: Open donor card d2f32037-1305-4f57-b7a4-68a9e832d3db
+08:16:13 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/d2f32037-1305-4f57-b7a4-68a9e832d3db "HTTP/1.1 200 OK"

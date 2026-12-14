@@ -1,0 +1,38 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-26b0d70e.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marianna Bohdanowicz QA-26b0d70e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 66d2ef50-3db7-4894-aec4-e592aa41cb10 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview be18f1e1-de46-4ff4-a1fd-aaddde40af3e of import 66d2ef50-3db7-4894-aec4-e592aa41cb10
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/66d2ef50-3db7-4894-aec4-e592aa41cb10/previews/be18f1e1-de46-4ff4-a1fd-aaddde40af3e/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 18c01dc1-7168-44ee-8281-37472d676563
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/18c01dc1-7168-44ee-8281-37472d676563 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Lidia Fudalej QA-26b0d70e-partner'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Marianna Bohdanowicz QA-26b0d70e', 'city': 'Bełchatów', 'first-name': 'Marianna', 'postal-code': '47-323', 'street': 'plac Kochanowskiego 372', 'is-active': True, 'id': '18c01dc1-7168-44ee-8281-37472d676563', 'version': 1, 'province': 'warmińsko-mazurskie'}, {'entity-type': 'individual', 'name': 'Lidia Fudalej QA-26b0d70e-partner', 'city': 'Tarnowskie Góry', 'first-name': 'Lidia', 'postal-code': '62-377', 'street': 'ulica Mickiewicza 80', 'is-active': True, 'id': '0440b855-b2b4-4f90-b633-fd60938ee36b', 'version': 1, 'province': 'opolskie'}] under 'Państwo QA-26b0d70e'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card 18c01dc1-7168-44ee-8281-37472d676563
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/18c01dc1-7168-44ee-8281-37472d676563 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Open donor card 0440b855-b2b4-4f90-b633-fd60938ee36b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/0440b855-b2b4-4f90-b633-fd60938ee36b "HTTP/1.1 200 OK"

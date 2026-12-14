@@ -1,0 +1,6 @@
+08:13:46 INFO  step: STEP: Upload 'QA-94aa34ed.csv' and expect it to be staged
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:46 INFO  step: STEP: Reconcile import f92bb76f-e2d9-4711-aed1-fd35caaa555e under {'currency': 'PNL', 'new-donor-type': None}
+08:13:46 INFO  step: STEP: Read the review versions of row 1 of import f92bb76f-e2d9-4711-aed1-fd35caaa555e
+08:13:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f92bb76f-e2d9-4711-aed1-fd35caaa555e/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/f92bb76f-e2d9-4711-aed1-fd35caaa555e/reconciliation "HTTP/1.1 400 Bad Request"

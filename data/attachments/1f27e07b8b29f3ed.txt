@@ -1,0 +1,7 @@
+08:15:19 INFO  step: STEP: Create donor 'Dagmara Ochnik QA-a00dd40d'
+08:15:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:19 INFO  step: STEP: Update donor d01acbfb-b2a6-446f-a0db-efe698ae5625
+08:15:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/d01acbfb-b2a6-446f-a0db-efe698ae5625 "HTTP/1.1 200 OK"
+08:15:19 INFO  step: STEP: Read donor row d01acbfb-b2a6-446f-a0db-efe698ae5625
+08:15:19 INFO  step: STEP: Read audit actions of donor d01acbfb-b2a6-446f-a0db-efe698ae5625
+08:15:19 INFO  step: STEP: Read fields changed by 'update' events of donor d01acbfb-b2a6-446f-a0db-efe698ae5625

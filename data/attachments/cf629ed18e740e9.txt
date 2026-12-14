@@ -1,0 +1,6 @@
+08:13:52 INFO  step: STEP: Create donor 'Andrzej Piguła QA-cadbcf9c'
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:52 INFO  step: STEP: Update donor 797afa89-81e6-48bd-8711-230fb4d61d80
+08:13:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/797afa89-81e6-48bd-8711-230fb4d61d80 "HTTP/1.1 400 Bad Request"
+08:13:52 INFO  step: STEP: Open donor card 797afa89-81e6-48bd-8711-230fb4d61d80
+08:13:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/797afa89-81e6-48bd-8711-230fb4d61d80 "HTTP/1.1 200 OK"

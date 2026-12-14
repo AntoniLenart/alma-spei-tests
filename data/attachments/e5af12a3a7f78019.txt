@@ -1,0 +1,2 @@
+08:13:57 INFO  step: STEP: Cancel import 638e2414-8214-4471-9a50-7d12de64a0e8 with {'version': 1, 'confirmed': True}
+08:13:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/638e2414-8214-4471-9a50-7d12de64a0e8/cancel "HTTP/1.1 404 Not Found"

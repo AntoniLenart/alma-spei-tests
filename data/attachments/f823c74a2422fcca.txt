@@ -1,0 +1,34 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-ebc5b74d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Juliusz Ciołczyk QA-ebc5b74d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide every row of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import fda232b3-3db1-4d5b-bad0-e738a25821c8 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import fda232b3-3db1-4d5b-bad0-e738a25821c8 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import fda232b3-3db1-4d5b-bad0-e738a25821c8 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview ce360a20-ba16-42e5-b35e-b030cba2deae of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/previews/ce360a20-ba16-42e5-b35e-b030cba2deae/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Oskar Golonko QA-ebc5b74d-cel'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Merge donor 5265ce73-0dd4-4673-822e-bea334e8e9a7 into 77080f64-7511-435c-aefa-ffb8027285f6
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/5265ce73-0dd4-4673-822e-bea334e8e9a7/merge "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the undo eligibility of import fda232b3-3db1-4d5b-bad0-e738a25821c8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/fda232b3-3db1-4d5b-bad0-e738a25821c8/undo-eligibility "HTTP/1.1 200 OK"

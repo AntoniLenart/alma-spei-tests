@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f0b73f6c.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import 4b3ba590-dce9-46e1-9947-8973bc01122a
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-f0b73f6c.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency EUR and run the matching
+INFO     step:_decorator.py:52 STEP: Explain the exception of row 1 (the card showing 'Miłosz Zapadka')
+INFO     step:_decorator.py:52 STEP: Prepare new donor 'Konrad Łupina QA-f0b73f6c' for the transfer
+INFO     step:_decorator.py:52 STEP: Open the new donor form for the transfer
+INFO     step:_decorator.py:52 STEP: Fill in and save new donor 'Konrad Łupina QA-f0b73f6c'

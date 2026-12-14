@@ -1,0 +1,36 @@
+08:14:18 INFO  step: STEP: Upload 'QA-3184c588.csv' and expect it to be staged
+08:14:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:18 INFO  step: STEP: Create donor 'Kornelia Kuster QA-3184c588'
+08:14:18 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:18 INFO  step: STEP: Decide every row of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:18 INFO  step: STEP: Decide row 1 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96 ('existing-donor')
+08:14:18 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:18 INFO  step: STEP: Read the review versions of row 1 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Decide row 2 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96 ('existing-donor')
+08:14:19 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  step: STEP: Read the review versions of row 2 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Commit import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  step: STEP: Prepare, back up and approve import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  step: STEP: Create a ready preview of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  step: STEP: Prepare a preview of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  step: STEP: Read the review versions of row 1 of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Request a preview of import a4afbb45-6394-414d-aedf-40b6dc2d1c96 at batch version 4
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/preview "HTTP/1.1 201 Created"
+08:14:19 INFO  step: STEP: Confirm a backup of the ready preview
+08:14:19 INFO  step: STEP: Request a backup receipt for preview 68b19863-9f26-4ba5-9844-206c3acd926f of import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/previews/68b19863-9f26-4ba5-9844-206c3acd926f/backup "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Submit an import commit
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Undo committed import a4afbb45-6394-414d-aedf-40b6dc2d1c96
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a4afbb45-6394-414d-aedf-40b6dc2d1c96/outcome "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Submit an undo of the latest import
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"
+08:14:19 INFO  step: STEP: Retry failed import a4afbb45-6394-414d-aedf-40b6dc2d1c96 (version 7) with 'QA-3184c588.csv'
+08:14:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:19 INFO  step: STEP: Read the decision of row 1 of import aa71f406-682d-4eec-9a36-2f3c0d44c646
+08:14:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aa71f406-682d-4eec-9a36-2f3c0d44c646/rows/1/1/decision "HTTP/1.1 200 OK"

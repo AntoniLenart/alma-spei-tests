@@ -1,0 +1,12 @@
+08:15:57 INFO  step: STEP: Hand the API session's cookies to the browser
+08:15:57 INFO  step: STEP: Create donor 'Apolonia Fijałek QA-1d6f1096-1'
+08:15:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:57 INFO  step: STEP: Create donor 'Rozalia Miśko QA-1d6f1096-2'
+08:15:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:57 INFO  step: STEP: Create donor 'Malwina Niedojadło QA-1d6f1096-3'
+08:15:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:57 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Apolonia Fijałek QA-1d6f1096-1', 'city': 'Kraków', 'first-name': 'Apolonia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-1d6f1096 1', 'is-active': True, 'id': '4b0639a4-5e0d-4692-8727-0ec05bb5b441', 'version': 1, 'province': 'pomorskie'}, {'entity-type': 'individual', 'name': 'Rozalia Miśko QA-1d6f1096-2', 'city': 'Kraków', 'first-name': 'Rozalia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-1d6f1096 1', 'is-active': True, 'id': '669b97d4-b033-4c11-ae29-04558551fda4', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Państwo QA-1d6f1096'
+08:15:57 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:15:57 INFO  step: STEP: Open the donor list
+08:15:57 INFO  step: STEP: Search donors for 'QA-1d6f1096'
+08:15:57 INFO  step: STEP: Open the card of donor 'Apolonia Fijałek QA-1d6f1096-1'

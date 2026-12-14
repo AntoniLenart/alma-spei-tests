@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-55ce8678.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Propose donor 'Sandra Frankowicz QA-55ce8678' for import 0d51b3fd-b0a0-4423-81a8-e0231d385a56
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 0d51b3fd-b0a0-4423-81a8-e0231d385a56
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0d51b3fd-b0a0-4423-81a8-e0231d385a56/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/0d51b3fd-b0a0-4423-81a8-e0231d385a56/donor-proposals "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: List the donor proposals of import 0d51b3fd-b0a0-4423-81a8-e0231d385a56 {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/0d51b3fd-b0a0-4423-81a8-e0231d385a56/donor-proposals "HTTP/1.1 200 OK"

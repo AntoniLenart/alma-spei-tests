@@ -1,0 +1,40 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1706-01-01&to=1706-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Create donor 'Tola Komisarek QA-8e6eb55d-0'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Rafał Kasak QA-8e6eb55d-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Marcelina Danisz QA-8e6eb55d-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Rafał Kasak QA-8e6eb55d-1', 'city': 'Koło', 'first-name': 'Rafał', 'postal-code': '64-566', 'street': 'ulica Daszyńskiego 03', 'is-active': True, 'id': 'f06de97c-602a-408c-b10f-4b217d61512a', 'version': 1, 'province': 'kujawsko-pomorskie'}, {'entity-type': 'individual', 'name': 'Marcelina Danisz QA-8e6eb55d-2', 'city': 'Świebodzice', 'first-name': 'Marcelina', 'postal-code': '06-226', 'street': 'aleja Zaciszna 355', 'is-active': True, 'id': 'a4a2bd3d-2b8e-4655-840f-c388dbf08814', 'version': 1, 'province': 'świętokrzyskie'}] under 'Rodzina Ekranowa QA-8e6eb55d'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-8e6eb55d, one donor per line
+INFO     step:_decorator.py:52 STEP: Upload 'QA-8e6eb55d.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/556bb8cd-0505-4608-b79f-185c1bd16c0d "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/a4a2bd3d-2b8e-4655-840f-c388dbf08814 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 2ae1b247-2566-4d16-81c1-355639bf7ae2 of import 7a056b07-3a9d-456c-80d8-55ef585d5b0d
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/7a056b07-3a9d-456c-80d8-55ef585d5b0d/previews/2ae1b247-2566-4d16-81c1-355639bf7ae2/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"

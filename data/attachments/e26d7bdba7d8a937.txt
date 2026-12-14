@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Witold Chwedoruk QA-f0d6f362'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-f0d6f362.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Read donor row 571f35c6-dd21-4cb0-b9da-b65d4ce86a41
+INFO     step:_decorator.py:52 STEP: Reconcile import c08d7247-7dff-4133-92c5-475f1088c5e0 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import c08d7247-7dff-4133-92c5-475f1088c5e0
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/c08d7247-7dff-4133-92c5-475f1088c5e0/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/c08d7247-7dff-4133-92c5-475f1088c5e0/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Count rows in the canonical donor tables
+INFO     step:_decorator.py:52 STEP: Read donor row 571f35c6-dd21-4cb0-b9da-b65d4ce86a41

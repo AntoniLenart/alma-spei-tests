@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-d3b916b8.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Apolonia Wietecha QA-d3b916b8'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 51186754-4f3a-42b3-b974-b33da8c236c2 directly in the database
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 2e87478f-e100-4911-a89b-3003b8ca3ae2
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 2e87478f-e100-4911-a89b-3003b8ca3ae2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/2e87478f-e100-4911-a89b-3003b8ca3ae2/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/2e87478f-e100-4911-a89b-3003b8ca3ae2/rows/1/1/decision "HTTP/1.1 409 Conflict"

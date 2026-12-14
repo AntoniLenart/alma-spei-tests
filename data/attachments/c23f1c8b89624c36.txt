@@ -1,0 +1,18 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Adrian Łęgowik QA-208fa0c4'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Julita Snoch QA-208fa0c4'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-208fa0c4
+INFO     step:_decorator.py:52 STEP: Upload 'QA-208fa0c4.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Reconcile import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/reconciliation "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the reconciliation report of import 44f1bc8a-7adb-4302-ba04-d5f1d6fa566e {'queue': <ReconciliationQueue.EXACT: 'exact'>}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/44f1bc8a-7adb-4302-ba04-d5f1d6fa566e/reconciliation?queue=exact "HTTP/1.1 200 OK"

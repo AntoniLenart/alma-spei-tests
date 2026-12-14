@@ -1,0 +1,3 @@
+08:17:35 INFO  step: STEP: Hand the API session's cookies to the browser
+08:17:35 INFO  step: STEP: Open the import upload screen
+08:17:35 INFO  step: STEP: Choose the document type 'tax'

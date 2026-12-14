@@ -1,0 +1,10 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Fryderyk Pietraś QA-648a66a3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open the donor list
+INFO     step:_decorator.py:52 STEP: Search donors for 'QA-648a66a3'
+INFO     step:_decorator.py:52 STEP: Open the card of donor 'Fryderyk Pietraś QA-648a66a3'
+INFO     step:_decorator.py:52 STEP: Edit the donor's province: choose '' and save
+INFO     step:_decorator.py:52 STEP: Wait for the save confirmation
+INFO     step:_decorator.py:52 STEP: Open donor card 36836895-6af8-4fcc-889a-530cfe0fa455
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/36836895-6af8-4fcc-889a-530cfe0fa455 "HTTP/1.1 200 OK"

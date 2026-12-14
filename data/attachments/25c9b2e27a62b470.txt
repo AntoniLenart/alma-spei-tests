@@ -1,0 +1,12 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Miłosz Ptok QA-b47002a7-1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Wojciech Sprycha QA-b47002a7-2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Julian Gasik QA-b47002a7-3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Group [{'entity-type': 'individual', 'name': 'Miłosz Ptok QA-b47002a7-1', 'city': 'Kraków', 'first-name': 'Miłosz', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b47002a7 1', 'is-active': True, 'id': 'ed7f4c37-873b-43df-ba2a-b7912ff77481', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Wojciech Sprycha QA-b47002a7-2', 'city': 'Kraków', 'first-name': 'Wojciech', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-b47002a7 1', 'is-active': True, 'id': '282d7a35-c7d0-4758-9149-f4f9e2f9e382', 'version': 1, 'province': 'świętokrzyskie'}] under 'Państwo QA-b47002a7'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update correspondence group ab81d1bc-a87e-4a9e-8188-a856c22f925e
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/ab81d1bc-a87e-4a9e-8188-a856c22f925e "HTTP/1.1 400 Bad Request"
+INFO     step:_decorator.py:52 STEP: Read the correspondence group of donor ed7f4c37-873b-43df-ba2a-b7912ff77481 (must succeed)
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/ed7f4c37-873b-43df-ba2a-b7912ff77481/correspondence-group "HTTP/1.1 200 OK"

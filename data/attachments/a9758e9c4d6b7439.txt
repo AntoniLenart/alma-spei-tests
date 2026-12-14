@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-c742b5a1.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Create donor 'Stanisław Sapa QA-c742b5a1'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the source evidence of import f2ff92e0-9c84-40f5-8081-262124f114b1 with raw query {'kind': <EvidenceKind.TAX_EVIDENCE: 'tax-evidence'>, 'tax-year': 2025}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/f2ff92e0-9c84-40f5-8081-262124f114b1?kind=tax-evidence&tax-year=2025 "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+08:13:15 INFO  step: STEP: Create account qa.976f3d0cbf8a
+08:13:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:13:15 INFO  step: STEP: Reset the password of account 9c58f268-cf78-4f70-b77d-3cf18b964b69 with header overrides {<Header.CSRF_TOKEN: 'X-CSRF-Token'>: None}
+08:13:15 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts/9c58f268-cf78-4f70-b77d-3cf18b964b69/reset-password "HTTP/1.1 403 Forbidden"
+08:13:15 INFO  step: STEP: Deactivate account 9c58f268-cf78-4f70-b77d-3cf18b964b69
+08:13:15 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/9c58f268-cf78-4f70-b77d-3cf18b964b69 "HTTP/1.1 200 OK"

@@ -1,0 +1,19 @@
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Jadwiga Liczna QA-4fa789a4'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Stage one row per sender for QA-4fa789a4
+08:13:53 INFO  step: STEP: Upload 'QA-4fa789a4.csv' and expect it to be staged
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Reconcile import 765197c4-1f7c-4d3d-8824-6ac958f079f0 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:53 INFO  step: STEP: Read the review versions of row 1 of import 765197c4-1f7c-4d3d-8824-6ac958f079f0
+08:13:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/765197c4-1f7c-4d3d-8824-6ac958f079f0/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/765197c4-1f7c-4d3d-8824-6ac958f079f0/reconciliation "HTTP/1.1 200 OK"

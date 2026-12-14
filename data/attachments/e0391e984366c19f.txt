@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-2958adbb.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Compare staged row 1/1 of import df056b68-d658-4f9b-8bcc-1c4e72b68249 with donor 82d55b2a-d40c-4c62-a3b8-eeb5104020b2
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/df056b68-d658-4f9b-8bcc-1c4e72b68249/rows/1/1/comparison?donor-id=82d55b2a-d40c-4c62-a3b8-eeb5104020b2 "HTTP/1.1 404 Not Found"

@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Maurycy Świerkot QA-50f22999'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Update donor 7f5bf8c1-7752-43e8-9a30-0c22d236d5a3
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/donors/7f5bf8c1-7752-43e8-9a30-0c22d236d5a3 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 7f5bf8c1-7752-43e8-9a30-0c22d236d5a3
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/7f5bf8c1-7752-43e8-9a30-0c22d236d5a3/history?limit=1&offset=1 "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.1f09b76cbb4d
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request account qa.48dee64b777a with header overrides {<Header.CSRF_TOKEN: 'X-CSRF-Token'>: None}
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 403 Forbidden"
+INFO     step:_decorator.py:52 STEP: Deactivate account 96fc8f10-af92-4b3b-b492-84f3573cbfd0
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/96fc8f10-af92-4b3b-b492-84f3573cbfd0 "HTTP/1.1 200 OK"

@@ -1,0 +1,15 @@
+08:14:46 INFO  step: STEP: Create donor 'Sebastian Leśna QA-1e00fbed'
+08:14:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:46 INFO  step: STEP: Upload 'QA-1e00fbed.csv' and expect it to be staged
+08:14:46 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:46 INFO  step: STEP: Decide row 1 of import 994d8802-689f-4b0a-a7b5-855d7618bac0 ('existing-donor')
+08:14:46 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 994d8802-689f-4b0a-a7b5-855d7618bac0
+08:14:46 INFO  step: STEP: Read the review versions of row 1 of import 994d8802-689f-4b0a-a7b5-855d7618bac0
+08:14:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/994d8802-689f-4b0a-a7b5-855d7618bac0/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:46 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/994d8802-689f-4b0a-a7b5-855d7618bac0/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:46 INFO  step: STEP: Read the review versions of row 1 of import 994d8802-689f-4b0a-a7b5-855d7618bac0
+08:14:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/994d8802-689f-4b0a-a7b5-855d7618bac0/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:46 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 994d8802-689f-4b0a-a7b5-855d7618bac0
+08:14:46 INFO  step: STEP: Read the review versions of row 2 of import 994d8802-689f-4b0a-a7b5-855d7618bac0
+08:14:46 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/994d8802-689f-4b0a-a7b5-855d7618bac0/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:46 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/994d8802-689f-4b0a-a7b5-855d7618bac0/rows/1/2/decision "HTTP/1.1 409 Conflict"

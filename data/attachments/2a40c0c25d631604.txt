@@ -1,0 +1,13 @@
+08:14:40 INFO  step: STEP: Upload 'QA-1372171a.csv' and expect it to be staged
+08:14:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:40 INFO  step: STEP: Create donor 'Mieszko Michel QA-1372171a'
+08:14:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:14:40 INFO  step: STEP: Read the review versions of row 2 of import aff2a6e0-ae82-4c71-8366-ecfabd8d806c
+08:14:40 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aff2a6e0-ae82-4c71-8366-ecfabd8d806c/rows/1/2/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  step: STEP: Decide row 1 of import aff2a6e0-ae82-4c71-8366-ecfabd8d806c ('existing-donor')
+08:14:40 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import aff2a6e0-ae82-4c71-8366-ecfabd8d806c
+08:14:40 INFO  step: STEP: Read the review versions of row 1 of import aff2a6e0-ae82-4c71-8366-ecfabd8d806c
+08:14:40 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/aff2a6e0-ae82-4c71-8366-ecfabd8d806c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/aff2a6e0-ae82-4c71-8366-ecfabd8d806c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:14:40 INFO  step: STEP: Submit a decision payload for row 2 of import aff2a6e0-ae82-4c71-8366-ecfabd8d806c
+08:14:40 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/aff2a6e0-ae82-4c71-8366-ecfabd8d806c/rows/1/2/decision "HTTP/1.1 409 Conflict"

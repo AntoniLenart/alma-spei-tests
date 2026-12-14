@@ -1,0 +1,6 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Julianna Stroka QA-271895f3'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Archive donor 9b198922-a6c4-4b4f-9023-b8eeac5019b8
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors/9b198922-a6c4-4b4f-9023-b8eeac5019b8/archive "HTTP/1.1 409 Conflict"
+INFO     step:_decorator.py:52 STEP: Open donor card 9b198922-a6c4-4b4f-9023-b8eeac5019b8
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/9b198922-a6c4-4b4f-9023-b8eeac5019b8 "HTTP/1.1 200 OK"

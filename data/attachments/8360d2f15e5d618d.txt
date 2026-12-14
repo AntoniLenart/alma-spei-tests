@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Upload 'QA-6b9dbc94.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the historical-observation evidence of import b0466a81-1d31-4212-8094-a789b144770b {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/b0466a81-1d31-4212-8094-a789b144770b?kind=historical-observation "HTTP/1.1 200 OK"

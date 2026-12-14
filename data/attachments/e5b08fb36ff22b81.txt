@@ -1,0 +1,6 @@
+08:13:52 INFO  step: STEP: Create donor 'Sylwia Stuglik QA-b45d6441'
+08:13:52 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:52 INFO  step: STEP: Update donor d3072eb1-ac0d-438c-ae58-bd0dbcbfe125
+08:13:52 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/donors/d3072eb1-ac0d-438c-ae58-bd0dbcbfe125 "HTTP/1.1 400 Bad Request"
+08:13:52 INFO  step: STEP: Open donor card d3072eb1-ac0d-438c-ae58-bd0dbcbfe125
+08:13:52 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/d3072eb1-ac0d-438c-ae58-bd0dbcbfe125 "HTTP/1.1 200 OK"

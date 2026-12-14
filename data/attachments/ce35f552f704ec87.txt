@@ -1,0 +1,5 @@
+08:15:19 INFO  step: STEP: Create donor 'Kaja Wojtyś QA-2275610c'
+08:15:19 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:19 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+08:15:19 INFO  step: STEP: Read donor row 70bca937-0775-4014-aa16-9b565a897925
+08:15:19 INFO  step: STEP: Read audit actions of donor 70bca937-0775-4014-aa16-9b565a897925

@@ -1,0 +1,10 @@
+08:13:42 INFO  step: STEP: Create donor 'Marika Szczypek QA-26d25a9e-1'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Sebastian Machowiak QA-26d25a9e-2'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Create donor 'Dagmara Burkiewicz QA-26d25a9e-3'
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:42 INFO  step: STEP: Archive donor 6e88f4e8-acab-4829-8d08-c9e40d9640e6
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/6e88f4e8-acab-4829-8d08-c9e40d9640e6/archive "HTTP/1.1 200 OK"
+08:13:42 INFO  step: STEP: Submit a new correspondence group
+08:13:42 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 409 Conflict"

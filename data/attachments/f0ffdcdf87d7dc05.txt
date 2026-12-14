@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Bianka Tylek QA-1596a59b'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the change history of donor 9a7b887e-0d5e-4aea-a7fe-ae35d208361b
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/9a7b887e-0d5e-4aea-a7fe-ae35d208361b/history "HTTP/1.1 200 OK"

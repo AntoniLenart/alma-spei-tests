@@ -1,0 +1,6 @@
+08:14:07 INFO  step: STEP: Count rows in the canonical donor tables
+08:14:07 INFO  step: STEP: Upload 'QA-b4ca1151.csv' as a bank import
+08:14:07 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:14:07 INFO  step: STEP: Read staged rows of import f1a79cbf-5f43-4fd8-b222-db7ede8101c2 {'limit': 100}
+08:14:07 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/f1a79cbf-5f43-4fd8-b222-db7ede8101c2/rows?limit=100 "HTTP/1.1 200 OK"
+08:14:07 INFO  step: STEP: Count rows in the canonical donor tables

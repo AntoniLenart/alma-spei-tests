@@ -1,0 +1,2 @@
+08:15:19 INFO  step: STEP: Read user qa.admin with its local credential
+08:15:19 INFO  step: STEP: Probe a donor merge record (same donor: False, twice: False) (rolled back)

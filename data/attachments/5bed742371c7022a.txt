@@ -1,0 +1,2 @@
+08:15:24 INFO  step: STEP: Read the app role's attributes
+08:15:24 INFO  step: STEP: Check whether the app role may create objects in schema public

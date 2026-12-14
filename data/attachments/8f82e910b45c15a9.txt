@@ -1,0 +1,11 @@
+INFO     step:_decorator.py:52 STEP: Create account qa.c7179aba6ccc
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/auth/session "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/auth/password "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1409-01-01&to=1409-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Download the bank report as csv
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/reports/bank/export "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Deactivate account 7bcdcfc6-34c7-43ca-af25-ead7fc21d38f
+INFO     httpx:_client.py:1025 HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/7bcdcfc6-34c7-43ca-af25-ead7fc21d38f "HTTP/1.1 200 OK"

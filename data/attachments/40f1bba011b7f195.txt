@@ -1,0 +1,19 @@
+08:13:56 INFO  step: STEP: Upload 'QA-48b62bc7.csv' and expect it to be staged
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:56 INFO  step: STEP: Create donor 'Blanka Kokosza QA-48b62bc7'
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:56 INFO  step: STEP: Decide every row of import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  step: STEP: Decide row 1 of import 840f856c-5c72-4df1-8d82-4d3d101eec15 ('existing-donor')
+08:13:56 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  step: STEP: Read the review versions of row 1 of import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/840f856c-5c72-4df1-8d82-4d3d101eec15/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:56 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/840f856c-5c72-4df1-8d82-4d3d101eec15/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:56 INFO  step: STEP: Decide row 2 of import 840f856c-5c72-4df1-8d82-4d3d101eec15 ('existing-donor')
+08:13:56 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  step: STEP: Read the review versions of row 2 of import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/840f856c-5c72-4df1-8d82-4d3d101eec15/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:56 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/840f856c-5c72-4df1-8d82-4d3d101eec15/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:56 INFO  step: STEP: Count rows in the canonical donor tables
+08:13:56 INFO  step: STEP: Cancel import 840f856c-5c72-4df1-8d82-4d3d101eec15
+08:13:56 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/840f856c-5c72-4df1-8d82-4d3d101eec15/cancel "HTTP/1.1 200 OK"
+08:13:56 INFO  step: STEP: Count rows in the canonical donor tables

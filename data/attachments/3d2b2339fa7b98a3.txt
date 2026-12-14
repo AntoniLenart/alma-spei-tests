@@ -1,0 +1,17 @@
+08:16:00 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:00 INFO  step: STEP: Create donor 'Marek Matejuk QA-68f78a4a-1'
+08:16:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:00 INFO  step: STEP: Create donor 'Maurycy Lizoń QA-68f78a4a-2'
+08:16:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:00 INFO  step: STEP: Create donor 'Fabian Szulim QA-68f78a4a-3'
+08:16:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:00 INFO  step: STEP: Create donor 'Jędrzej Morcinek QA-68f78a4a-daleko'
+08:16:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:00 INFO  step: STEP: Open the donor list
+08:16:01 INFO  step: STEP: Search donors for 'QA-68f78a4a'
+08:16:01 INFO  step: STEP: Open the card of donor 'Marek Matejuk QA-68f78a4a-1'
+08:16:01 INFO  step: STEP: Open the correspondence group dialog with 'Utwórz grupę'
+08:16:01 INFO  step: STEP: Tick 'Jędrzej Morcinek QA-68f78a4a-daleko' in the correspondence group dialog
+08:16:01 INFO  step: STEP: Save the correspondence group and wait for the confirmation
+08:16:02 INFO  step: STEP: Read the correspondence group of donor 4d515f6b-1e37-4352-a934-dcf10b456202 (must succeed)
+08:16:02 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/4d515f6b-1e37-4352-a934-dcf10b456202/correspondence-group "HTTP/1.1 200 OK"

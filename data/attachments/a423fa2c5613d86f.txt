@@ -1,0 +1,34 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Ada Zontek QA-67d95c06'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Find a year without bank payments
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1327-01-01&to=1327-12-31&grain=year "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit the payments of QA-67d95c06 for donor Ada Zontek QA-67d95c06
+INFO     step:_decorator.py:52 STEP: Upload 'QA-67d95c06.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/18004018-b96d-4683-b770-4cc32c2f78d9 "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide every row of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Decide row 1 of import 1e49efea-e7bf-467a-ad64-687fec6bc993 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 1 of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Decide row 2 of import 1e49efea-e7bf-467a-ad64-687fec6bc993 ('existing-donor')
+INFO     step:_decorator.py:52 STEP: Save a 'existing-donor' decision for row 2 of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 2 of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/rows/1/2/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Commit import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Prepare, back up and approve import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Create a ready preview of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Prepare a preview of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     step:_decorator.py:52 STEP: Read the review versions of row 1 of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/rows/1/1/decision "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Request a preview of import 1e49efea-e7bf-467a-ad64-687fec6bc993 at batch version 4
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/preview "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Confirm a backup of the ready preview
+INFO     step:_decorator.py:52 STEP: Request a backup receipt for preview 6e052188-b524-43eb-8d93-2cb1da34e86d of import 1e49efea-e7bf-467a-ad64-687fec6bc993
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/1e49efea-e7bf-467a-ad64-687fec6bc993/previews/6e052188-b524-43eb-8d93-2cb1da34e86d/backup "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Submit an import commit
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the bank report of 1327 by month {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1327-01-01&to=1327-12-31&grain=month "HTTP/1.1 200 OK"

@@ -1,0 +1,6 @@
+08:14:57 INFO  step: STEP: Create account qa.a83b71e3acf4
+08:14:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts "HTTP/1.1 200 OK"
+08:14:58 INFO  step: STEP: Reset the password of account e89df39a-c077-475a-b120-b337dfc39a03
+08:14:58 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/accounts/e89df39a-c077-475a-b120-b337dfc39a03/reset-password "HTTP/1.1 200 OK"
+08:14:58 INFO  step: STEP: Deactivate account e89df39a-c077-475a-b120-b337dfc39a03
+08:14:58 INFO  httpx: HTTP Request: PATCH http://127.0.0.1:3100/api/accounts/e89df39a-c077-475a-b120-b337dfc39a03 "HTTP/1.1 200 OK"

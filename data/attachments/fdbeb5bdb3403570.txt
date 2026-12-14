@@ -1,0 +1,5 @@
+08:16:06 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:06 INFO  step: STEP: Upload 'QA-cfb9de90.csv' and expect it to be staged
+08:16:06 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:06 INFO  step: STEP: Deep-link to the summary of import d693e444-2ca1-400d-a4f3-842a0f9b1735
+08:16:06 INFO  step: STEP: Wait for the import summary of 'QA-cfb9de90.csv'

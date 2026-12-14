@@ -1,0 +1,17 @@
+08:16:03 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:03 INFO  step: STEP: Create donor 'Julian Pompa QA-6bcef25d-1'
+08:16:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:03 INFO  step: STEP: Create donor 'Marcin Matla QA-6bcef25d-2'
+08:16:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:03 INFO  step: STEP: Create donor 'Szymon Kocaj QA-6bcef25d-3'
+08:16:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:16:03 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Julian Pompa QA-6bcef25d-1', 'city': 'Kraków', 'first-name': 'Julian', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6bcef25d 1', 'is-active': True, 'id': 'f6844fd3-079d-4447-b35e-85a3c104864b', 'version': 1, 'province': 'dolnośląskie'}, {'entity-type': 'individual', 'name': 'Marcin Matla QA-6bcef25d-2', 'city': 'Kraków', 'first-name': 'Marcin', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6bcef25d 1', 'is-active': True, 'id': '2f69d799-edd8-4906-b4d0-bac2670fb9c2', 'version': 1, 'province': 'zachodniopomorskie'}] under 'Państwo QA-6bcef25d'
+08:16:03 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:16:03 INFO  step: STEP: Open the donor list
+08:16:03 INFO  step: STEP: Search donors for 'QA-6bcef25d'
+08:16:03 INFO  step: STEP: Open the card of donor 'Julian Pompa QA-6bcef25d-1'
+08:16:04 INFO  step: STEP: Open the correspondence group dialog with 'Edytuj grupę'
+08:16:04 INFO  step: STEP: Untick 'Marcin Matla QA-6bcef25d-2' in the correspondence group dialog
+08:16:04 INFO  step: STEP: Save the correspondence group and wait for the confirmation
+08:16:04 INFO  step: STEP: Read the correspondence group of donor 2f69d799-edd8-4906-b4d0-bac2670fb9c2 (must succeed)
+08:16:04 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/2f69d799-edd8-4906-b4d0-bac2670fb9c2/correspondence-group "HTTP/1.1 200 OK"

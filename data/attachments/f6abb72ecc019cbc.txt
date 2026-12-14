@@ -1,0 +1,11 @@
+08:13:53 INFO  step: STEP: Create donor 'Wiktor Gierach QA-2974fbef'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Create donor 'Wiktor Gierach QA-2974fbef'
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Stage one row per sender for QA-2974fbef
+08:13:53 INFO  step: STEP: Upload 'QA-2974fbef.csv' and expect it to be staged
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:53 INFO  step: STEP: Reconcile import 508a52ab-8909-4800-b1d0-d4162ae3eec5 under {'currency': 'PLN', 'new-donor-type': <EntityType.INDIVIDUAL: 'individual'>}
+08:13:53 INFO  step: STEP: Read the review versions of row 1 of import 508a52ab-8909-4800-b1d0-d4162ae3eec5
+08:13:53 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/508a52ab-8909-4800-b1d0-d4162ae3eec5/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:53 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/508a52ab-8909-4800-b1d0-d4162ae3eec5/reconciliation "HTTP/1.1 200 OK"

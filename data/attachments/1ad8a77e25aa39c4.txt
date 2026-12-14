@@ -1,0 +1,4 @@
+08:13:55 INFO  step: STEP: Create donor 'Kaja Zawalich QA-e7794e1b-1'
+08:13:55 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:55 INFO  step: STEP: Ask for household suggestions of donor 33f96879-9e5d-4ae6-9389-1eec024471ff with {'limit': 101}
+08:13:55 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/33f96879-9e5d-4ae6-9389-1eec024471ff/household-suggestions?limit=101 "HTTP/1.1 400 Bad Request"

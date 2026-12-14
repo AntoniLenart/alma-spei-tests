@@ -1,0 +1,32 @@
+08:15:00 INFO  step: STEP: Upload 'QA-0e15db40.csv' and expect it to be staged
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Create donor 'Gustaw Karpeta QA-0e15db40'
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Decide every row of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Decide row 1 of import a766b555-b17d-41ca-930c-87cf997ea04b ('existing-donor')
+08:15:00 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Read the review versions of row 1 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Decide row 2 of import a766b555-b17d-41ca-930c-87cf997ea04b ('existing-donor')
+08:15:00 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Read the review versions of row 2 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:00 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/rows/1/2/decision "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Commit import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Prepare, back up and approve import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Create a ready preview of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Prepare a preview of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  step: STEP: Read the review versions of row 1 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/rows/1/1/decision "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Request a preview of import a766b555-b17d-41ca-930c-87cf997ea04b at batch version 4
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/preview "HTTP/1.1 201 Created"
+08:15:00 INFO  step: STEP: Confirm a backup of the ready preview
+08:15:00 INFO  step: STEP: Request a backup receipt for preview c56ea6b8-5c15-48aa-9712-0cdf89f49fc5 of import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/previews/c56ea6b8-5c15-48aa-9712-0cdf89f49fc5/backup "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Submit an import commit
+08:15:00 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:15:00 INFO  step: STEP: Undo committed import a766b555-b17d-41ca-930c-87cf997ea04b
+08:15:01 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/a766b555-b17d-41ca-930c-87cf997ea04b/outcome "HTTP/1.1 200 OK"
+08:15:01 INFO  step: STEP: Submit an undo of the latest import
+08:15:01 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/undo-last "HTTP/1.1 200 OK"

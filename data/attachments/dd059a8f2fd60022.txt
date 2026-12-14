@@ -1,0 +1,9 @@
+08:16:36 INFO  step: STEP: Hand the API session's cookies to the browser
+08:16:36 INFO  step: STEP: Upload 'QA-b1265df6.csv' and expect it to be staged
+08:16:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:16:36 INFO  step: STEP: Deep-link to the summary of import d0b42864-b2fd-4062-8ec0-6b08c38ca7da
+08:16:37 INFO  step: STEP: Wait for the import summary of 'QA-b1265df6.csv'
+08:16:37 INFO  step: STEP: Confirm the source currency PLN and run the matching
+08:16:37 INFO  step: STEP: Explain the exception of row 2 (the card showing 'Dagmara Tabak')
+08:16:37 INFO  step: STEP: Read the decision of row 2 of import d0b42864-b2fd-4062-8ec0-6b08c38ca7da
+08:16:37 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0b42864-b2fd-4062-8ec0-6b08c38ca7da/rows/1/2/decision "HTTP/1.1 200 OK"

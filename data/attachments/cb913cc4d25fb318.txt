@@ -1,0 +1,4 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Łukasz Smagała QA-c7078a93'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Open donor card fbac4bbd-c9c4-4be3-9805-37225343a233
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/donors/fbac4bbd-c9c4-4be3-9805-37225343a233 "HTTP/1.1 200 OK"

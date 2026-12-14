@@ -1,0 +1,8 @@
+INFO     step:_decorator.py:52 STEP: Create donor 'Artur Dej QA-1bf68fdb'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Upload 'QA-1bf68fdb.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Read the tax-source evidence of import 2c281ffd-fa29-4f3a-8bff-c280986a7b3e {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/2c281ffd-fa29-4f3a-8bff-c280986a7b3e?kind=tax-source "HTTP/1.1 200 OK"
+INFO     step:_decorator.py:52 STEP: Read the tax-evidence evidence of import 2c281ffd-fa29-4f3a-8bff-c280986a7b3e {}
+INFO     httpx:_client.py:1025 HTTP Request: GET http://127.0.0.1:3100/api/reports/sources/2c281ffd-fa29-4f3a-8bff-c280986a7b3e?kind=tax-evidence "HTTP/1.1 200 OK"

@@ -1,0 +1,9 @@
+INFO     step:_decorator.py:52 STEP: Hand the API session's cookies to the browser
+INFO     step:_decorator.py:52 STEP: Create donor 'Iwo Zacharek QA-bfbadaa2'
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Stage one row per sender for QA-bfbadaa2
+INFO     step:_decorator.py:52 STEP: Upload 'QA-bfbadaa2.csv' and expect it to be staged
+INFO     httpx:_client.py:1025 HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+INFO     step:_decorator.py:52 STEP: Deep-link to the summary of import 1ca29d4b-0634-493a-a481-a371a6d0e574
+INFO     step:_decorator.py:52 STEP: Wait for the import summary of 'QA-bfbadaa2.csv'
+INFO     step:_decorator.py:52 STEP: Confirm the source currency PLN and run the matching

@@ -1,0 +1,14 @@
+08:13:40 INFO  step: STEP: Create donor 'Liwia Pawełko QA-6c37753b-1'
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:40 INFO  step: STEP: Create donor 'Marcelina Henke QA-6c37753b-2'
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:40 INFO  step: STEP: Create donor 'Alex Ułanowicz QA-6c37753b-3'
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:40 INFO  step: STEP: Group [{'entity-type': 'individual', 'name': 'Liwia Pawełko QA-6c37753b-1', 'city': 'Kraków', 'first-name': 'Liwia', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6c37753b 1', 'is-active': True, 'id': '64608cd5-7fd2-429e-9f80-ce805453f689', 'version': 1, 'province': 'lubuskie'}, {'entity-type': 'individual', 'name': 'Marcelina Henke QA-6c37753b-2', 'city': 'Kraków', 'first-name': 'Marcelina', 'postal-code': '30-001', 'street': 'ul. Wspólna QA-6c37753b 1', 'is-active': True, 'id': 'e0f5b49a-30c9-4eb5-8f79-5a2d40506249', 'version': 1, 'province': 'małopolskie'}] under 'Państwo QA-6c37753b'
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups "HTTP/1.1 201 Created"
+08:13:40 INFO  step: STEP: Dissolve correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9 at version 1
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9/dissolve "HTTP/1.1 200 OK"
+08:13:40 INFO  step: STEP: Update correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9
+08:13:40 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9 "HTTP/1.1 404 Not Found"
+08:13:40 INFO  step: STEP: Dissolve correspondence group 70ffeabb-42b9-474e-aa2a-497230885da9 at version 2
+08:13:40 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/correspondence-groups/70ffeabb-42b9-474e-aa2a-497230885da9/dissolve "HTTP/1.1 404 Not Found"

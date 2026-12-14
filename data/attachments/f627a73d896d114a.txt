@@ -1,0 +1,154 @@
+08:13:34 INFO  step: STEP: Create donor 'Szymon Cywka QA-0bdd0229'
+08:13:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:34 INFO  step: STEP: Find a year without bank payments
+08:13:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1422-01-01&to=1422-12-31&grain=year "HTTP/1.1 200 OK"
+08:13:34 INFO  step: STEP: Commit the payments of QA-0bdd0229 for donor Szymon Cywka QA-0bdd0229
+08:13:34 INFO  step: STEP: Upload 'QA-0bdd0229.csv' and expect it to be staged
+08:13:34 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/upload "HTTP/1.1 201 Created"
+08:13:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/dabcaec0-9f4f-4f50-b8aa-10afddd65bb4 "HTTP/1.1 200 OK"
+08:13:34 INFO  step: STEP: Decide every row of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  step: STEP: Decide row 1 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:34 INFO  step: STEP: Save a 'existing-donor' decision for row 1 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  step: STEP: Read the review versions of row 1 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:34 INFO  step: STEP: Decide row 2 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:34 INFO  step: STEP: Save a 'existing-donor' decision for row 2 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  step: STEP: Read the review versions of row 2 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:34 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/2/decision "HTTP/1.1 200 OK"
+08:13:34 INFO  step: STEP: Decide row 3 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:34 INFO  step: STEP: Save a 'existing-donor' decision for row 3 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  step: STEP: Read the review versions of row 3 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:34 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/3/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/3/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 4 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 4 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 4 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/4/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/4/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 5 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 5 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 5 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/5/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/5/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 6 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 6 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 6 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/6/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/6/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 7 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 7 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 7 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/7/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/7/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 8 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 8 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 8 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/8/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/8/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 9 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 9 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 9 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/9/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/9/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 10 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 10 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 10 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/10/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/10/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 11 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 11 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 11 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/11/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/11/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 12 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 12 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 12 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/12/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/12/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 13 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 13 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 13 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/13/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/13/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 14 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 14 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 14 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/14/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/14/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 15 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 15 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 15 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/15/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/15/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 16 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 16 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 16 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/16/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/16/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 17 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 17 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 17 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/17/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/17/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 18 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 18 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 18 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/18/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/18/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 19 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 19 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 19 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/19/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/19/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 20 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 20 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 20 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/20/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/20/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 21 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 21 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 21 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/21/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/21/decision "HTTP/1.1 200 OK"
+08:13:35 INFO  step: STEP: Decide row 22 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:35 INFO  step: STEP: Save a 'existing-donor' decision for row 22 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:35 INFO  step: STEP: Read the review versions of row 22 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/22/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/22/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Decide row 23 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:36 INFO  step: STEP: Save a 'existing-donor' decision for row 23 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Read the review versions of row 23 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/23/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/23/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Decide row 24 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:36 INFO  step: STEP: Save a 'existing-donor' decision for row 24 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Read the review versions of row 24 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/24/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/24/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Decide row 25 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:36 INFO  step: STEP: Save a 'existing-donor' decision for row 25 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Read the review versions of row 25 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/25/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/25/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Decide row 26 of import d0784383-fc0f-4180-b269-91278495d67c ('existing-donor')
+08:13:36 INFO  step: STEP: Save a 'existing-donor' decision for row 26 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Read the review versions of row 26 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/26/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  httpx: HTTP Request: PUT http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/26/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Commit import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Prepare, back up and approve import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Create a ready preview of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Prepare a preview of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  step: STEP: Read the review versions of row 1 of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/rows/1/1/decision "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Request a preview of import d0784383-fc0f-4180-b269-91278495d67c at batch version 28
+08:13:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/preview "HTTP/1.1 201 Created"
+08:13:36 INFO  step: STEP: Confirm a backup of the ready preview
+08:13:36 INFO  step: STEP: Request a backup receipt for preview a4b4a097-58e9-4d16-9544-0e1af2c944df of import d0784383-fc0f-4180-b269-91278495d67c
+08:13:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/d0784383-fc0f-4180-b269-91278495d67c/previews/a4b4a097-58e9-4d16-9544-0e1af2c944df/backup "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Submit an import commit
+08:13:36 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/imports/commit "HTTP/1.1 200 OK"
+08:13:36 INFO  step: STEP: Read the bank report of 1422 by month {}
+08:13:36 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/reports/bank?from=1422-01-01&to=1422-12-31&grain=month "HTTP/1.1 200 OK"

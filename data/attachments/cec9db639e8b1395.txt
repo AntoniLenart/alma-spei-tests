@@ -1,0 +1,10 @@
+08:13:54 INFO  step: STEP: Create donor 'Melania Mejer QA-162f2e5b-1'
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Create donor 'Melania Wołodźko QA-162f2e5b-aktywny'
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Create donor 'Aleks Pilipczuk QA-162f2e5b-archiwum'
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors "HTTP/1.1 201 Created"
+08:13:54 INFO  step: STEP: Archive donor 8793dac1-f6b0-4210-b9c1-30e48f812fe8
+08:13:54 INFO  httpx: HTTP Request: POST http://127.0.0.1:3100/api/donors/8793dac1-f6b0-4210-b9c1-30e48f812fe8/archive "HTTP/1.1 200 OK"
+08:13:54 INFO  step: STEP: Follow every page of household suggestions of donor a11efa13-1dc7-4a43-8bbb-2e3d10c80e71
+08:13:54 INFO  httpx: HTTP Request: GET http://127.0.0.1:3100/api/donors/a11efa13-1dc7-4a43-8bbb-2e3d10c80e71/household-suggestions "HTTP/1.1 200 OK"
